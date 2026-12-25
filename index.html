@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
-<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em tópicos como moedas, bandeiras e capitais. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em dezesseis tópicos, como moedas, bandeiras, elementos químicos, cinema e futebol. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#8fd8d2,#0c2f30);--ink:light-dark(#0b2a2b,#e2f6f3);--card:light-dark(#fff,#164445);--soft:light-dark(#c9eeea,#113a3b);--cobre:light-dark(#b63d1b,#ff9a74);--dk:#0b2a2b}
@@ -38,8 +38,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .top svg{position:absolute;right:-6px;bottom:-6px;width:58%;max-width:150px}
 .top.novo{grid-column:1/-1;min-height:104px}.top.novo svg{width:auto;height:96px}#fcod .bt{background:light-dark(#0b2a2b,#ffd34d);color:light-dark(#fff,#0b2a2b)}
 .top small{font-size:14px;align-self:end;grid-row:3;position:relative;max-width:48%;line-height:1.25}
-h2{font-size:24px;margin:32px 0 12px}
-@media(max-width:620px){#hero{grid-template-columns:1fr;gap:8px}#hero svg{max-height:210px;order:-1}.tops{grid-template-columns:1fr 1fr}.top{min-height:156px;padding:14px}.top b{font-size:17px}}
+h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4{grid-template-columns:repeat(4,1fr)}.n4 .top b{font-size:18px}
+@media(max-width:620px){#hero{grid-template-columns:1fr;gap:8px}#hero svg{max-height:210px;order:-1}.tops,.tops.n4{grid-template-columns:1fr 1fr}.n3 .top:first-child{grid-column:1/-1;min-height:120px}.n3 .top:first-child svg{width:auto;height:104px}.top{min-height:156px;padding:14px}.top b{font-size:17px}}
 </style>
 <main id="casa" class="w">
 <section id="hero">
@@ -50,8 +50,7 @@ h2{font-size:24px;margin:32px 0 12px}
 <g id="h1"></g><g id="h2"></g><g id="h3"></g><g id="h4"></g>
 </svg>
 </section>
-<h2 style="margin-top:0">Escolha o tópico</h2>
-<div class="tops" id="tops"></div>
+<div id="tops"></div>
 <h2>Desafio por código</h2>
 <form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Um amigo jogou e mandou o código? Você enfrenta a partida dele, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
 <p id="nuvem" class="pq" role="status" style="margin-top:20px"></p>
@@ -73,9 +72,17 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 
 <style>
 #jogo{height:100%;min-height:560px;color:var(--dk);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
-.placar{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;gap:8px;padding:12px max(12px,3vw);max-width:1000px;width:100%;margin:auto}
+.placar{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:8px;padding:12px max(12px,3vw);max-width:1000px;width:100%;margin:auto}
 .lado{display:flex;gap:10px;align-items:center}.lado svg{width:52px;flex:none}.lado div{line-height:1.2;overflow:hidden}.lado span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lado b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.lado.d{flex-direction:row-reverse;text-align:right}
-#rel{width:92px;display:block}
+#rod{text-align:center;line-height:1.1;font-size:14px}#rod b{display:block;font-size:34px;font-weight:800}
+#tempo{position:relative;height:56px;margin-bottom:12px;--r:1;transition:opacity .2s}
+#tempo.fora{visibility:hidden}#tempo.foi{opacity:.3}
+#tempo .tri{position:absolute;inset:16px 0;border-radius:12px;background:#0b2a2b33;overflow:hidden}
+#tempo .tri i{position:absolute;inset:0;background:var(--dk);transform-origin:0 50%;transform:scaleX(var(--r))}
+#tempo .bola{position:absolute;top:0;left:calc(var(--r)*(100% - 56px));width:56px;height:56px;border-radius:50%;background:#ffd34d;border:4px solid var(--dk);display:grid;place-items:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+#tempo .bola::before{content:"";position:absolute;inset:2px;border-radius:50%;border:3px dotted #0b2a2b80;transform:rotate(calc(var(--r)*1080deg))}
+#tempo.pressa .tri i{background:#a3200a}#tempo.pressa .bola{background:#a3200a;color:#fff;animation:pulsa .5s infinite alternate}#tempo.pressa .bola::before{border-color:#ffffffa0}
+@keyframes pulsa{to{scale:1.18}}
 .arena{display:grid;grid-template-columns:clamp(22px,7vw,64px) minmax(0,1fr) clamp(22px,7vw,64px);gap:clamp(10px,3vw,32px);padding:0 max(10px,2.5vw) 18px;max-width:1000px;width:100%;margin:auto;height:100%}
 .pilha{align-self:end;height:100%;display:flex;flex-direction:column-reverse;border-bottom:5px solid var(--dk)}
 .pilha i{flex:none;height:calc(100%/33);border-radius:40%/50%;background:#fff;border:2px solid var(--dk);margin-top:-1px;animation:cai .35s both}.pilha i:nth-child(even){transform:translateX(5%);width:95%}
@@ -83,7 +90,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 @keyframes cai{from{opacity:0;translate:0 -60px}}
 .meio{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;align-content:stretch}
 #perg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-#perg h2{margin:0;font-size:clamp(21px,3.6vw,34px);line-height:1.18}#perg img{width:min(300px,82%);border-radius:8px;box-shadow:0 0 0 3px var(--dk),0 10px 0 #0b2a2b2e}
+#perg h2{margin:0;font-size:clamp(21px,3.6vw,34px);line-height:1.18}#perg img{max-width:82%;width:auto;height:min(225px,25vh);border-radius:8px;box-shadow:0 0 0 3px var(--dk),0 10px 0 #0b2a2b2e}
 #perg .rod{font-size:clamp(34px,7vw,56px)}
 #ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:156px}
 #ops button{background:#fff;color:var(--dk);border-radius:16px;padding:12px 12px 22px;font-weight:600;min-height:78px;line-height:1.2;overflow-wrap:anywhere;position:relative;border:3px solid transparent}
@@ -93,9 +100,9 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 .pe{display:flex;justify-content:center;gap:16px}
 </style>
 <section id="jogo" hidden>
-<div class="placar"><div class="lado" id="le"></div><svg id="rel" viewBox="0 0 92 92" role="img" aria-label="Tempo restante"><circle cx="46" cy="46" r="43" fill="#0b2a2b"/><circle cx="46" cy="46" r="36" fill="none" stroke="#ffffff30" stroke-width="8"/><circle id="arco" cx="46" cy="46" r="36" fill="none" stroke="#ffd34d" stroke-width="8" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 46 46)"/><text id="seg" x="46" y="57" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">10</text></svg><div class="lado d" id="ld"></div></div>
+<div class="placar"><div class="lado" id="le"></div><div id="rod" aria-live="off"></div><div class="lado d" id="ld"></div></div>
 <div class="arena"><div class="pilha e" id="pe" aria-hidden="true"></div>
-<div class="meio"><div id="perg" aria-live="polite"></div><div><div id="ops"></div><div class="pe"><button class="bt l" data-a="som" id="bsom"></button><button class="bt l" data-a="desistir">Desistir</button></div></div></div>
+<div class="meio"><div id="perg" aria-live="polite"></div><div><div id="tempo" class="fora" role="timer" aria-label="Tempo restante"><div class="tri"><i></i></div><div class="bola"><span id="seg">10</span></div></div><div id="ops"></div><div class="pe"><button class="bt l" data-a="som" id="bsom"></button><button class="bt l" data-a="desistir">Desistir</button></div></div></div>
 <div class="pilha o" id="po" aria-hidden="true"></div></div>
 </section>
 
@@ -113,10 +120,13 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <script>
 {
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const LETRA='mbckrt',VB=1;
+const VB=1;
+const GRUPOS=[['Mundo','mbck'],['Brasil','rug'],['Ciência e tecnologia','eat'],['Cultura','hlfnpj']];
 const T={
  m:{nome:'Moedas do mundo',cor:'#f8c63d'},b:{nome:'Bandeiras',cor:'#ff8d70'},c:{nome:'Capitais',cor:'#79c6ff'},
- k:{nome:'Códigos de moeda',cor:'#c6b6ff'},r:{nome:'Dinheiro do Brasil',cor:'#b9de62'},t:{nome:'Tecnologia',cor:'#ffa3c7'}};
+ k:{nome:'Códigos de moeda',cor:'#c6b6ff'},r:{nome:'Dinheiro do Brasil',cor:'#b9de62'},t:{nome:'Tecnologia',cor:'#ffa3c7'},
+ u:{nome:'Estados do Brasil',cor:'#ffe066'},g:{nome:'Futebol',cor:'#74d490'},e:{nome:'Elementos químicos',cor:'#ffa45c'},a:{nome:'Astronomia',cor:'#aaa8ff'},
+ h:{nome:'História',cor:'#e6bd8c'},l:{nome:'Literatura',cor:'#f79a9a'},f:{nome:'Cinema',cor:'#f8c63d'},n:{nome:'Música',cor:'#d5a3ff'},p:{nome:'Pintura',cor:'#74d3e6'},j:{nome:'Videogames',cor:'#b2e35f'}};
 const D='#0b2a2b';
 const moeda=(x,y,w=70,c='#f1a53a')=>`<ellipse cx="${x}" cy="${y+9}" rx="${w}" ry="17" fill="${D}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="17" fill="${c}" stroke="${D}" stroke-width="4"/>`;
 const ARTE={
@@ -126,6 +136,16 @@ const ARTE={
  k:`<g transform="rotate(-9 80 80)" stroke="${D}" stroke-width="4"><rect x="14" y="66" width="104" height="48" rx="8" fill="#fff"/><rect x="42" y="28" width="104" height="48" rx="8" fill="#ffd34d"/></g><g font-family="Lexend,sans-serif" font-weight="800" font-size="28" fill="${D}" transform="rotate(-9 80 80)"><text x="58" y="62">BRL</text><text x="30" y="101">JPY</text></g>`,
  r:`<g transform="rotate(-7 80 80)"><rect x="8" y="44" width="146" height="74" rx="8" fill="#0b6e6a" stroke="${D}" stroke-width="4"/><circle cx="81" cy="81" r="24" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M68 90c0-20 8-24 13-16 5-8 13-4 13 16-8 6-18 6-26 0z" fill="#f1a53a" stroke="${D}" stroke-width="3"/><text x="18" y="66" font-family="Lexend,sans-serif" font-weight="800" font-size="18" fill="#fff">50</text><text x="122" y="110" font-family="Lexend,sans-serif" font-weight="800" font-size="18" fill="#fff">50</text></g>`,
  t:`<path d="M80 44 48 132M80 44l32 88M60 100h40M68 76h24M54 118l46-18M106 118 60 100" stroke="${D}" stroke-width="6" fill="none"/><circle cx="80" cy="38" r="10" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M56 16a34 34 0 0 0 0 44M104 16a34 34 0 0 1 0 44M40 4a56 56 0 0 0 0 68M120 4a56 56 0 0 1 0 68" stroke="${D}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ u:`<path d="M80 130C44 92 34 74 34 54a46 46 0 0 1 92 0c0 20-10 38-46 76z" fill="#0b6e6a" stroke="${D}" stroke-width="4"/><circle cx="80" cy="54" r="21" fill="#fff" stroke="${D}" stroke-width="4"/>`,
+ g:`<circle cx="80" cy="76" r="52" fill="#fff" stroke="${D}" stroke-width="4"/><path d="m80 54 21 15-8 25H67l-8-25z" fill="${D}"/><path d="M80 54V26M101 69l26-9M93 94l17 23M67 94l-17 23M59 69l-26-9" stroke="${D}" stroke-width="5"/>`,
+ e:`<path d="M64 14h32M70 16v36L34 116c-4 8 0 14 8 14h76c8 0 12-6 8-14L90 52V16" fill="#fff" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M52 88h56l14 28c2 6 0 10-6 10H44c-6 0-8-4-6-10z" fill="#0b6e6a"/><circle cx="70" cy="106" r="6" fill="#fff"/><circle cx="90" cy="98" r="4" fill="#fff"/>`,
+ a:`<circle cx="80" cy="72" r="38" fill="#ffd34d" stroke="${D}" stroke-width="4"/><path d="M46 60q34 14 68 0M45 82q35 14 70 0" stroke="${D}" stroke-width="4" fill="none" opacity=".5"/><path d="M46 88C18 104 8 112 14 118c10 8 60-14 96-40s44-50 34-54c-6-2-16 2-32 12" fill="none" stroke="${D}" stroke-width="7" stroke-linecap="round"/>`,
+ h:`<path d="M36 12h88M36 128h88" stroke="${D}" stroke-width="9" stroke-linecap="round"/><path d="M46 16c0 34 26 40 26 54s-26 20-26 54h68c0-34-26-40-26-54s26-20 26-54z" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M58 40h44c-4 12-18 18-22 28-4-10-18-16-22-28zM52 122c2-16 18-20 28-28 10 8 26 12 28 28z" fill="#f07a3c"/>`,
+ l:`<path d="M80 40C62 26 36 26 14 32v84c22-6 48-6 66 8 18-14 44-14 66-8V32c-22-6-48-6-66 8z" fill="#fff" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M80 40v84M28 54q20-4 38 4M28 74q20-4 38 4M94 58q18-8 38-4M94 78q18-8 38-4" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ f:`<rect x="20" y="54" width="120" height="76" rx="8" fill="#fff" stroke="${D}" stroke-width="4"/><g transform="rotate(-12 20 54)"><rect x="20" y="28" width="120" height="24" rx="5" fill="${D}"/><path d="m38 30-10 20h16l10-20zM72 30 62 50h16l10-20zM106 30 96 50h16l10-20z" fill="#fff"/></g><path d="m68 74 32 18-32 18z" fill="#d9512c"/>`,
+ n:`<circle cx="76" cy="78" r="54" fill="${D}"/><circle cx="76" cy="78" r="40" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/><circle cx="76" cy="78" r="30" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/><circle cx="76" cy="78" r="19" fill="#ffd34d"/><circle cx="76" cy="78" r="5" fill="${D}"/><path d="M140 14v52l-34 32" stroke="${D}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ p:`<path d="M78 20c-40 0-64 26-64 56s26 52 58 52c14 0 14-10 10-18-5-12 4-20 16-20h20c14 0 22-8 22-22 0-28-26-48-62-48z" fill="#fff" stroke="${D}" stroke-width="4"/><g stroke="${D}" stroke-width="3"><circle cx="46" cy="58" r="10" fill="#d9512c"/><circle cx="76" cy="42" r="10" fill="#ffd34d"/><circle cx="108" cy="54" r="10" fill="#0b6e6a"/><circle cx="38" cy="88" r="10" fill="#aaa8ff"/></g>`,
+ j:`<path d="M44 40h72c22 0 34 26 36 60 1 20-20 24-32 6l-8-12H48l-8 12C28 124 7 120 8 100c2-34 14-60 36-60z" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M48 56v28M34 70h28" stroke="${D}" stroke-width="9" stroke-linecap="round"/><circle cx="106" cy="78" r="8" fill="#d9512c"/><circle cx="122" cy="62" r="8" fill="#0b6e6a"/>`,
  x:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
 const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${ARTE[k]||ARTE.x}</svg>`;
 // Personagens: moedas com rosto. tipo = facil | medio | mestre | letra do jogador
@@ -155,6 +175,10 @@ function erradas(r,base,p,campo,ok){ // três alternativas, preferindo a mesma r
  for(const q of [...mistura(base.filter(q=>q.reg===p.reg),r),...mistura(base,r)]){
   const v=q[campo];if(v==='-'||vis.has(v)||!ok(q,v,pr))continue;vis.add(v);out.push(v);if(out.length===3)break}
  return out}
+function anos(a,r){ // três anos plausíveis: quanto mais antigo o fato, maior a distância
+ const [mi,ma]=a>=1900?[2,13]:a>=1700?[4,32]:a>=1400?[6,45]:[25,130],out=[];
+ while(out.length<3){const v=a+(r()<.5?-1:1)*(mi+Math.floor(r()*(ma-mi+1)));if(v<2026&&!out.some(x=>Math.abs(x-v)<mi))out.push(v)}
+ return out.map(String)}
 function partida(k,s){
  const r=rng(VB+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
  const P=PAISES;
@@ -162,6 +186,7 @@ function partida(k,s){
  if(k==='b'){const B=P.filter(p=>!SEM_FIG.has(p.iso));return mistura(B,r).slice(0,7).map(p=>fecha({q:'De que país é esta bandeira?',img:p.iso,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
  if(k==='c')return mistura(P.filter(p=>p.cap!=='-'),r).slice(0,7).map(p=>fecha({q:`Qual é a capital ${p.de}?`,c:p.cap},erradas(r,P,p,'cap',()=>1)));
  if(k==='k'){const B=P.filter(p=>p.cod!=='-');return mistura(B,r).slice(0,7).map(p=>fecha({q:`${p.cod} é o código da moeda de que país?`,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
+ if(BANCO[k]&&T[k]){const v=new Set();return mistura(BANCO[k],r).filter(o=>!v.has(o.u)&&v.add(o.u)).slice(0,7).map(o=>fecha(o,o.w||(o.ano?anos(o.ano,r):mistura(o.pool.filter(x=>x!==o.c),r).slice(0,3))))}
  const B=k==='r'?BRASIL:k==='t'?TECNO:(achaTop(k)?.q||[]).map(l=>l.split('|'));
  return mistura(B,r).slice(0,7).map(l=>fecha({q:l[0],c:l[1]},l.slice(2,5)));
 }
@@ -220,9 +245,10 @@ function mostra(v){for(const i of['casa','topico','jogo','fim','editor'])$(i).hi
 const cartao=(k,sub)=>`<button class="top" data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
 function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
- const ks=[...LETRA,...MEUS.map(t=>t.id),...Object.values(TOPS).flat().map(t=>t.id)];
- $('tops').innerHTML=ks.map(k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1')).join('')+
- `<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('x')}<small>Com as suas perguntas</small></button>`;
+ const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
+ const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
+ $('tops').innerHTML=GRUPOS.map(([g,ks])=>`<h2>${g}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
+ `<h2>Criados por jogadores</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('x')}<small>Com as suas perguntas</small></button></div>`;
  if(m)mostra('casa');
 }
 function fantasmas(k){
@@ -256,14 +282,17 @@ const lados=()=>{$('le').innerHTML=`${av('eu',nick())}<div><span>${esc(nick())}<
 const som=()=>$('bsom').textContent=E.som?'Som ligado':'Som desligado';
 const empilha=(id,n)=>$(id).insertAdjacentHTML('beforeend',Array.from({length:Math.round(n/5)},(_,j)=>`<i style="animation-delay:${j*60}ms"></i>`).join(''));
 const bimg=iso=>BAND?.[iso]?`data:image/svg+xml,${encodeURIComponent(BAND[iso])}`:'';
-const rel=d=>{$('arco').setAttribute('stroke-dasharray',`${100-d} 100`);$('seg').textContent=Math.ceil((100-d)/10)};
+// moeda que rola pela pista enquanto o tempo acaba; nos 3 segundos finais fica vermelha, pulsa e faz tique
+const rel=d=>{const t=$('tempo'),n=Math.ceil((100-d)/10);t.style.setProperty('--r',1-d/100);
+ if(+$('seg').textContent!==n){$('seg').textContent=n;if(n<4&&n&&M?.fase==='vale'&&!M.eu)bip(880,.05,'square')}
+ t.classList.toggle('pressa',n<4)};
 function depois(x,ms,f){setTimeout(()=>{if(M===x)f()},ms)}
 function proxima(x){
- x.i++;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('ops').innerHTML='';
+ x.i++;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
  $('perg').innerHTML=x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2><p>Vale o dobro</p>';bip(330);
  depois(x,1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+`<h2>${esc(q.q)}</h2>`;
   depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}">${esc(o)}</button>`).join('');
-   x.fase='vale';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
+   x.fase='vale';$('tempo').className='';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
    const passo=ag=>{if(M!==x||x.fase!=='vale')return;
     // depois da sua resposta o relógio acelera, para não esperar a gravação à toa
     x.t+=Math.max(0,ag-ant)/100*(x.eu?3:1);ant=ag;const t=Math.min(100,x.t);rel(t);
@@ -275,7 +304,7 @@ function proxima(x){
 }
 function responde(j){
  const x=M;if(!x||x.fase!=='vale'||x.eu)return;const q=x.qs[x.i],d=j===4?100:Math.min(99,Math.round(x.t)),ok=j===q.ci,g=pts(x.i,ok,d);
- x.eu={j};x.a+=j;x.m.push(d);x.p+=g;const bs=[...$('ops').children];bs.forEach(b=>b.disabled=true);
+ x.eu={j};x.a+=j;x.m.push(d);x.p+=g;const bs=[...$('ops').children];bs.forEach(b=>b.disabled=true);$('tempo').classList.add('foi');
  if(bs[j])bs[j].className='eu '+(ok?'ok':'no');if(g)empilha('pe',g);lados();ok?(bip(660),bip(990,.14,'triangle',.08)):bip(170,.22,'square');
 }
 function revela(x,q,oa){
@@ -284,7 +313,7 @@ function revela(x,q,oa){
 }
 const cod=x=>`tt-${VB}${x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
 function lerCod(t){
- const c=/tt-(\d)([mbckrt])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c)return null;if(+c[1]!==VB)return'velho';
+ const c=/tt-(\d)([a-z])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c||!T[c[2]])return null;if(+c[1]!==VB)return'velho';
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
  return{k:c[2],s:c[3],op:{nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }

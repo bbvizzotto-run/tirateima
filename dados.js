@@ -206,3 +206,553 @@ Qual destas memórias perde os dados sem energia?|RAM|ROM|Flash|EEPROM
 Quantos bytes há em 1 KiB?|1024|1000|512|2048
 Quem deu nome ao código que corrige um bit errado?|Richard Hamming|David Huffman|Samuel Morse|Irving Reed
 `.trim().split('\n').map(l => l.split('|'));
+
+// ---------- tópicos da segunda leva ----------
+// Tabelas "obra|autor": as alternativas erradas saem dos outros autores do mesmo grupo.
+const linhas = t => t.trim().split('\n').map(l => l.split('|'));
+
+const ELEMENTOS = `H Hidrogênio,He Hélio,Li Lítio,Be Berílio,B Boro,C Carbono,N Nitrogênio,O Oxigênio,F Flúor,Ne Neônio,Na Sódio,Mg Magnésio,Al Alumínio,Si Silício,P Fósforo,S Enxofre,Cl Cloro,Ar Argônio,K Potássio,Ca Cálcio,Sc Escândio,Ti Titânio,V Vanádio,Cr Cromo,Mn Manganês,Fe Ferro,Co Cobalto,Ni Níquel,Cu Cobre,Zn Zinco,Ga Gálio,Ge Germânio,As Arsênio,Se Selênio,Br Bromo,Kr Criptônio,Rb Rubídio,Sr Estrôncio,Y Ítrio,Zr Zircônio,Nb Nióbio,Mo Molibdênio,Tc Tecnécio,Ru Rutênio,Rh Ródio,Pd Paládio,Ag Prata,Cd Cádmio,In Índio,Sn Estanho,Sb Antimônio,Te Telúrio,I Iodo,Xe Xenônio,Cs Césio,Ba Bário,La Lantânio,Ce Cério,Pr Praseodímio,Nd Neodímio,Pm Promécio,Sm Samário,Eu Európio,Gd Gadolínio,Tb Térbio,Dy Disprósio,Ho Hólmio,Er Érbio,Tm Túlio,Yb Itérbio,Lu Lutécio,Hf Háfnio,Ta Tântalo,W Tungstênio,Re Rênio,Os Ósmio,Ir Irídio,Pt Platina,Au Ouro,Hg Mercúrio,Tl Tálio,Pb Chumbo,Bi Bismuto,Po Polônio,At Astato,Rn Radônio,Fr Frâncio,Ra Rádio,Ac Actínio,Th Tório,Pa Protactínio,U Urânio`
+  .split(',').map((l, i) => { const [s, nome] = l.split(' '); return { s, nome, z: i + 1 }; });
+
+const ESTADOS = linhas(`
+do Acre|Rio Branco|Norte
+de Alagoas|Maceió|Nordeste
+do Amapá|Macapá|Norte
+do Amazonas|Manaus|Norte
+da Bahia|Salvador|Nordeste
+do Ceará|Fortaleza|Nordeste
+do Espírito Santo|Vitória|Sudeste
+de Goiás|Goiânia|Centro-Oeste
+do Maranhão|São Luís|Nordeste
+de Mato Grosso|Cuiabá|Centro-Oeste
+de Mato Grosso do Sul|Campo Grande|Centro-Oeste
+de Minas Gerais|Belo Horizonte|Sudeste
+do Pará|Belém|Norte
+da Paraíba|João Pessoa|Nordeste
+do Paraná|Curitiba|Sul
+de Pernambuco|Recife|Nordeste
+do Piauí|Teresina|Nordeste
+do Rio Grande do Norte|Natal|Nordeste
+do Rio Grande do Sul|Porto Alegre|Sul
+de Rondônia|Porto Velho|Norte
+de Roraima|Boa Vista|Norte
+de Santa Catarina|Florianópolis|Sul
+de Sergipe|Aracaju|Nordeste
+do Tocantins|Palmas|Norte`);
+
+const ESTADOS_EXTRA = linhas(`
+Quem nasce no Espírito Santo é…|Capixaba|Fluminense|Potiguar|Barriga-verde
+Quem nasce no Rio Grande do Norte é…|Potiguar|Capixaba|Alagoano|Sergipano
+Quem nasce no estado do Rio de Janeiro é…|Fluminense|Capixaba|Paulista|Potiguar
+Quem nasce na cidade de Salvador é…|Soteropolitano|Salvadorenho|Salvadorense|Ludovicense
+Quem nasce em São Luís do Maranhão é…|Ludovicense|Soteropolitano|Teresinense|Luisense
+Qual é o maior estado do Brasil em área?|Amazonas|Pará|Mato Grosso|Minas Gerais
+Qual é o menor estado do Brasil em área?|Sergipe|Alagoas|Espírito Santo|Rio de Janeiro
+Que estado tem mais municípios?|Minas Gerais|São Paulo|Bahia|Rio Grande do Sul
+Que estado foi criado pela Constituição de 1988?|Tocantins|Rondônia|Mato Grosso do Sul|Acre
+Que capital é cortada pela linha do Equador?|Macapá|Belém|Boa Vista|Manaus
+Que capital já se chamou Desterro?|Florianópolis|Vitória|Porto Alegre|Natal
+Que capital já se chamou Parahyba?|João Pessoa|Recife|Maceió|Teresina
+Qual foi a primeira capital do Brasil?|Salvador|Rio de Janeiro|São Paulo|Olinda
+Que cidade foi capital de Minas antes de Belo Horizonte?|Ouro Preto|Mariana|Diamantina|Sabará
+A que estado pertence Fernando de Noronha?|Pernambuco|Rio Grande do Norte|Ceará|Paraíba
+Em que estado fica a Chapada Diamantina?|Bahia|Goiás|Minas Gerais|Mato Grosso
+Em que estado fica o Jalapão?|Tocantins|Goiás|Maranhão|Piauí
+Em que estado fica Jericoacoara?|Ceará|Rio Grande do Norte|Maranhão|Bahia
+Em que estado fica a cidade de Bonito, das águas cristalinas?|Mato Grosso do Sul|Mato Grosso|Goiás|Paraná
+Em que cidade fica o Teatro Amazonas?|Manaus|Belém|Macapá|Porto Velho`);
+
+const ANOS = linhas(`
+a frota de Cabral chegou ao Brasil|1500
+Colombo chegou à América|1492
+foi assinado o Tratado de Tordesilhas|1494
+Vasco da Gama chegou à Índia|1498
+foi fundada a cidade de Salvador|1549
+foi fundada a cidade de São Paulo|1554
+foi fundada a cidade do Rio de Janeiro|1565
+a família real portuguesa chegou ao Brasil|1808
+o Brasil declarou independência|1822
+começou a Revolução Farroupilha|1835
+começou a Guerra do Paraguai|1864
+foi assinada a Lei Áurea|1888
+foi proclamada a República no Brasil|1889
+Tiradentes foi executado|1792
+aconteceu a Semana de Arte Moderna em São Paulo|1922
+Brasília foi inaugurada|1960
+foi promulgada a atual Constituição brasileira|1988
+Santos Dumont voou com o 14-Bis em Paris|1906
+começou a Revolução Francesa|1789
+os Estados Unidos declararam independência|1776
+a Argentina declarou independência|1816
+aconteceu a Batalha de Waterloo|1815
+terminou a Guerra Civil dos Estados Unidos|1865
+foi inaugurado o Canal de Suez|1869
+foi inaugurado o Canal do Panamá|1914
+aconteceu a primeira Olimpíada moderna, em Atenas|1896
+o Titanic afundou|1912
+começou a Primeira Guerra Mundial|1914
+terminou a Primeira Guerra Mundial|1918
+aconteceu a Revolução Russa|1917
+quebrou a Bolsa de Nova York|1929
+Alexander Fleming descobriu a penicilina|1928
+começou a Segunda Guerra Mundial|1939
+terminou a Segunda Guerra Mundial|1945
+a Índia se tornou independente|1947
+foi lançado o Sputnik|1957
+Yuri Gagarin foi ao espaço|1961
+começou a construção do Muro de Berlim|1961
+o ser humano pisou na Lua|1969
+aconteceu a Guerra das Malvinas|1982
+aconteceu o acidente de Chernobyl|1986
+caiu o Muro de Berlim|1989
+a União Soviética se dissolveu|1991
+Nelson Mandela foi eleito presidente da África do Sul|1994
+nasceu a ovelha Dolly|1996
+as notas e moedas de euro começaram a circular|2002
+um terremoto destruiu Lisboa|1755
+Lutero publicou as 95 teses|1517
+Constantinopla caiu diante dos otomanos|1453
+foi assinada a Magna Carta inglesa|1215
+caiu o Império Romano do Ocidente|476`);
+
+const LIVROS = { br: linhas(`
+Dom Casmurro|Machado de Assis
+Memórias Póstumas de Brás Cubas|Machado de Assis
+Grande Sertão: Veredas|Guimarães Rosa
+Vidas Secas|Graciliano Ramos
+Capitães da Areia|Jorge Amado
+Gabriela, Cravo e Canela|Jorge Amado
+A Hora da Estrela|Clarice Lispector
+O Tempo e o Vento|Erico Verissimo
+Macunaíma|Mário de Andrade
+Os Sertões|Euclides da Cunha
+O Cortiço|Aluísio Azevedo
+Iracema|José de Alencar
+Triste Fim de Policarpo Quaresma|Lima Barreto
+O Quinze|Rachel de Queiroz
+Reinações de Narizinho|Monteiro Lobato
+Auto da Compadecida|Ariano Suassuna
+Morte e Vida Severina|João Cabral de Melo Neto
+A Moreninha|Joaquim Manuel de Macedo
+Fogo Morto|José Lins do Rego
+Quarto de Despejo|Carolina Maria de Jesus
+Torto Arado|Itamar Vieira Junior
+Vestido de Noiva|Nelson Rodrigues
+O Alquimista|Paulo Coelho
+Ou Isto ou Aquilo|Cecília Meireles
+O Menino Maluquinho|Ziraldo`), mundo: linhas(`
+Dom Quixote|Miguel de Cervantes
+Os Lusíadas|Luís de Camões
+Ensaio sobre a Cegueira|José Saramago
+O Primo Basílio|Eça de Queirós
+Hamlet|William Shakespeare
+A Divina Comédia|Dante Alighieri
+Odisseia|Homero
+Cem Anos de Solidão|Gabriel García Márquez
+1984|George Orwell
+A Revolução dos Bichos|George Orwell
+Crime e Castigo|Fiódor Dostoiévski
+Guerra e Paz|Liev Tolstói
+Os Miseráveis|Victor Hugo
+A Metamorfose|Franz Kafka
+O Pequeno Príncipe|Antoine de Saint-Exupéry
+Orgulho e Preconceito|Jane Austen
+Frankenstein|Mary Shelley
+Drácula|Bram Stoker
+O Hobbit|J. R. R. Tolkien
+Admirável Mundo Novo|Aldous Huxley
+Moby Dick|Herman Melville
+O Velho e o Mar|Ernest Hemingway
+O Retrato de Dorian Gray|Oscar Wilde
+Madame Bovary|Gustave Flaubert
+Vinte Mil Léguas Submarinas|Júlio Verne
+Fausto|Johann Wolfgang von Goethe
+Ulisses|James Joyce
+Fahrenheit 451|Ray Bradbury
+O Estrangeiro|Albert Camus
+O Nome da Rosa|Umberto Eco
+Assassinato no Expresso do Oriente|Agatha Christie
+Um Estudo em Vermelho|Arthur Conan Doyle
+Oliver Twist|Charles Dickens
+Duna|Frank Herbert
+Eu, Robô|Isaac Asimov
+O Jogo da Amarelinha|Julio Cortázar
+Ficções|Jorge Luis Borges
+Em Busca do Tempo Perdido|Marcel Proust
+O Conto da Aia|Margaret Atwood
+O Iluminado|Stephen King`) };
+
+const FILMES = { br: linhas(`
+Cidade de Deus|Fernando Meirelles
+Central do Brasil|Walter Salles
+Ainda Estou Aqui|Walter Salles
+Tropa de Elite|José Padilha
+O Som ao Redor|Kleber Mendonça Filho
+O Agente Secreto|Kleber Mendonça Filho
+Deus e o Diabo na Terra do Sol|Glauber Rocha
+Terra em Transe|Glauber Rocha
+Carandiru|Hector Babenco
+O Auto da Compadecida|Guel Arraes
+Que Horas Ela Volta?|Anna Muylaert`), mundo: linhas(`
+Tubarão|Steven Spielberg
+E.T., o Extraterrestre|Steven Spielberg
+A Lista de Schindler|Steven Spielberg
+Pulp Fiction|Quentin Tarantino
+Kill Bill|Quentin Tarantino
+O Poderoso Chefão|Francis Ford Coppola
+Apocalypse Now|Francis Ford Coppola
+Titanic|James Cameron
+O Exterminador do Futuro|James Cameron
+A Origem|Christopher Nolan
+Oppenheimer|Christopher Nolan
+Interestelar|Christopher Nolan
+Psicose|Alfred Hitchcock
+Os Pássaros|Alfred Hitchcock
+2001: Uma Odisseia no Espaço|Stanley Kubrick
+Laranja Mecânica|Stanley Kubrick
+Taxi Driver|Martin Scorsese
+Os Bons Companheiros|Martin Scorsese
+Alien, o Oitavo Passageiro|Ridley Scott
+Gladiador|Ridley Scott
+Parasita|Bong Joon-ho
+A Viagem de Chihiro|Hayao Miyazaki
+Meu Amigo Totoro|Hayao Miyazaki
+Os Sete Samurais|Akira Kurosawa
+Star Wars, de 1977|George Lucas
+O Senhor dos Anéis: A Sociedade do Anel|Peter Jackson
+Cidadão Kane|Orson Welles
+Tempos Modernos|Charles Chaplin
+O Grande Ditador|Charles Chaplin
+Barbie|Greta Gerwig
+De Volta para o Futuro|Robert Zemeckis
+Forrest Gump|Robert Zemeckis
+Clube da Luta|David Fincher
+O Labirinto do Fauno|Guillermo del Toro
+A Forma da Água|Guillermo del Toro
+Edward Mãos de Tesoura|Tim Burton
+Os Fantasmas se Divertem|Tim Burton
+Tudo sobre Minha Mãe|Pedro Almodóvar
+Volver|Pedro Almodóvar
+A Doce Vida|Federico Fellini
+A Chegada|Denis Villeneuve
+Corra!|Jordan Peele
+Menina de Ouro|Clint Eastwood
+Três Homens em Conflito|Sergio Leone
+O Sexto Sentido|M. Night Shyamalan`) };
+
+const DISCOS = { br: linhas(`
+Construção|Chico Buarque
+Acabou Chorare|Novos Baianos
+Clube da Esquina|Milton Nascimento e Lô Borges
+Dois|Legião Urbana
+Cabeça Dinossauro|Titãs
+Da Lama ao Caos|Chico Science & Nação Zumbi
+Sobrevivendo no Inferno|Racionais MC's
+Transa|Caetano Veloso
+Roots|Sepultura
+Selvagem?|Os Paralamas do Sucesso
+A Tábua de Esmeralda|Jorge Ben Jor
+Expresso 2222|Gilberto Gil
+Krig-ha, Bandolo!|Raul Seixas
+Ideologia|Cazuza
+Fruto Proibido|Rita Lee
+A Revolta dos Dândis|Engenheiros do Hawaii
+Nós Vamos Invadir sua Praia|Ultraje a Rigor
+Vivendo e Não Aprendendo|Ira!
+Ventura|Los Hermanos
+Falso Brilhante|Elis Regina`), mundo: linhas(`
+Abbey Road|The Beatles
+The Dark Side of the Moon|Pink Floyd
+The Wall|Pink Floyd
+Thriller|Michael Jackson
+Nevermind|Nirvana
+Back in Black|AC/DC
+OK Computer|Radiohead
+The Joshua Tree|U2
+A Night at the Opera|Queen
+Appetite for Destruction|Guns N' Roses
+Master of Puppets|Metallica
+The Number of the Beast|Iron Maiden
+Paranoid|Black Sabbath
+Rumours|Fleetwood Mac
+Purple Rain|Prince
+Born in the U.S.A.|Bruce Springsteen
+Highway 61 Revisited|Bob Dylan
+Pet Sounds|The Beach Boys
+London Calling|The Clash
+Machine Head|Deep Purple
+Moving Pictures|Rush
+Ten|Pearl Jam
+Like a Virgin|Madonna
+21|Adele
+Random Access Memories|Daft Punk
+Hotel California|Eagles
+Exile on Main St.|The Rolling Stones`) };
+
+const COMPOSITORES = linhas(`
+As Quatro Estações|Antonio Vivaldi
+O Lago dos Cisnes|Piotr Tchaikovsky
+O Quebra-Nozes|Piotr Tchaikovsky
+A Flauta Mágica|Wolfgang Amadeus Mozart
+As Bodas de Fígaro|Wolfgang Amadeus Mozart
+Aida|Giuseppe Verdi
+La Traviata|Giuseppe Verdi
+O Barbeiro de Sevilha|Gioachino Rossini
+Carmen|Georges Bizet
+Bolero|Maurice Ravel
+Concertos de Brandemburgo|Johann Sebastian Bach
+Sonata ao Luar|Ludwig van Beethoven
+Clair de Lune|Claude Debussy
+A Sagração da Primavera|Igor Stravinsky
+Bachianas Brasileiras|Heitor Villa-Lobos
+Madame Butterfly|Giacomo Puccini
+O Anel do Nibelungo|Richard Wagner
+Rhapsody in Blue|George Gershwin
+Os Planetas|Gustav Holst
+O Carnaval dos Animais|Camille Saint-Saëns
+Pedro e o Lobo|Serguei Prokofiev`);
+
+const QUADROS = { br: linhas(`
+Abaporu|Tarsila do Amaral
+Operários|Tarsila do Amaral
+Os Retirantes|Candido Portinari
+O Lavrador de Café|Candido Portinari
+Independência ou Morte|Pedro Américo
+A Primeira Missa no Brasil|Victor Meirelles
+O Homem Amarelo|Anita Malfatti
+Caipira Picando Fumo|Almeida Júnior
+Cinco Moças de Guaratinguetá|Di Cavalcanti`), mundo: linhas(`
+Mona Lisa|Leonardo da Vinci
+A Última Ceia, em Milão|Leonardo da Vinci
+A Noite Estrelada|Vincent van Gogh
+Os Comedores de Batata|Vincent van Gogh
+Guernica|Pablo Picasso
+As Senhoritas de Avignon|Pablo Picasso
+A Persistência da Memória|Salvador Dalí
+O Grito|Edvard Munch
+Moça com Brinco de Pérola|Johannes Vermeer
+A Ronda Noturna|Rembrandt
+O Nascimento de Vênus|Sandro Botticelli
+As Meninas|Diego Velázquez
+O Beijo|Gustav Klimt
+A Criação de Adão|Michelangelo
+A Escola de Atenas|Rafael
+Impressão, Nascer do Sol|Claude Monet
+O Três de Maio de 1808|Francisco de Goya
+O Jardim das Delícias Terrenas|Hieronymus Bosch
+A Liberdade Guiando o Povo|Eugène Delacroix
+A Balsa da Medusa|Théodore Géricault
+A Traição das Imagens|René Magritte
+Nighthawks|Edward Hopper
+American Gothic|Grant Wood
+Latas de Sopa Campbell|Andy Warhol
+O Casal Arnolfini|Jan van Eyck
+A Grande Onda de Kanagawa|Katsushika Hokusai
+Uma Tarde de Domingo na Ilha de Grande Jatte|Georges Seurat
+Baile no Moulin de la Galette|Pierre-Auguste Renoir
+O Enterro do Conde de Orgaz|El Greco
+Caminhante sobre o Mar de Névoa|Caspar David Friedrich
+A Morte de Marat|Jacques-Louis David`) };
+
+const PERSONAGENS = linhas(`
+Link|The Legend of Zelda
+Samus Aran|Metroid
+Master Chief|Halo
+Solid Snake|Metal Gear
+Cloud Strife|Final Fantasy
+Kratos|God of War
+Lara Croft|Tomb Raider
+Leon S. Kennedy|Resident Evil
+Chun-Li|Street Fighter
+Scorpion|Mortal Kombat
+Gordon Freeman|Half-Life
+Geralt de Rívia|The Witcher
+Pikachu|Pokémon
+Dr. Eggman|Sonic
+Bowser|Super Mario
+Ellie|The Last of Us
+Arthur Morgan|Red Dead Redemption
+Ezio Auditore|Assassin's Creed
+Nathan Drake|Uncharted
+GLaDOS|Portal
+Kazuya Mishima|Tekken
+Aloy|Horizon
+Comandante Shepard|Mass Effect
+Carl "CJ" Johnson|Grand Theft Auto
+Tom Nook|Animal Crossing
+Terry Bogard|Fatal Fury
+Alucard|Castlevania
+Dr. Wily|Mega Man
+Steve|Minecraft`);
+
+const ESTUDIOS = linhas(`
+Pac-Man|Namco
+Space Invaders|Taito
+Street Fighter II|Capcom
+Doom|id Software
+World of Warcraft|Blizzard
+Half-Life|Valve
+The Sims|Maxis
+Fortnite|Epic Games
+Metal Gear Solid|Konami
+Final Fantasy VII|Square
+Grand Theft Auto V|Rockstar
+League of Legends|Riot Games
+The Witcher 3|CD Projekt Red
+Elden Ring|FromSoftware
+Skyrim|Bethesda
+Among Us|Innersloth
+Halo: Combat Evolved|Bungie
+The Last of Us|Naughty Dog
+Pong|Atari
+Age of Empires II|Ensemble Studios`);
+
+const CONSOLES = linhas(`
+Mega Drive|Sega
+Dreamcast|Sega
+PlayStation 2|Sony
+Game Boy|Nintendo
+GameCube|Nintendo
+Xbox 360|Microsoft
+Neo Geo|SNK
+Jaguar|Atari
+Odyssey, de 1972|Magnavox
+PC Engine|NEC
+WonderSwan|Bandai
+N-Gage|Nokia
+Steam Deck|Valve
+Intellivision|Mattel`);
+
+// Copa: ano | campeão | sede
+const COPAS = linhas(`
+1930|Uruguai|Uruguai
+1934|Itália|Itália
+1938|Itália|França
+1950|Uruguai|Brasil
+1954|Alemanha|Suíça
+1958|Brasil|Suécia
+1962|Brasil|Chile
+1966|Inglaterra|Inglaterra
+1970|Brasil|México
+1974|Alemanha|Alemanha
+1978|Argentina|Argentina
+1982|Itália|Espanha
+1986|Argentina|México
+1990|Alemanha|Itália
+1994|Brasil|Estados Unidos
+1998|França|França
+2002|Brasil|Coreia do Sul e Japão
+2006|Itália|Alemanha
+2010|Espanha|África do Sul
+2014|Alemanha|Brasil
+2018|França|Rússia
+2022|Argentina|Catar`);
+
+const ESTADIOS = { br: linhas(`
+Beira-Rio|Internacional
+Vila Belmiro|Santos
+São Januário|Vasco
+Allianz Parque|Palmeiras
+Morumbi|São Paulo
+Ilha do Retiro|Sport
+Arruda|Santa Cruz
+Arena da Baixada|Athletico Paranaense
+Couto Pereira|Coritiba`), mundo: linhas(`
+Camp Nou|Barcelona
+Old Trafford|Manchester United
+Anfield|Liverpool
+La Bombonera|Boca Juniors
+Monumental de Núñez|River Plate
+Signal Iduna Park|Borussia Dortmund
+Santiago Bernabéu|Real Madrid`) };
+
+const FUTEBOL_EXTRA = linhas(`
+Quem fez o gol da "mão de Deus", em 1986?|Diego Maradona|Mario Kempes|Jorge Valdano|Gabriel Batistuta
+Qual foi o placar de Alemanha e Brasil na semifinal de 2014?|7 a 1|5 a 1|6 a 1|7 a 0
+Quem era o goleiro titular do Brasil no penta?|Marcos|Dida|Taffarel|Rogério Ceni
+Quem era o técnico do Brasil no penta?|Luiz Felipe Scolari|Carlos Alberto Parreira|Zagallo|Vanderlei Luxemburgo
+Quem era o técnico do Brasil no tetra?|Carlos Alberto Parreira|Zagallo|Telê Santana|Luiz Felipe Scolari
+Quem era o técnico do Brasil na Copa de 1982?|Telê Santana|Zagallo|Cláudio Coutinho|Sebastião Lazaroni
+Quem perdeu o último pênalti da final de 1994?|Roberto Baggio|Franco Baresi|Paolo Maldini|Daniele Massaro
+Quem fez os dois gols do Brasil na final de 2002?|Ronaldo|Rivaldo|Ronaldinho|Kaká
+Que clube é chamado de Raposa?|Cruzeiro|Atlético Mineiro|América Mineiro|Fortaleza
+Que clube é chamado de Peixe?|Santos|Botafogo|Avaí|Remo
+Que clube é chamado de Timão?|Corinthians|Palmeiras|Flamengo|Bahia
+Em que estádio o Uruguai venceu o Brasil em 1950?|Maracanã|Pacaembu|São Januário|Centenário`);
+
+const ASTRONOMIA = linhas(`
+Qual é o maior planeta do Sistema Solar?|Júpiter|Saturno|Netuno|Urano
+Qual é o planeta mais próximo do Sol?|Mercúrio|Vênus|Marte|Terra
+Qual é o planeta mais quente do Sistema Solar?|Vênus|Mercúrio|Marte|Júpiter
+Que planeta gira quase deitado?|Urano|Netuno|Saturno|Vênus
+Que planeta é menos denso que a água?|Saturno|Júpiter|Urano|Netuno
+Em que planeta o giro em torno de si é o mais lento?|Vênus|Mercúrio|Marte|Netuno
+Titã é lua de que planeta?|Saturno|Júpiter|Urano|Netuno
+Europa é lua de que planeta?|Júpiter|Saturno|Marte|Urano
+Tritão é lua de que planeta?|Netuno|Urano|Saturno|Júpiter
+Fobos é lua de que planeta?|Marte|Júpiter|Saturno|Netuno
+Titânia é lua de que planeta?|Urano|Saturno|Netuno|Júpiter
+Encélado é lua de que planeta?|Saturno|Júpiter|Netuno|Marte
+Qual é a maior lua do Sistema Solar?|Ganimedes|Titã|Calisto|Lua
+Caronte é a maior lua de que corpo?|Plutão|Éris|Ceres|Netuno
+Em que planeta fica o Monte Olimpo, o maior vulcão conhecido?|Marte|Vênus|Mercúrio|Terra
+Em que planeta fica a Grande Mancha Vermelha?|Júpiter|Marte|Saturno|Netuno
+Qual é a estrela mais próxima do Sol?|Proxima Centauri|Sirius|Alfa Centauri A|Estrela de Barnard
+Qual é a estrela mais brilhante do céu noturno?|Sirius|Canopus|Betelgeuse|Vega
+Qual é a grande galáxia mais próxima da Via Láctea?|Andrômeda|Triângulo|Sombrero|Redemoinho
+Quanto tempo a luz do Sol leva até a Terra?|Cerca de 8 minutos|Cerca de 8 segundos|Cerca de 1 hora|Cerca de 1 dia
+Que cometa volta a cada 76 anos, mais ou menos?|Halley|Hale-Bopp|Encke|Hyakutake
+Em que ano Plutão deixou de ser classificado como planeta?|2006|2001|2010|1998
+Que sonda passou por Plutão em 2015?|New Horizons|Voyager 2|Cassini|Juno
+Qual é a sonda mais distante da Terra?|Voyager 1|Voyager 2|Pioneer 10|New Horizons
+Que sonda orbitou Saturno até 2017?|Cassini|Galileo|Juno|Magellan
+Que jipe da NASA pousou em Marte em 2021?|Perseverance|Curiosity|Opportunity|Spirit
+Que telescópio espacial foi lançado em 1990?|Hubble|James Webb|Spitzer|Kepler
+Que telescópio espacial foi lançado no Natal de 2021?|James Webb|Hubble|Chandra|Kepler
+Quem ficou em órbita da Lua na missão Apollo 11?|Michael Collins|Buzz Aldrin|Jim Lovell|Pete Conrad
+Quem foi a primeira mulher no espaço?|Valentina Tereshkova|Sally Ride|Svetlana Savitskaya|Mae Jemison
+Quem foi o primeiro brasileiro no espaço?|Marcos Pontes|Santos Dumont|Cesar Lattes|Marcelo Gleiser
+Quem descobriu que as órbitas dos planetas são elipses?|Johannes Kepler|Galileu Galilei|Nicolau Copérnico|Tycho Brahe
+Quem descobriu Urano?|William Herschel|Galileu Galilei|Edmond Halley|Clyde Tombaugh
+Quem descobriu Plutão?|Clyde Tombaugh|Percival Lowell|William Herschel|Edwin Hubble
+As Três Marias ficam em que constelação?|Órion|Escorpião|Touro|Cruzeiro do Sul
+Antares é a estrela mais brilhante de que constelação?|Escorpião|Leão|Virgem|Sagitário
+Qual é a estrela mais brilhante do Cruzeiro do Sul?|Acrux|Mimosa|Gacrux|Rubídea
+De que elemento o Sol é feito em maior parte?|Hidrogênio|Hélio|Oxigênio|Carbono
+Estrelas de que cor são as mais quentes?|Azuis|Vermelhas|Amarelas|Laranja
+A unidade astronômica equivale à distância entre a Terra e…|O Sol|A Lua|Marte|Plutão
+Um parsec vale cerca de quantos anos-luz?|3,26|1|9,46|12
+O que fica entre as órbitas de Marte e Júpiter?|O cinturão de asteroides|O cinturão de Kuiper|A nuvem de Oort|Os anéis de Saturno`);
+
+// Cada pergunta: q (texto), c (certa), u (chave para não repetir o assunto na partida)
+// e w (três erradas fixas), pool (de onde sortear) ou ano (gera anos próximos).
+const unicos = l => [...new Set(l)];
+const obras = (tab, texto) => { const pool = unicos(tab.map(l => l[1])); return tab.map(([o, c]) => ({ q: texto(o), c, u: c, pool })); };
+const fixas = tab => tab.map(([q, c, ...w]) => ({ q, c, w, u: q }));
+const semDe = de => de.replace(/^(do|da|de) /, '');
+const BANCO = {
+  e: ELEMENTOS.flatMap(x => {
+    const perto = f => { const p = ELEMENTOS.filter(y => y !== x && (y.nome[0] === x.s[0] || y.s[0] === x.s[0])); return (p.length > 5 ? p : ELEMENTOS.filter(y => y !== x)).map(f); };
+    return [
+      { q: `Que elemento tem o símbolo ${x.s}?`, c: x.nome, u: x.s, pool: perto(y => y.nome) },
+      { q: `Qual é o símbolo ${/^(Prata|Platina)$/.test(x.nome) ? 'da' : 'do'} ${x.nome.toLowerCase()}?`, c: x.s, u: x.s, pool: perto(y => y.s) },
+      ...(x.z <= 36 ? [{ q: `Que elemento tem número atômico ${x.z}?`, c: x.nome, u: x.s, pool: ELEMENTOS.filter(y => y !== x && Math.abs(y.z - x.z) < 7).map(y => y.nome) }] : []),
+    ];
+  }),
+  u: [...ESTADOS.flatMap(([de, cap, reg]) => [
+    { q: `Qual é a capital ${de}?`, c: cap, u: cap, pool: ESTADOS.map(e => e[1]) },
+    { q: `${cap} é a capital de que estado?`, c: semDe(de), u: cap, pool: ESTADOS.map(e => semDe(e[0])) },
+    { q: `Qual é a região ${de}?`, c: reg, u: cap, pool: ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'] },
+  ]), ...fixas(ESTADOS_EXTRA)],
+  h: ANOS.map(([o, a]) => ({ q: `Em que ano ${o}?`, c: a, u: o, ano: +a })),
+  l: [...obras(LIVROS.br, o => `Quem escreveu “${o}”?`), ...obras(LIVROS.mundo, o => `Quem escreveu “${o}”?`)],
+  f: [...obras(FILMES.br, o => `Quem dirigiu “${o}”?`), ...obras(FILMES.mundo, o => `Quem dirigiu “${o}”?`)],
+  n: [...obras(DISCOS.br, o => `De quem é o disco “${o}”?`), ...obras(DISCOS.mundo, o => `De quem é o disco “${o}”?`), ...obras(COMPOSITORES, o => `Quem compôs “${o}”?`)],
+  p: [...obras(QUADROS.br, o => `Quem pintou “${o}”?`), ...obras(QUADROS.mundo, o => `Quem pintou “${o}”?`)],
+  j: [...obras(PERSONAGENS, o => `De que série de jogos é ${o}?`), ...obras(ESTUDIOS, o => `Que empresa criou ${o}?`), ...obras(CONSOLES, o => `Que empresa lançou o console ${o}?`)],
+  g: [...COPAS.flatMap(([a, c, s]) => [
+    { q: `Que seleção venceu a Copa de ${a}?`, c, u: a, pool: unicos(COPAS.map(x => x[1])) },
+    { q: `Onde foi disputada a Copa de ${a}?`, c: s, u: a, pool: unicos(COPAS.map(x => x[2])) },
+  ]), ...[ESTADIOS.br, ESTADIOS.mundo].flatMap(t => obras(t, o => `De que clube é o estádio ${o}?`)), ...fixas(FUTEBOL_EXTRA)],
+  a: fixas(ASTRONOMIA),
+};

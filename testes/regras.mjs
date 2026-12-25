@@ -9,15 +9,16 @@ const trecho = (de, ate) => {
   return html.slice(a, z);
 };
 // O motor fica dentro do index.html; aqui se usa só a parte que não depende da tela.
-const { partida, semente, SEM_FIG, PAISES } = new Function(`
+const { partida, semente, SEM_FIG, PAISES, T, GRUPOS } = new Function(`
   ${ler('dados.js')}
   const achaTop = () => null;
-  ${trecho("const LETRA=", 'const T={')}
+  ${trecho('const VB=', 'const ARTE=')}
   ${trecho('// ---------- sorteio', '// ---------- pontuação')}
-  return { partida, semente, SEM_FIG, PAISES };`)();
+  return { partida, semente, SEM_FIG, PAISES, T, GRUPOS };`)();
 
 const falhas = new Set(), vistas = {};
-for (const topico of 'mbckrt') {
+if (GRUPOS.map(g => g[1]).join('').split('').sort().join() !== Object.keys(T).sort().join()) falhas.add('GRUPOS e T não têm os mesmos tópicos');
+for (const topico in T) {
   vistas[topico] = new Set();
   for (let i = 0; i < 4000; i++) {
     const s = semente(), p = partida(topico, s);

@@ -21,7 +21,12 @@ Depois abra <http://localhost:8000>.
 | Código de desafio | A partida inteira cabe num texto curto, que se manda por mensagem |
 | Você mesmo | Repete a sua melhor partida no tópico, sem somar experiência |
 
-Tópicos: Moedas do mundo, Bandeiras, Capitais, Códigos de moeda, Dinheiro do Brasil e Tecnologia. Também dá para criar tópicos dentro do jogo.
+São 16 tópicos em quatro grupos, e também dá para criar tópicos dentro do jogo:
+
+- **Mundo:** Moedas do mundo, Bandeiras, Capitais e Códigos de moeda
+- **Brasil:** Dinheiro do Brasil, Estados do Brasil e Futebol
+- **Ciência e tecnologia:** Elementos químicos, Astronomia e Tecnologia
+- **Cultura:** História, Literatura, Cinema, Música, Pintura e Videogames
 
 ## Regras
 
@@ -46,11 +51,13 @@ O progresso fica no `localStorage`. Quando a página roda como artifact do Claud
 
 ## Acrescentar perguntas
 
-Em `dados.js`, cada linha de `BRASIL` e `TECNO` segue este formato:
+Em `dados.js`, as listas de perguntas prontas (`BRASIL`, `TECNO`, `ASTRONOMIA` e as terminadas em `_EXTRA`) seguem este formato:
 
 ```text
 pergunta|resposta certa|errada|errada|errada
 ```
+
+As outras listas são tabelas, como `obra|autor`, e o jogo sorteia as alternativas erradas entre as demais linhas do mesmo grupo.
 
 Qualquer mudança em `dados.js` altera o sorteio. Aumente `VB` no `index.html` para que os códigos antigos sejam recusados com um aviso, em vez de abrirem perguntas trocadas. As partidas já gravadas também deixam de corresponder às perguntas.
 
@@ -63,7 +70,7 @@ python testes/partida.py
 
 ## Limites conhecidos
 
-- As perguntas ainda não foram conferidas uma a uma em fontes externas.
+- Moedas, capitais e símbolos químicos foram conferidos com os pacotes `world-countries` e `periodic-table`. As perguntas dos outros tópicos ainda não foram conferidas em fontes externas.
 - Tópicos criados no jogo não geram código de desafio.
 - Dinheiro do Brasil e Tecnologia têm cerca de 25 perguntas cada, e por isso se repetem logo.
 - Bolívia e Sérvia ficam fora de Bandeiras, porque os desenhos são pesados demais.
