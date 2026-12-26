@@ -79,7 +79,7 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,
 <form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Recebeu um código ou link de desafio? Cole aqui para enfrentar a partida gravada, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
 <div id="barra" hidden><p id="bq" role="status"></p><button class="bt l" id="bl" data-a="limpa">Limpar</button><button class="bt" id="bv" data-a="vai">Escolher rival</button></div>
 <p id="nuvem" class="pq" role="status" style="margin-top:20px"></p>
-<p class="pq fonte">Parte das perguntas vem de bases públicas, como OurAirports, Mammal Diversity Database, Banco Mundial e PokéAPI. <a href="https://github.com/bbvizzotto-run/tirateima/blob/main/FONTES.md" style="color:inherit">Fontes e licenças</a>. Pokémon é marca da Nintendo; este jogo não tem ligação com ela.</p>
+<p class="pq fonte">Parte das perguntas vem de bases públicas, como Fjelstul World Cup Database, OurAirports, National Gallery of Art e PokéAPI. <a href="https://github.com/bbvizzotto-run/tirateima/blob/main/FONTES.md" style="color:inherit">Fontes e licenças</a>. Pokémon é marca da Nintendo; este jogo não tem ligação com ela.</p>
 </main>
 
 <style>
@@ -154,10 +154,13 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 
 <script src="publicos.js"></script>
 <script src="dados.js"></script>
+<script src="publicos2.js"></script>
+<script src="dados2.js"></script>
 <script>
 {
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const VB=1;
+// Edição do banco. A 1 sorteia só de dados.js e nunca muda, para os links e as partidas antigas; a 2 soma dados2.js.
+const VB=2;
 const GRUPOS=[['Mundo','mbckoivw'],['Brasil','rud'],['Ciência e tecnologia','eatyxz'],['Esporte e jogos','gqjs'],['Cultura','hlfnpN']];
 const T={
  m:{nome:'Moedas do mundo',cor:'#f8c63d'},b:{nome:'Bandeiras',cor:'#ff8d70'},c:{nome:'Capitais',cor:'#79c6ff'},
@@ -236,22 +239,30 @@ function anos(a,r){ // três anos plausíveis: quanto mais antigo o fato, maior 
  return out.map(String)}
 // Partida mista: a chave é "*" e os tópicos em ordem, separados por ponto. As 7 perguntas se dividem por igual.
 const mistoK=k=>k?.[0]==='*',idsDe=k=>mistoK(k)?k.slice(1).split('.'):[k],juntaK=l=>l.length>1?'*'+[...new Set(l)].sort().join('.'):l[0];
-function mista(k,s){
- const o=mistura(idsDe(k),rng(VB+k+s)),n={};
- return Array.from({length:7},(_,i)=>{const t=o[i%o.length];n[t]=(n[t]??-1)+1;const q=partida(t,s)[n[t]];return q&&{...q,t}}).filter(Boolean);
+function mista(k,s,e){
+ const o=mistura(idsDe(k),rng(e+k+s)),n={};
+ return Array.from({length:7},(_,i)=>{const t=o[i%o.length];n[t]=(n[t]??-1)+1;const q=partida(t,s,e)[n[t]];return q&&{...q,t}}).filter(Boolean);
 }
-function partida(k,s){
- if(mistoK(k))return mista(k,s);
- const r=rng(VB+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
+function partida(k,s,e=VB){
+ if(mistoK(k))return mista(k,s,e);
+ const BX=e>1?BANCO2:BANCO,r=rng(e+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
  const P=PAISES;
+ if(e<2){
  if(k==='m')return mistura(P,r).filter((p,i,a)=>p.moeda!=='Euro'||a.slice(0,i).filter(q=>q.moeda==='Euro').length<1).filter((p,i,a)=>a.findIndex(q=>q.moeda===p.moeda)===i).slice(0,7).map(p=>fecha({q:`Qual é a moeda ${p.de}?`,c:p.moeda},erradas(r,P,p,'moeda',(q,v,pr)=>pr(v)!==pr(p.moeda)&&v!==p.junto)));
  if(k==='b'){const B=P.filter(p=>!SEM_FIG.has(p.iso));return mistura(B,r).slice(0,7).map(p=>fecha({q:'De que país é esta bandeira?',img:p.iso,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
  if(k==='c')return mistura(P.filter(p=>p.cap!=='-'),r).slice(0,7).map(p=>fecha({q:`Qual é a capital ${p.de}?`,c:p.cap},erradas(r,P,p,'cap',()=>1)));
  if(k==='k'){const B=P.filter(p=>p.cod!=='-');return mistura(B,r).slice(0,7).map(p=>fecha({q:`${p.cod} é o código da moeda de que país?`,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
- if(BANCO[k]&&T[k]){const v=new Set();return mistura(BANCO[k],r).filter(o=>!v.has(o.u)&&v.add(o.u)).slice(0,7).map(o=>fecha(o,o.w||(o.ano?anos(o.ano,r):o.resto?tres([...mistura(o.pool,r),...mistura(o.resto,r)],o.c):tres(mistura(o.pool.filter(x=>x!==o.c),r),o.c))))}
+ }
+ if(BX[k]&&T[k]){const v=new Set();return mistura(BX[k],r).filter(o=>!v.has(o.u)&&v.add(o.u)).slice(0,7).map(o=>fecha(o,o.w||(o.ano?anos(o.ano,r):o.resto?tres([...mistura(o.pool,r),...mistura(o.resto,r)],o.c):tres(mistura(o.pool.filter(x=>x!==o.c),r),o.c))))}
  const B=k==='r'?BRASIL:k==='t'?TECNO:(achaTop(k)?.q||[]).map(l=>l.split('|'));
  return mistura(B,r).slice(0,7).map(l=>fecha({q:l[0],c:l[1]},l.slice(2,5)));
 }
+// Contra a máquina, entre várias sementes fica a que traz menos perguntas já vistas.
+const marca=q=>(rng(q.q+(q.img||'')+q.c)()*1679616|0).toString(36);
+function novaSemente(k){
+ const ja=new Set(E.q||[]);let boa,min=8;
+ for(let i=0;i<60&&min;i++){const s=semente(),n=partida(k,s).filter(q=>ja.has(marca(q))).length;if(n<min){min=n;boa=s}}
+ return boa}
 // ---------- pontuação: 10 pelo acerto + até 10 pela rapidez; a última vale o dobro ----------
 const pts=(i,ok,dec)=>ok?Math.min(20,10+Math.ceil((100-dec)/10))*(i===6?2:1):0;
 const soma=(qs,run)=>qs.reduce((s,q,i)=>s+pts(i,+run.a[i]===q.ci,run.m[i]),0);
@@ -299,7 +310,7 @@ async function liga(){
   JOG={};s.docs.forEach(x=>{const y=x.data()||{};if(x.id===uid){if(!s.metadata?.fromCache&&!x.metadata?.hasPendingWrites){
     const xp={...(y.xp||{})};for(const k in E.xp)xp[k]=Math.max(xp[k]||0,E.xp[k]);
     const jun=[...E.runs,...(y.runs||[])],vis=new Set();
-    E={...E,nick:E.nick||y.nick||'',xp,v:Math.max(E.v,y.v||0),j:Math.max(E.j,y.j||0),runs:jun.filter(r=>limpaRun(r)&&!vis.has(r.t+r.s)&&vis.add(r.t+r.s)).slice(0,30).map(r=>({...r})),vistos:[...new Set([...E.vistos,...(y.vistos||[])])].slice(0,120)};
+    E={...E,nick:E.nick||y.nick||'',xp,v:Math.max(E.v,y.v||0),j:Math.max(E.j,y.j||0),runs:jun.filter(r=>limpaRun(r)&&!vis.has(r.t+r.s)&&vis.add(r.t+r.s)).slice(0,30).map(r=>({...r})),vistos:[...new Set([...E.vistos,...(y.vistos||[])])].slice(0,120),q:[...new Set([...(E.q||[]),...(y.q||[])])].slice(0,900)};
     if(document.activeElement!==$('nick'))$('nick').value=E.nick}}else JOG[x.id]=y});
   if(!s.metadata?.fromCache)pronto=true;refaz()},perdeu);
  db.collection('topicos').onSnapshot(s=>{
@@ -312,7 +323,7 @@ const refaz=()=>{if(V.v==='casa')casa(0);else if(V.v==='topico')topico(V.k,0)};
 // ---------- telas ----------
 function mostra(v){for(const i of['casa','topico','jogo','fim','convite','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
 // Só no visual sóbrio: painel do jogador, atalhos e progresso por tópico.
-const quantas=k=>({m:PAISES.length,b:PAISES.length-SEM_FIG.size,c:PAISES.filter(p=>p.cap!=='-').length,k:PAISES.filter(p=>p.cod!=='-').length,r:BRASIL.length,t:TECNO.length})[k]??(BANCO[k]&&T[k]?new Set(BANCO[k].map(q=>q.q)).size:achaTop(k)?.q.length||0);
+const quantas=k=>BANCO2[k]&&T[k]?new Set(BANCO2[k].map(q=>q.q+(q.img||''))).size:achaTop(k)?.q.length||0;
 const pct=k=>{const x=E.xp[k]||0,n=nivel(x);return 100*(x-baseN(n))/(150*n)};
 const linhaN=k=>{const n=nivel(E.xp[k]);return `<small>Nível ${n}, ${titulo(n)}<span class="pg"><i style="width:${pct(k)}%"></i></span></small>`};
 const recorde=k=>Math.max(0,...E.runs.filter(r=>!k||r.t===k).map(r=>r.p|0));
@@ -343,7 +354,7 @@ function barra(){
  GRUPOS.forEach(([,ks],i)=>{const b=document.querySelector(`[data-a=grupo][data-i="${i}"]`);if(b)b.textContent=[...ks].every(k=>SEL.has(k))?'Desmarcar grupo':'Marcar grupo'});
 }
 function fantasmas(k){
- const l=[];for(const id in JOG)for(const r of JOG[id].runs||[])if(limpaRun(r)&&r.t===k&&!E.vistos.includes(r.s))l.push({nome:String(JOG[id].nick||'Sem apelido').slice(0,16),tipo:'outro',run:{a:r.a,m:tempoNum(r.m)},s:r.s});
+ const l=[];for(const id in JOG)for(const r of JOG[id].runs||[])if(limpaRun(r)&&r.t===k&&!E.vistos.includes(r.s))l.push({nome:String(JOG[id].nick||'Sem apelido').slice(0,16),tipo:'outro',run:{a:r.a,m:tempoNum(r.m)},s:r.s,e:r.e||1});
  return l.slice(0,6)}
 let FANT=[];
 function topico(k,m=1){
@@ -363,11 +374,11 @@ function topico(k,m=1){
 
 // ---------- partida: todo adversário é uma gravação {respostas, tempos} reproduzida ao lado ----------
 let ac;function bip(f,d=.09,t='triangle',q=0){if(!E.som)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+q;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}}
-function comeca(k,op,s,cru){
+function comeca(k,op,s,e=VB){
  if(idsDe(k).includes('b')&&!BAND){casa();aviso('As bandeiras ainda estão carregando. Tente de novo em instantes.');return}
- const qs=partida(k,s);if(qs.length<7)return;
+ const qs=partida(k,s,e);if(qs.length<7)return;
  if(op.n)op.run=robo(op.n,qs);
- M={k,s,op,qs,i:-1,a:'',m:[],p:0,o:0,fase:''};
+ M={k,s,e,op,qs,i:-1,a:'',m:[],p:0,o:0,fase:''};
  pinta('jogo',k);$('pe').innerHTML=$('po').innerHTML='';$('ops').innerHTML='';lados();som();mostra('jogo');proxima(M);
 }
 const marcas=(a,n)=>`<i class="mk" aria-hidden="true">${M.qs.map((q,i)=>`<u class="${i<n?(+a[i]===q.ci?'s':'n'):''}"></u>`).join('')}</i>`;
@@ -405,16 +416,16 @@ function revela(x,q,oa){
  x.fase='revela';[...$('ops').children].forEach((b,j)=>{if(j===q.ci)b.classList.add('ok');else if(j!==x.eu.j&&j!==oa)b.classList.add('so');if(j===oa){if(j!==q.ci)b.classList.add('no');b.insertAdjacentHTML('beforeend',`<em class="c">rival${sob()&&x.go?` +${x.go}`:''}</em>`)}if(j===x.eu.j)b.insertAdjacentHTML('beforeend',`<em class="a">você${sob()&&x.gp?` +${x.gp}`:''}</em>`)});
  depois(x,1700,()=>proxima(x));
 }
-const cod=x=>`tt-${VB}${mistoK(x.k)?`-${idsDe(x.k).join('')}-`:x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
+const cod=x=>`tt-${x.e}${mistoK(x.k)?`-${idsDe(x.k).join('')}-`:x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
 // Dentro do Claude a página é privada, então o convite aponta para o site público.
 const SITE='https://bbvizzotto-run.github.io/tirateima/';
 const elo=x=>(window.claude?SITE:location.href.split('#')[0])+'#'+cod(x);
 const zap=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
 function lerCod(t){
  const c=/tt-(\d)([a-zN]|-[a-zN]{2,40}-)([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c)return null;
- const k=juntaK([...c[2].replace(/-/g,'')]);if(!temLink(k))return null;if(+c[1]!==VB)return'velho';
+ const k=juntaK([...c[2].replace(/-/g,'')]);if(!temLink(k))return null;if(+c[1]<1||+c[1]>VB)return'velho';
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
- return{k,s:c[3],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
+ return{k,s:c[3],e:+c[1],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }
 function compartilha(x,g){
  const l=elo(x),t=inf(x.k).nome,conv=`Fiz ${x.p} pontos em ${t} no Tira-teima. Consegue mais? ${l}`;
@@ -436,16 +447,16 @@ function doEndereco(){
  if(vis){document.documentElement.classList.toggle('sob',vis==='sobrio');E.vis=vis;salva();if(V.v==='casa')casa(0);return false}
  if(!/^#tt-/.test(location.hash)||M)return false;
  const c=lerCod(location.hash);try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
- if(!c||c==='velho'){casa();$('ecod').textContent=c?'O link é de uma versão antiga das perguntas. Peça um novo.':'O link de desafio veio incompleto. Peça para mandarem de novo.';$('fcod').scrollIntoView({block:'center'});return true}
+ if(!c||c==='velho'){casa();$('ecod').textContent=c?'O link é de uma versão mais nova do jogo. Recarregue a página e abra de novo.':'O link de desafio veio incompleto. Peça para mandarem de novo.';$('fcod').scrollIntoView({block:'center'});return true}
  convite(c);return true;
 }
 function acaba(x){
  const g=Math.sign(x.p-x.o),rev=!!x.op.eu,bonus=40+(g>0?100:0),mx=mistoK(x.k),part=mx?[...new Set(x.qs.map(q=>q.t))]:[x.k];
  const ganhos=part.map(k=>[k,E.xp[k]||0,rev?0:mx?x.qs.reduce((n,q,i)=>n+(q.t===k?pts(i,+x.a[i]===q.ci,x.m[i]):0),0)+Math.round(bonus/part.length):x.p+bonus]),[,ant,ganho]=ganhos[0];
- const r={t:x.k,s:x.s,a:x.a,m:tempoTxt(x.m),p:x.p};
+ const r={t:x.k,s:x.s,a:x.a,m:tempoTxt(x.m),p:x.p,e:x.e};
  E.j++;if(g>0)E.v++;E.xp={...E.xp,...Object.fromEntries(ganhos.map(([k,a,n])=>[k,a+n]))};
  if(!rev){const nk=[r,...E.runs.filter(y=>y.t===x.k)],best=[...nk].sort((a,b)=>b.p-a.p)[0];E.runs=[...new Set([best,...nk])].slice(0,4).concat(E.runs.filter(y=>y.t!==x.k)).slice(0,30)}
- E.vistos=[x.s,...E.vistos.filter(y=>y!==x.s)].slice(0,120);salva();M=null;
+ E.vistos=[x.s,...E.vistos.filter(y=>y!==x.s)].slice(0,120);E.q=[...new Set([...x.qs.map(marca),...(E.q||[])])].slice(0,900);salva();M=null;
  const n0=nivel(ant),n1=nivel(ant+ganho),xp=ant+ganho;bip(g>0?784:262,.2);bip(g>0?1046:196,.35,'triangle',.18);
  V.ult=x;pinta('fim',x.k);
  $('fim').innerHTML=`<div class="w" style="max-width:820px"><h1 tabindex="-1" style="text-align:center">${g>0?'Você venceu':g<0?`${esc(x.op.nome)} venceu`:'Empate'}</h1>
@@ -482,18 +493,18 @@ function grava(){
 }
 
 // ---------- eventos ----------
-const A={casa:()=>casa(),ja:d=>{SEL=null;V.k=d.k;comeca(d.k,{n:'medio',tipo:'medio',nome:NIV.medio[0]},semente())},
+const A={casa:()=>casa(),ja:d=>{SEL=null;V.k=d.k;comeca(d.k,{n:'medio',tipo:'medio',nome:NIV.medio[0]},novaSemente(d.k))},
  visual:()=>{const v=document.documentElement.classList.toggle('sob');E.vis=v?'sobrio':'colorido';salva();casa(0)},
  junta:d=>{const l=(d.k?idsDe(d.k):E.mix||[]).filter(existe);SEL=new Set(l);casa(d.k?1:0);if(!d.k)$('ir').querySelector('.mis').focus()},
  cancela:()=>{SEL=null;casa(0);$('ir').querySelector('.mis').focus()},limpa:()=>{SEL.clear();barra()},
  grupo:d=>{const ks=[...GRUPOS[d.i][1]],t=ks.every(k=>SEL.has(k));ks.forEach(k=>t?SEL.delete(k):SEL.add(k));barra()},
  vai:()=>{const l=[...SEL];if(!l.length)return;SEL=null;if(l.length>1){E.mix=l;salva()}topico(juntaK(l))},ir:d=>{const e=$('g'+d.i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})},
- aceita:async(d,b)=>{const c=CONV;if(!c)return;SEL=null;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s)},topico:d=>{if(SEL&&V.v==='casa'){SEL.has(d.k)?SEL.delete(d.k):SEL.add(d.k);return barra()}SEL=null;topico(d.k)},editor:d=>editor(d.k),grava,
- robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},semente()),
- fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s)},
- eu:()=>{const r=E.runs.filter(y=>y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(V.k,{nome:'Você antes',tipo:'outro',eu:1,run:{a:r.a,m:tempoNum(r.m)}},r.s)},
+ aceita:async(d,b)=>{const c=CONV;if(!c)return;SEL=null;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s,c.e)},topico:d=>{if(SEL&&V.v==='casa'){SEL.has(d.k)?SEL.delete(d.k):SEL.add(d.k);return barra()}SEL=null;topico(d.k)},editor:d=>editor(d.k),grava,
+ robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},novaSemente(V.k)),
+ fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s,f.e)},
+ eu:()=>{const r=E.runs.filter(y=>y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(V.k,{nome:'Você antes',tipo:'outro',eu:1,run:{a:r.a,m:tempoNum(r.m)}},r.s,r.e||1)},
  resp:d=>responde(+d.j),desistir:()=>{const k=M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
- denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},semente()):topico(x.k)},
+ denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},novaSemente(x.k)):topico(x.k)},
  apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>!idsDe(r.t).includes(d.k));salva(1);casa()},
  copia:async(d,b)=>{try{await navigator.clipboard.writeText(d.t);b.textContent='Copiado'}catch{const e=d.t===$('cc').textContent?$('cc'):b.closest('.cod').querySelector('p');getSelection().selectAllChildren(e);b.textContent='Selecionado: copie com o teclado'}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.({...b.dataset},b)});
@@ -501,9 +512,9 @@ document.addEventListener('keydown',e=>{if(V.v==='jogo'&&'1234'.includes(e.key)&
 document.addEventListener('input',e=>{if(e.target.id==='tq')confere()});
 $('nick').addEventListener('change',e=>{E.nick=e.target.value.trim().slice(0,16);salva()});
 $('fcod').addEventListener('submit',e=>{e.preventDefault();const c=lerCod($('codigo').value);
- if(!c||c==='velho'){$('ecod').textContent=c?'Este código é de uma versão antiga das perguntas. Peça um novo.':'Não reconheci esse desafio. Cole o link inteiro ou o código que começa com tt-.';return}
+ if(!c||c==='velho'){$('ecod').textContent=c?'Este código é de uma versão mais nova do jogo. Recarregue a página e tente de novo.':'Não reconheci esse desafio. Cole o link inteiro ou o código que começa com tt-.';return}
  if(E.vistos.includes(c.s)){$('ecod').textContent='Você já jogou esta partida, então as perguntas seriam repetidas.';return}
- $('ecod').textContent='';$('codigo').value='';comeca(c.k,c.op,c.s)});
+ $('ecod').textContent='';$('codigo').value='';comeca(c.k,c.op,c.s,c.e)});
 
 function inicia(d){
  if(d?.sel)SEL=new Set(d.sel.filter(existe));$('nick').value=E.nick;casa(0);
@@ -511,7 +522,7 @@ function inicia(d){
  liga().catch(()=>{});
 }
 addEventListener('hashchange',doEndereco);
-const BP=fetch('bandeiras.json').then(r=>r.json()).then(l=>{BAND=Object.fromEntries(l.map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
+const BP=Promise.all(['bandeiras.json','bandeiras2.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>{BAND=Object.fromEntries(l.flat().map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:V.v,sel:SEL&&[...SEL],k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data);

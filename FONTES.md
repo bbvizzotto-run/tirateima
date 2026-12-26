@@ -16,15 +16,39 @@
 | Pokémon | [PokéAPI](https://github.com/PokeAPI/pokeapi) | BSD 3-Clause, © 2013–2023 Paul Hallett e colaboradores |
 | Prêmio Nobel (até 2022) | [iaseth/nobel-prize-data](https://github.com/iaseth/nobel-prize-data) | MIT, © Ankur Seth |
 
+## Segunda leva
+
+`publicos2.js` é gerado por `ferramentas/gerar-publicos2.mjs`, também com as versões fixadas.
+
+| Tópico | Base | Licença |
+| --- | --- | --- |
+| Futebol (Copas até 2022) | [The Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup), © 2023 Joshua C. Fjelstul, Ph.D. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Futebol (Brasileirão desde 2003) | [adaoduque/Brasileirao_Dataset](https://github.com/adaoduque/Brasileirao_Dataset) | CC BY 4.0 |
+| Cinema | [DLu/oscar_data](https://github.com/DLu/oscar_data) | BSD 2-Clause, © 2022 David V. Lu!! |
+| Pintura | [National Gallery of Art, Open Data](https://github.com/NationalGalleryOfArt/opendata) | CC0 |
+| Literatura | [zygmuntz/goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Astronomia (luas) | [devstronomy/nasa-data-scraper](https://github.com/devstronomy/nasa-data-scraper), com dados da NASA | MIT |
+| Astronomia (constelações e estrelas) | [ofrohn/d3-celestial](https://github.com/ofrohn/d3-celestial) | BSD 3-Clause, © 2015 Olaf Frohn |
+| Música e Videogames (estúdios) | [TidyTuesday](https://github.com/rfordatascience/tidytuesday) | CC0 |
+| Moedas, Bandeiras, Capitais e Códigos de moeda (45 países) | [mledoze/countries](https://github.com/mledoze/countries) | ODbL 1.0 |
+| Cidades e DDDs, Estados do Brasil | [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) | MIT, © 2016 Kelvin S. do Prado |
+| Pokémon (gerações 3 e 4) | [PokéAPI](https://github.com/PokeAPI/pokeapi) | BSD 3-Clause |
+
+## CC BY-SA
+
+Os blocos `goleadores`, `premios`, `vices`, `tecnicos` e `finais` (da Fjelstul World Cup Database) e `livros` (do goodbooks-10k) de `publicos2.js` são adaptações: houve seleção de itens, tradução de nomes e mudança de formato. Eles ficam disponíveis sob a CC BY-SA 4.0, e não sob a licença do código. Os autores das bases não têm ligação com o jogo.
+
 Bandeiras: [flag-icons](https://github.com/lipis/flag-icons), MIT, em [bandeiras.LICENSE](bandeiras.LICENSE).
 
 ## ODbL
 
-Os blocos `paises` e `linguas` de `publicos.js` são um banco de dados derivado de mledoze/countries. Eles ficam disponíveis sob a [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), e não sob a licença do código.
+Os blocos `paises` e `linguas` de `publicos.js` e o bloco `paises` de `publicos2.js` são um banco de dados derivado de mledoze/countries. Eles ficam disponíveis sob a [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), e não sob a licença do código.
 
 ## Escrito à mão
 
 As perguntas dos outros tópicos, os nomes em português e algumas perguntas avulsas de Olimpíadas, Prêmio Nobel e Linguagens de programação foram escritos para o jogo. As cidades-sede olímpicas até 2016 foram comparadas com a base [Olympics do TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-07-27).
+
+A segunda leva (`dados2.js`) também tem listas escritas à mão, sobretudo de História, Tecnologia, Dinheiro do Brasil, Literatura, Pintura, Videogames e música brasileira. Elas foram relidas, mas não conferidas uma a uma em fontes externas.
 
 ## Marcas
 
@@ -43,3 +67,46 @@ Redistribution and use in source and binary forms, with or without modification,
 * Neither the name of PokéAPI nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## Licença do d3-celestial
+
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## Licença do oscar_data
+
+BSD 2-Clause License
+
+Copyright (c) 2022, David V. Lu!!
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
