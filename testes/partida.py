@@ -7,6 +7,7 @@ import functools
 import http.server
 import os
 import pathlib
+import re
 import threading
 
 from playwright.sync_api import sync_playwright
@@ -127,7 +128,9 @@ with sync_playwright() as p:
     eu, rival = joga(f, "#ops button:nth-child(4)")
     assert 0 <= eu <= 160 and 0 <= rival <= 160
     f.locator("#fim [data-a=casa]").click()
+    assert re.fullmatch(r"Nível \d+", f.locator("[data-k=h] small").inner_text())
     f.click("#bvis")
+    assert "Novato" in f.locator("[data-k=h] small").inner_text() or "Curioso" in f.locator("[data-k=h] small").inner_text()
     assert not f.evaluate("document.documentElement.classList.contains('sob')")
     assert not erros, erros
     nav.close()

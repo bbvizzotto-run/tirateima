@@ -313,7 +313,7 @@ let SEL=null; // null: escolha normal; Set: marcando tópicos para a partida mis
 const cartao=(k,sub)=>`<button class="top${SEL?.has(k)?' sim':''}"${SEL?` aria-pressed="${SEL.has(k)}"`:''} data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor};--tc:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
 function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
- const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
+ const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<span class="ti"><br>${titulo(nivel(E.xp[k]))}</span>`:'Nível 1');
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
  $('casa').classList.toggle('marca',!!SEL);$('bvis').textContent=sob()?'Usar visual colorido':'Usar visual sóbrio';
  $('ir').innerHTML=`<button class="mis" data-a="${SEL?'cancela':'junta'}">${SEL?'Cancelar mistura':'Misturar tópicos'}</button>`+GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
