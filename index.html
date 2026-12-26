@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
 <meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em dezesseis tópicos, como moedas, bandeiras, elementos químicos, cinema e futebol. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tira-teima">
+<meta property="og:title" content="Tira-teima: duelo de perguntas">
+<meta property="og:description" content="Sete perguntas, dez segundos cada. Escolha um tópico e desafie um amigo, mesmo que ele não esteja online.">
+<meta property="og:image" content="https://bbvizzotto-run.github.io/tirateima/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffd34d' stroke='%230b2a2b' stroke-width='6'/%3E%3Ccircle cx='23' cy='29' r='4'/%3E%3Ccircle cx='41' cy='29' r='4'/%3E%3Cpath d='M22 41q10 8 20 0' fill='none' stroke='%230b2a2b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#8fd8d2,#0c2f30);--ink:light-dark(#0b2a2b,#e2f6f3);--card:light-dark(#fff,#164445);--soft:light-dark(#c9eeea,#113a3b);--cobre:light-dark(#b63d1b,#ff9a74);--dk:#0b2a2b}
@@ -52,7 +59,7 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4{
 </section>
 <div id="tops"></div>
 <h2>Desafio por código</h2>
-<form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Um amigo jogou e mandou o código? Você enfrenta a partida dele, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
+<form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Recebeu um código ou link de desafio? Cole aqui para enfrentar a partida gravada, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
 <p id="nuvem" class="pq" role="status" style="margin-top:20px"></p>
 </main>
 
@@ -114,6 +121,13 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 .ap{border:2px solid #b3341a}
 </style>
 <section id="fim" hidden></section>
+<style>
+#convite{min-height:100%;color:var(--dk);display:grid;place-items:center;text-align:center}
+#convite h1{font-size:clamp(32px,7vw,56px);margin-top:14px}#convite .cara{width:min(210px,52vw)}#convite p{margin:14px auto 22px;max-width:40ch}
+#convite .campo{max-width:260px;margin:6px auto 18px;display:block;text-align:center}#convite .row{justify-content:center}
+.cod a.bt{display:inline-grid;place-items:center;min-height:44px;text-decoration:none}.cod h3{font-size:18px;margin:22px 0 6px}
+</style>
+<section id="convite" hidden></section>
 <section id="editor" hidden style="background:#f4c6a8"></section>
 
 <script src="dados.js"></script>
@@ -241,14 +255,14 @@ async function liga(){
 const refaz=()=>{if(V.v==='casa')casa(0);else if(V.v==='topico')topico(V.k,0)};
 
 // ---------- telas ----------
-function mostra(v){for(const i of['casa','topico','jogo','fim','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
+function mostra(v){for(const i of['casa','topico','jogo','fim','convite','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
 const cartao=(k,sub)=>`<button class="top" data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
 function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
  const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
  $('tops').innerHTML=GRUPOS.map(([g,ks])=>`<h2>${g}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
- `<h2>Criados por jogadores</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('x')}<small>Com as suas perguntas</small></button></div>`;
+ `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('x')}<small>Com as suas perguntas</small></button></div>`;
  if(m)mostra('casa');
 }
 function fantasmas(k){
@@ -263,7 +277,7 @@ function topico(k,m=1){
  <div class="duas"><div><h2 style="margin-top:0">Contra a máquina</h2>${Object.entries(NIV).map(([q,v])=>`<button class="adv" data-a="robo" data-n="${q}">${av(q)}<span><b>${v[0]}</b>${v[1]}</span></button>`).join('')}</div>
  <div><h2 style="margin-top:0">Contra quem não está aqui</h2>${FANT.map((f,j)=>`<button class="adv" data-a="fant" data-j="${j}">${av('outro',f.nome)}<span><b>${esc(f.nome)}</b>Partida gravada, espera resposta</span></button>`).join('')}
  ${minha?`<button class="adv" data-a="eu">${av('eu',nick())}<span><b>Você mesmo</b>Sua melhor partida: ${minha.p|0} pontos</span></button>`:''}
- ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${T[k]?'Jogue uma e, no fim, mande o código a um amigo: ele enfrenta a sua gravação quando puder.':'Tópicos criados por você não geram código: as gravações aparecem para quem abrir esta página.'}</p>`}
+ ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${T[k]?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
  ${rk.length>1?`<h2>Ranking do tópico</h2><ol class="rk">${rk.map((r,j)=>`<li><span>${j+1}</span><b>${esc(String(r.n).slice(0,16))}${r.eu?' (você)':''}</b><span>nível ${nivel(r.x)}</span></li>`).join('')}</ol>`:''}</div></div>
  ${meu?`<div class="row" style="margin-top:24px"><button class="bt" data-a="editor" data-k="${esc(k)}">Editar perguntas</button><button class="bt l" data-a="apaga" data-k="${esc(k)}">Apagar tópico</button></div>`:''}</div>`;
  $('topico').style.background=i.cor;$('topico').innerHTML=h;if(m)mostra('topico');
@@ -312,10 +326,35 @@ function revela(x,q,oa){
  depois(x,1700,()=>proxima(x));
 }
 const cod=x=>`tt-${VB}${x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
+// Dentro do Claude a página é privada, então o convite aponta para o site público.
+const SITE='https://bbvizzotto-run.github.io/tirateima/';
+const elo=x=>(window.claude?SITE:location.href.split('#')[0])+'#'+cod(x);
+const zap=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
 function lerCod(t){
  const c=/tt-(\d)([a-z])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c||!T[c[2]])return null;if(+c[1]!==VB)return'velho';
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
- return{k:c[2],s:c[3],op:{nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
+ return{k:c[2],s:c[3],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
+}
+function compartilha(x,g){
+ const l=elo(x),t=inf(x.k).nome,conv=`Fiz ${x.p} pontos em ${t} no Tira-teima. Consegue mais? ${l}`;
+ const res=`Tira-teima, ${t}: eu fiz ${x.p} e você, ${x.o}. ${g>0?'Quero ver a revanche!':g<0?'Quero revanche!':'Empatamos, falta o tira-teima!'}`;
+ const bts=(tx,oq)=>`<div class="row"><a class="bt b" href="${esc(zap(tx))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="bt l" data-a="copia" data-t="${esc(oq==='link'?l:tx)}">Copiar ${oq}</button></div>`;
+ return `<div class="cod">${x.op.desafio?`<h2>Conte para ${esc(x.op.nome)}</h2><p style="margin-bottom:12px">${esc(res)}</p>${bts(res,'resultado')}<h3>Desafiar outra pessoa</h3>`:'<h2>Desafie alguém</h2>'}<p>Quem abrir o link enfrenta esta partida quando quiser, com as mesmas perguntas.</p><code id="cc">${esc(l)}</code>${bts(conv,'link')}</div>`;
+}
+let CONV=null;
+function convite(c){
+ const ja=E.vistos.includes(c.s),n=esc(c.op.nome),t=esc(inf(c.k).nome);CONV=ja?null:c;V.k=null;
+ $('convite').style.background=inf(c.k).cor;
+ $('convite').innerHTML=`<div class="w"><div class="cara" style="margin:auto">${av('outro',c.op.nome)}</div>${ja?`<h1 tabindex="-1">Você já jogou esta partida</h1><p>As perguntas seriam as mesmas. Jogue outra de ${t} e mande um link novo.</p><div class="row"><button class="bt" data-a="topico" data-k="${c.k}">Jogar ${t}</button><button class="bt l" data-a="casa">Ver tópicos</button></div>`
+ :`<h1 tabindex="-1">${n} desafiou você em ${t}</h1><p>Sete perguntas, dez segundos cada. A partida de ${n} já está gravada: vence quem fizer mais pontos.</p><label for="nick2">Seu apelido</label><input class="campo" id="nick2" maxlength="16" autocomplete="off" placeholder="Você" value="${esc(E.nick)}"><div class="row"><button class="bt" data-a="aceita">Aceitar desafio</button><button class="bt l" data-a="casa">Ver tópicos</button></div>`}</div>`;
+ mostra('convite');
+}
+// Endereço com #tt-… abre o convite; depois o endereço volta ao normal.
+function doEndereco(){
+ if(!/^#tt-/.test(location.hash)||M)return false;
+ const c=lerCod(location.hash);try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+ if(!c||c==='velho'){casa();$('ecod').textContent=c?'O link é de uma versão antiga das perguntas. Peça um novo.':'O link de desafio veio incompleto. Peça para mandarem de novo.';$('fcod').scrollIntoView({block:'center'});return true}
+ convite(c);return true;
 }
 function acaba(x){
  const g=Math.sign(x.p-x.o),ant=E.xp[x.k]||0,rev=!!x.op.eu,ganho=rev?0:x.p+40+(g>0?100:0);
@@ -329,7 +368,7 @@ function acaba(x){
  <div class="final"><div>${av('eu',nick())}<b>${x.p}</b>${esc(nick())}</div><span>a</span><div>${av(x.op.tipo,x.op.nome)}<b>${x.o}</b>${esc(x.op.nome)}</div></div>
  <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
  <h2>${rev?'Treino contra você mesmo':n1>n0?`Subiu para o nível ${n1}, ${titulo(n1)}`:`Nível ${n1}, ${titulo(n1)}`}</h2><div class="niv" style="max-width:none"><i style="width:${100*(xp-baseN(n1))/(150*n1)}%"></i></div><p>${rev?'As perguntas são repetidas, então esta não soma experiência.':`+${ganho} de experiência: ${x.p} da partida, 40 por terminar${g>0?' e 100 pela vitória':''}.`}</p>
- ${T[x.k]&&!rev?`<div class="cod"><h2>Desafie alguém</h2><p>Mande este código. A pessoa cola na tela inicial e enfrenta esta partida quando quiser.</p><code id="cc">${esc(cod(x))}</code><button class="bt b" data-a="copia">Copiar código</button></div>`:''}
+ ${T[x.k]&&!rev?compartilha(x,g):''}
  <h2>Pergunta a pergunta</h2><ul class="rev">${x.qs.map((q,i)=>{const a=+x.a[i],o=+x.op.run.a[i],ok=a===q.ci;return`<li><span>${q.img?`<img src="${bimg(q.img)}" alt=""> `:esc(q.q)+' '}<b>${esc(q.c)}</b>${ok?'':`<br><span class="mal">${a===4?'O tempo acabou':'Você marcou '+esc(q.ops[a])}</span>`}</span><span class="r">você ${pts(i,ok,x.m[i])}<br>rival ${pts(i,o===q.ci,x.op.run.m[i])}</span></li>`}).join('')}</ul></div>`;
  mostra('fim');
 }
@@ -358,29 +397,31 @@ function grava(){
 }
 
 // ---------- eventos ----------
-const A={casa:()=>casa(),topico:d=>topico(d.k),editor:d=>editor(d.k),grava,
+const A={casa:()=>casa(),
+ aceita:async(d,b)=>{const c=CONV;if(!c)return;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s)},topico:d=>topico(d.k),editor:d=>editor(d.k),grava,
  robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},semente()),
  fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s)},
  eu:()=>{const r=E.runs.filter(y=>y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(V.k,{nome:'Você antes',tipo:'outro',eu:1,run:{a:r.a,m:tempoNum(r.m)}},r.s)},
  resp:d=>responde(+d.j),desistir:()=>{const k=M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
  denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},semente()):topico(x.k)},
  apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>r.t!==d.k);salva(1);casa()},
- copia:async(d,b)=>{try{await navigator.clipboard.writeText($('cc').textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('cc'));b.textContent='Selecionado: copie com o teclado'}}};
+ copia:async(d,b)=>{try{await navigator.clipboard.writeText(d.t);b.textContent='Copiado'}catch{const e=d.t===$('cc').textContent?$('cc'):b.closest('.cod').querySelector('p');getSelection().selectAllChildren(e);b.textContent='Selecionado: copie com o teclado'}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.({...b.dataset},b)});
 document.addEventListener('keydown',e=>{if(V.v==='jogo'&&'1234'.includes(e.key)&&M?.fase==='vale')responde(e.key-1)});
 document.addEventListener('input',e=>{if(e.target.id==='tq')confere()});
 $('nick').addEventListener('change',e=>{E.nick=e.target.value.trim().slice(0,16);salva()});
 $('fcod').addEventListener('submit',e=>{e.preventDefault();const c=lerCod($('codigo').value);
- if(!c||c==='velho'){$('ecod').textContent=c?'Este código é de uma versão antiga das perguntas. Peça um novo.':'Não reconheci esse código. Ele começa com tt- e precisa vir inteiro.';return}
+ if(!c||c==='velho'){$('ecod').textContent=c?'Este código é de uma versão antiga das perguntas. Peça um novo.':'Não reconheci esse desafio. Cole o link inteiro ou o código que começa com tt-.';return}
  if(E.vistos.includes(c.s)){$('ecod').textContent='Você já jogou esta partida, então as perguntas seriam repetidas.';return}
  $('ecod').textContent='';$('codigo').value='';comeca(c.k,c.op,c.s)});
 
 function inicia(d){
  $('nick').value=E.nick;casa(0);
- if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&(T[d.k]||achaTop(d.k)))topico(d.k);if(d?.c)$('codigo').value=d.c;
+ if(doEndereco());else if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&(T[d.k]||achaTop(d.k)))topico(d.k);if(d?.c)$('codigo').value=d.c;
  liga().catch(()=>{});
 }
-fetch('bandeiras.json').then(r=>r.json()).then(l=>{BAND=Object.fromEntries(l.map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
+addEventListener('hashchange',doEndereco);
+const BP=fetch('bandeiras.json').then(r=>r.json()).then(l=>{BAND=Object.fromEntries(l.map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:V.v,k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data);
