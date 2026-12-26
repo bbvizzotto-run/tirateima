@@ -14,6 +14,7 @@ const { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO, BANCO2, juntaK, mar
   ${ler('publicos.js')}
   ${ler('dados.js')}
   ${ler('publicos2.js')}
+  ${ler('bandeiras3.js')}
   ${ler('dados2.js')}
   const achaTop = () => null;
   ${trecho('const VB=', 'const ARTE=')}
@@ -69,8 +70,8 @@ for (const k in BANCO2) {
   if (t.size !== ids.length) falhas.add(`${k}: pergunta repetida na edição 2`);
   for (const x of BANCO[k] ?? []) if (!t.has(idDe(x) + x.c)) falhas.add(`${k}: "${x.q}" sumiu da edição 2`);
 }
-const desenhos = new Set(JSON.parse(ler('bandeiras.json')).map(b => b.iso)), todas = new Set([...desenhos, ...JSON.parse(ler('bandeiras2.json')).map(b => b.iso)]);
-for (const x of BANCO2.b) if (!todas.has(x.img)) falhas.add(`${x.c}: falta o desenho da bandeira`);
+const desenhos = new Set(JSON.parse(ler('bandeiras.json')).map(b => b.iso)), todas = new Set([...desenhos, ...['bandeiras2.json', 'bandeiras3.json'].flatMap(f => JSON.parse(ler(f)).map(b => b.iso))]);
+for (const x of BANCO2.b) if (x.img && !todas.has(x.img)) falhas.add(`${x.c}: falta o desenho da bandeira`);
 for (const p of PAISES) if (desenhos.has(p.iso) === SEM_FIG.has(p.iso)) falhas.add(`${p.nome}: bandeiras.json e SEM_FIG não combinam`);
 
 const soma = o => Object.values(o).reduce((a, b) => a + b, 0);

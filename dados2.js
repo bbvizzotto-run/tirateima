@@ -892,6 +892,67 @@ Como se chama o lado da moeda com a figura principal?|Anverso|Reverso|Bordo|Serr
 Como se chamam os risquinhos na borda da moeda?|Serrilha|Orla|Efígie|Legenda
 Que país usa notas de polímero desde 1988, de forma pioneira?|Austrália|Canadá|Japão|Suíça`);
 
+const BANDEIRAS_FATOS = linhas(`
+Que país tem a única bandeira nacional que não é retangular nem quadrada?|Nepal|Butão|Catar|Sri Lanka
+Qual destes países tem a bandeira quadrada?|Suíça|Dinamarca|Áustria|Noruega
+Que país tem um fuzil na bandeira?|Moçambique|Angola|Zimbábue|Quênia
+Que animal aparece na bandeira do Sri Lanka?|Leão|Tigre|Elefante|Dragão
+Que animal aparece na bandeira do Butão?|Dragão|Leão|Tigre|Serpente
+Que ave aparece na bandeira do México?|Águia|Condor|Quetzal|Falcão
+Que ave aparece na bandeira de Uganda?|Grou|Águia|Papagaio|Pavão
+Que ave aparece na bandeira da Papua-Nova Guiné?|Ave-do-paraíso|Papagaio|Cacatua|Pelicano
+Que ave aparece na bandeira da Guatemala?|Quetzal|Tucano|Arara|Condor
+Que ave aparece na bandeira da Dominica?|Papagaio|Pelicano|Beija-flor|Gaivota
+Que animal aparece na bandeira da Califórnia?|Urso|Puma|Águia|Bisão
+Que animal aparece na bandeira do País de Gales?|Dragão|Leão|Cavalo|Unicórnio
+Que árvore aparece na bandeira do Líbano?|Cedro|Oliveira|Palmeira|Carvalho
+De que árvore é a folha da bandeira do Canadá?|Bordo|Carvalho|Plátano|Bétula
+Que construção aparece na bandeira do Camboja?|Angkor Wat|Borobudur|Taj Mahal|Shwedagon
+Quantas estrelas tem a bandeira do Brasil?|27|26|22|21
+Quantas estrelas tem a bandeira dos Estados Unidos?|50|48|51|52
+Quantas listras tem a bandeira dos Estados Unidos?|13|11|15|12
+Quantas estrelas tem a bandeira da União Europeia?|12|15|27|10
+Quantas estrelas tem a bandeira da China?|5|4|6|1
+Quantas estrelas tem a bandeira da Austrália?|6|5|4|7
+Quantas estrelas tem a bandeira da Nova Zelândia?|4|5|6|7
+Quantas estrelas tem a bandeira da Venezuela?|8|7|6|3
+Quantas estrelas tem a bandeira do Panamá?|2|1|3|4
+Quantas listras tem a bandeira da Grécia?|9|7|11|13
+Quantas listras tem a bandeira do Uruguai?|9|7|5|11
+Quantas listras tem a bandeira da Malásia?|14|13|12|11
+Quantos raios tem a roda da bandeira da Índia?|24|12|16|32
+Que estado é a estrela sozinha acima da faixa na bandeira do Brasil?|Pará|Distrito Federal|São Paulo|Amazonas
+Que constelação aparece na bandeira da Austrália?|Cruzeiro do Sul|Órion|Ursa Maior|Escorpião
+Que país tem a bandeira nacional mais antiga ainda em uso?|Dinamarca|Portugal|Japão|França
+Como se chama a bandeira da Dinamarca?|Dannebrog|Union Jack|Tricolore|Nordlys
+Como é conhecida a bandeira do Reino Unido?|Union Jack|Dannebrog|Old Glory|Stars and Bars
+Que bandeira tem o apelido de Old Glory?|Estados Unidos|Reino Unido|Canadá|Austrália
+Como se chama o estudo das bandeiras?|Vexilologia|Heráldica|Numismática|Filatelia
+O que indica uma bandeira a meio mastro?|Luto|Festa|Rendição|Quarentena
+Que cor de bandeira pede trégua?|Branca|Azul|Amarela|Verde
+O que quer dizer a bandeira azul para um piloto de Fórmula 1?|Dê passagem|Pare|Última volta|Pista molhada
+O que quer dizer a bandeira vermelha na Fórmula 1?|Corrida interrompida|Perigo superado|Última volta|Dê passagem
+O que quer dizer a bandeira amarela na Fórmula 1?|Perigo na pista|Pista livre|Dê passagem|Fim da corrida
+Que país tem a bandeira quase idêntica à da Romênia?|Chade|Bélgica|Mali|Guiné
+A bandeira de que principado é quase igual à da Indonésia?|Mônaco|Andorra|Liechtenstein|Astúrias
+A bandeira da Polônia de cabeça para baixo lembra a de que país?|Indonésia|Áustria|Dinamarca|Peru
+Que país teve, até 2011, uma bandeira toda verde?|Líbia|Arábia Saudita|Argélia|Paquistão
+Que país tem a frente e o verso da bandeira diferentes?|Paraguai|Uruguai|Bolívia|Peru
+Qual destas bandeiras não tem vermelho, nem branco, nem azul?|Jamaica|Gana|Brasil|África do Sul
+Que país tem o próprio mapa na bandeira?|Chipre|Malta|Islândia|Madagascar
+Que ferramenta aparece com meia engrenagem na bandeira de Angola?|Facão|Martelo|Foice|Enxada
+De que santo é a cruz da bandeira da Inglaterra?|São Jorge|Santo André|São Patrício|São Davi
+De que santo é a cruz da bandeira da Escócia?|Santo André|São Jorge|São Patrício|São Davi
+De que santo é a cruz vermelha em X da bandeira do Reino Unido?|São Patrício|São Jorge|Santo André|São Davi
+Que letra havia na bandeira de Ruanda até 2001?|R|K|A|G
+Que estado brasileiro tem a palavra “Nego” na bandeira?|Paraíba|Pernambuco|Alagoas|Bahia
+Qual destes países tem a bandeira com um sol de rosto?|Uruguai|Paraguai|Chile|Peru`);
+const BANDEIRAS_ANO = linhas(`
+o Canadá adotou a bandeira com a folha de bordo|1965
+a África do Sul adotou a bandeira atual, de seis cores|1994
+a bandeira dos Estados Unidos ganhou a 50ª estrela|1960
+foi adotada a bandeira republicana do Brasil|1889`);
+
 // ---------- montagem ----------
 const BANCO2 = (() => {
   const partes = l => l.map(x => x.split('|')), chave = (s, n = 4) => s.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase().slice(0, n);
@@ -906,8 +967,15 @@ const BANCO2 = (() => {
     ...P.map(p => ({ q: `Qual é a moeda ${p.de}?`, c: p.moeda, u: p.moeda, ...reg(p, q => q.moeda, q => pr(q.moeda) !== pr(p.moeda) && q.moeda !== p.junto) })),
     ...P.filter(p => !/Euro|Dólar|Franco CFA/.test(p.moeda) || p.reg === 'S').map(p => ({ q: `Em qual destes países a moeda é ${/^(Coroa|Rupia|Libra|Lira|Rufiyaa|Hryvnia|Naira|Pula|Kwacha|Taka|Lempira|Dobra|Kina|Tala|Uguia|Nakfa)/.test(p.moeda) ? 'a' : 'o'} ${p.moeda.toLowerCase().replace('cfa', 'CFA')}?`, c: p.nome, u: pr(p.moeda), ...reg(p, q => q.nome, q => pr(q.moeda) !== pr(p.moeda) && !(q.junto && pr(q.junto) === pr(p.moeda))) })),
     ...tabela(FRACOES, f => `De que moeda ${/^(paisa)$/.test(f) ? 'a' : 'o'} ${f} é fração?`), ...tabela(SIMBOLOS, s => `Que moeda usa o símbolo ${s}?`), ...fixas(MOEDAS_EXTRA)];
-  const comFig = new Set(PUB2.comFig.split(' ')), B = P.filter(p => PAISES.includes(p) ? !/^(bo|rs)$/.test(p.iso) : comFig.has(p.iso));
-  const b = B.map(p => ({ q: 'De que país é esta bandeira?', img: p.iso, c: p.nome, u: p.iso, ...reg(p, q => q.nome, q => B.includes(q)) }));
+  const B3 = Object.fromEntries(Object.entries(BAND3).map(([g, l]) => [g, partes(l.split('\n'))])), comFig = new Set(PUB2.comFig.split(' '));
+  const B = [...P.filter(p => PAISES.includes(p) ? !/^(bo|rs)$/.test(p.iso) : comFig.has(p.iso)), ...B3.pais.map(([iso, nome, reg]) => ({ iso, nome, reg }))];
+  const deOnde = { uf: 'De que estado brasileiro é esta bandeira?', mun: 'De que cidade brasileira é esta bandeira?', eua: 'De que estado americano é esta bandeira?', canada: 'De que província ou território do Canadá é esta bandeira?', australia: 'De que estado ou território da Austrália é esta bandeira?',
+    alemanha: 'De que estado alemão é esta bandeira?', suica: 'De que cantão suíço é esta bandeira?', espanha: 'De que comunidade da Espanha é esta bandeira?', italia: 'De que região da Itália é esta bandeira?', franca: 'De que região da França é esta bandeira?', japao: 'De que província do Japão é esta bandeira?',
+    lugar: 'De que lugar é esta bandeira?', extinto: 'De que país ou império do passado é esta bandeira?' };
+  const letras = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const b = [...fixas(BANDEIRAS_FATOS), ...anos(BANDEIRAS_ANO, o => `Em que ano ${o}?`),
+    ...Object.entries(deOnde).flatMap(([g, q]) => B3[g].map(([iso, c]) => ({ q, img: iso, c, u: iso, pool: B3[g].map(x => x[1]) }))),
+    ...letras.map(c => ({ q: 'Que letra é esta no código internacional de sinais?', img: 'sinal-' + c, c, u: 'sinal-' + c, pool: letras })), ...B.map(p => ({ q: 'De que país é esta bandeira?', img: p.iso, c: p.nome, u: p.iso, pool: B.filter(q => q !== p && q.reg === p.reg).map(q => q.nome) }))];
   const C = P.filter(p => p.cap !== '-');
   const c = C.flatMap(p => [
     { q: `Qual é a capital ${p.de}?`, c: p.cap, u: p.iso, ...reg(p, q => q.cap, q => q.cap !== '-') },

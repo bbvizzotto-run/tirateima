@@ -99,7 +99,7 @@
 .sob .pilha{display:none}
 .sob .arena{grid-template-columns:minmax(0,1fr);max-width:760px;padding-inline:max(12px,3vw)}
 .sob #perg .qt{font-size:17px;font-weight:600;padding:5px 14px;border-radius:5px;background:#00000033}
-.sob #perg img{order:0;border-radius:2px;box-shadow:0 0 0 1px #ffffff80;height:min(200px,20vh)}.sob #perg img~h2{font-size:clamp(20px,3vw,28px)}.sob #perg{gap:10px}.sob #perg img~.qt{order:-1}
+.sob #perg img{order:0;border-radius:2px;box-shadow:0 0 0 1px #ffffff80;--h:min(200px,20vh)}.sob #perg img~h2{font-size:clamp(20px,3vw,28px)}.sob #perg{gap:10px}.sob #perg img~.qt{order:-1}
 .sob #perg h2{font-size:clamp(24px,4vw,38px)}
 .sob #perg .rod{font-size:clamp(32px,6vw,48px)}
 .sob #tempo{height:44px;margin-bottom:12px}
@@ -119,3 +119,4 @@
 .sob .lado{grid-template-columns:48px minmax(0,1fr);gap:3px 8px}.sob .lado.d{grid-template-columns:minmax(0,1fr) 48px}.sob .lado svg{width:48px}.sob .lado>div>b{font-size:34px}.sob .lado .g{font-size:16px;margin-left:5px}.sob .lado span{font-size:15px}.sob .cab>svg{display:none}}
 @media(max-height:680px){.sob #ops{gap:6px;min-height:218px}.sob #ops button,.sob #ops:not(:has(em)) button{min-height:50px;padding-block:5px!important}.sob #perg{gap:9px}}
 @media(max-height:680px){.sob #jogo{height:auto;min-height:100%;overflow:visible}.sob .arena{height:auto}}
+@media (max-height:700px){.sob #perg img{--h:14vh}}

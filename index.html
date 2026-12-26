@@ -117,7 +117,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 @keyframes cai{from{opacity:0;translate:0 -60px}}
 .meio{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;align-content:stretch}
 #perg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-#perg h2{margin:0;font-size:clamp(21px,3.6vw,34px);line-height:1.18}#perg img{max-width:82%;width:auto;height:min(225px,25vh);border-radius:8px;box-shadow:0 0 0 3px var(--dk),0 10px 0 #0b2a2b2e}
+#perg h2{margin:0;font-size:clamp(21px,3.6vw,34px);line-height:1.18}#perg img{--h:min(225px,25vh);width:min(82%,calc(var(--h)*var(--r)));height:auto;aspect-ratio:var(--r);border-radius:8px;box-shadow:0 0 0 3px var(--dk),0 10px 0 #0b2a2b2e}
 #jogo{transition:background .3s}#perg .tq svg{width:min(150px,34vw);display:block}#perg .tn{font-size:22px;font-weight:600}
 #perg .rod{font-size:clamp(34px,7vw,56px)}
 #ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:156px}
@@ -155,6 +155,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <script src="publicos.js"></script>
 <script src="dados.js"></script>
 <script src="publicos2.js"></script>
+<script src="bandeiras3.js"></script>
 <script src="dados2.js"></script>
 <script>
 {
@@ -385,7 +386,7 @@ const marcas=(a,n)=>`<i class="mk" aria-hidden="true">${M.qs.map((q,i)=>`<u clas
 const lados=()=>{$('le').innerHTML=`${av('eu',nick())}<div><span>${esc(nick())}</span><b>${M.p}${M.gp?`<em class="g">+${M.gp}</em>`:''}</b>${marcas(M.a,M.a.length)}</div>`;$('ld').innerHTML=`${av(M.op.tipo,M.op.nome)}<div><span>${esc(M.op.nome)}</span><b>${M.o}${M.go?`<em class="g">+${M.go}</em>`:''}</b>${marcas(M.op.run.a,Math.max(0,M.i)+(M.ele?1:0))}</div>`};
 const som=()=>$('bsom').textContent=E.som?'Som ligado':'Som desligado';
 const empilha=(id,n)=>$(id).insertAdjacentHTML('beforeend',Array.from({length:Math.round(n/5)},(_,j)=>`<i style="animation-delay:${j*60}ms"></i>`).join(''));
-const bimg=iso=>BAND?.[iso]?`data:image/svg+xml,${encodeURIComponent(BAND[iso])}`:'';
+const bimg=iso=>{const s=BAND?.[iso]?.svg;return!s||s.startsWith('data:')?s||'':`data:image/svg+xml,${encodeURIComponent(s)}`};
 // moeda que rola pela pista enquanto o tempo acaba; nos 3 segundos finais fica vermelha, pulsa e faz tique
 const rel=d=>{const t=$('tempo'),n=Math.ceil((100-d)/10);t.style.setProperty('--r',1-d/100);
  if(+$('seg').textContent!==n){$('seg').textContent=n;if(n<4&&n&&M?.fase==='vale'&&!M.eu)bip(880,.05,'square')}
@@ -395,7 +396,7 @@ function proxima(x){
  x.i++;x.ele=false;x.gp=x.go=0;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
  const tq=x.qs[x.i].t;if(tq)pinta('jogo',tq);
  $('perg').innerHTML=(tq?`<div class="tq">${arte(tq)}</div>`:'')+(x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2>')+(tq?`<p class="tn">${esc(inf(tq).nome)}</p>`:'')+(x.i<6?'':'<p>Vale o dobro</p>');bip(330);
- depois(x,tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+(sob()?`<p class="qt">${esc(inf(q.t||x.k).nome)}${x.i===6?', vale o dobro':''}</p>`:'')+`<h2>${esc(q.q)}</h2>`;
+ depois(x,tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" style="--r:${BAND[q.img]?.r||4/3}" alt="Bandeira a identificar">`:'')+(sob()?`<p class="qt">${esc(inf(q.t||x.k).nome)}${x.i===6?', vale o dobro':''}</p>`:'')+`<h2>${esc(q.q)}</h2>`;
   depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}"${/\S{10}/.test(o)?' style="font-size:clamp(13px,3.5vw,16px);padding-inline:4px"':''}>${esc(o)}</button>`).join('');
    x.fase='vale';$('tempo').className='';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
    const passo=ag=>{if(M!==x||x.fase!=='vale')return;
@@ -522,7 +523,7 @@ function inicia(d){
  liga().catch(()=>{});
 }
 addEventListener('hashchange',doEndereco);
-const BP=Promise.all(['bandeiras.json','bandeiras2.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>{BAND=Object.fromEntries(l.flat().map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
+const BP=Promise.all(['bandeiras.json','bandeiras2.json','bandeiras3.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>{BAND=Object.fromEntries(l.flat().map(x=>[x.iso,x]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:V.v,sel:SEL&&[...SEL],k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data);

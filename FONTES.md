@@ -40,6 +40,19 @@ Os blocos `goleadores`, `premios`, `vices`, `tecnicos` e `finais` (da Fjelstul W
 
 Bandeiras: [flag-icons](https://github.com/lipis/flag-icons), MIT, em [bandeiras.LICENSE](bandeiras.LICENSE).
 
+## Bandeiras que não são de países
+
+`bandeiras3.json` é gerado por `ferramentas/gerar-bandeiras3.mjs`. Desenhos detalhados foram convertidos em WebP pequeno.
+
+| O quê | Origem | Licença |
+| --- | --- | --- |
+| Estados do Brasil (menos Alagoas), estados e regiões de outros países, países extintos | [@johnmorrisdotca/hata](https://github.com/johnmorrisdotca/hata), com arquivos do Wikimedia Commons | Domínio público ou CC0 em cada arquivo, conforme o manifesto do pacote; alguns desenhos são do flag-icons (MIT). A de Mississippi é de uso livre |
+| Alagoas e cidades brasileiras | [StrategicProjects/flags-brasil](https://github.com/StrategicProjects/flags-brasil), com arquivos do Wikimedia Commons e de prefeituras | Domínio público em cada arquivo usado |
+| Territórios, País Basco e dez países | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
+| Código internacional de sinais | Desenhado para o jogo | MIT, como o código |
+
+Bandeiras e brasões oficiais podem ter regras de uso próprias em cada lugar, à parte do direito autoral. Aqui elas aparecem só como pergunta.
+
 ## ODbL
 
 Os blocos `paises` e `linguas` de `publicos.js` e o bloco `paises` de `publicos2.js` são um banco de dados derivado de mledoze/countries. Eles ficam disponíveis sob a [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), e não sob a licença do código.
