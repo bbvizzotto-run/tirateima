@@ -59,7 +59,7 @@ with sync_playwright() as p:
 
     # 2. Link de desafio: outro navegador abre o convite, enfrenta a gravação e vê a mesma pontuação.
     a.locator("#fim [data-a=casa]").click()
-    a.click("[data-k=b]")
+    a.click("#tops [data-k=b]")
     a.click("[data-n=medio]")
     eu, _ = joga(a, "#ops button:nth-child(2)")
     link = a.inner_text("#cc")
@@ -93,10 +93,10 @@ with sync_playwright() as p:
     d = abre(viewport={"width": 360, "height": 720})
     d.fill("#nick", "Bia")
     d.click("[data-a=junta]")
-    d.click("[data-k=b]")
-    d.click("[data-k=c]")
-    d.click("[data-k=b]")
-    d.click("[data-k=b]")
+    d.click("#tops [data-k=b]")
+    d.click("#tops [data-k=c]")
+    d.click("#tops [data-k=b]")
+    d.click("#tops [data-k=b]")
     d.click("[data-a=grupo][data-i='1']")
     assert d.inner_text("#bq") == "5 tópicos: Capitais, Bandeiras e mais 3", d.inner_text("#bq")
     d.click("[data-a=vai]")
@@ -123,14 +123,19 @@ with sync_playwright() as p:
     assert d.evaluate("document.documentElement.classList.contains('sob')")
     f = abre(url + "#sobrio", viewport={"width": 360, "height": 640})
     assert f.evaluate("document.documentElement.scrollWidth") <= 360
-    f.click("[data-k=h]")
+    f.click("#tops [data-k=h]")
     f.click("[data-n=medio]")
     eu, rival = joga(f, "#ops button:nth-child(4)")
     assert 0 <= eu <= 160 and 0 <= rival <= 160
     f.locator("#fim [data-a=casa]").click()
-    assert re.fullmatch(r"Nível \d+", f.locator("[data-k=h] small").inner_text())
+    assert re.match(r"Nível \d+, \w+", f.locator("#tops [data-k=h] small").inner_text())
+    assert f.locator("#painel b").nth(1).inner_text() == "1"
+    f.click("#rapido [data-a=ja] >> nth=0")
+    f.wait_for_selector("#ops button", timeout=9000)
+    f.click("[data-a=desistir]")
+    f.click("#topico [data-a=casa]")
     f.click("#bvis")
-    assert "Novato" in f.locator("[data-k=h] small").inner_text() or "Curioso" in f.locator("[data-k=h] small").inner_text()
+    assert "Novato" in f.locator("#tops [data-k=h] small").inner_text() or "Curioso" in f.locator("#tops [data-k=h] small").inner_text()
     assert not f.evaluate("document.documentElement.classList.contains('sob')")
     assert not erros, erros
     nav.close()

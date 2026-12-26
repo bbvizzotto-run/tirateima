@@ -35,7 +35,7 @@ São 27 tópicos em cinco grupos, com cerca de 3.900 perguntas, e também dá pa
 
 **Partida mista:** com "Misturar tópicos", dá para marcar dois ou mais. As 7 perguntas se dividem por igual, e a mistura também vai no link de desafio.
 
-**Dois visuais:** o colorido é o padrão, e o sóbrio entra pelo botão "Usar visual sóbrio" na tela inicial ou pelo endereço terminado em `#sobrio`. A escolha fica guardada no navegador. Perguntas, progresso e links são os mesmos.
+**Dois visuais:** o colorido é o padrão, e o sóbrio entra pelo botão "Usar visual sóbrio" na tela inicial ou pelo endereço terminado em `#sobrio`. A escolha fica guardada no navegador. Ele traz um painel com vitórias, recorde e experiência, atalhos para os últimos tópicos e o progresso de cada um. Perguntas, progresso e links são os mesmos.
 
 ## Regras
 
