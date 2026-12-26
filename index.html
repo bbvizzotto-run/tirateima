@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
-<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, que também podem ser misturados na mesma partida, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, que também podem ser misturados na mesma partida, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Dois visuais: um colorido, com moedas de rosto e pilhas de moedas como placar, e um sóbrio, com índice de tópicos e monogramas. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tira-teima">
 <meta property="og:title" content="Tira-teima: duelo de perguntas">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bbvizzotto-run.github.io/tirateima/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffd34d' stroke='%230b2a2b' stroke-width='6'/%3E%3Ccircle cx='23' cy='29' r='4'/%3E%3Ccircle cx='41' cy='29' r='4'/%3E%3Cpath d='M22 41q10 8 20 0' fill='none' stroke='%230b2a2b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Libre+Franklin:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#8fd8d2,#0c2f30);--ink:light-dark(#0b2a2b,#e2f6f3);--card:light-dark(#fff,#164445);--soft:light-dark(#c9eeea,#113a3b);--cobre:light-dark(#b63d1b,#ff9a74);--dk:#0b2a2b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,12 +30,14 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="sobrio.css">
+<script>try{const h=location.hash,v=JSON.parse(localStorage.tirateima||'{}').vis;if(h==='#sobrio'||(v==='sobrio'&&h!=='#colorido'))document.documentElement.classList.add('sob')}catch{}</script>
 </head>
 <body>
 <style>
 #hero{display:grid;grid-template-columns:1fr minmax(0,1.15fr);gap:24px;align-items:center;padding-block:8px 24px}
 #hero h1{font-size:clamp(38px,7vw,64px)}#hero p{margin-top:12px;max-width:34ch}
-#hero svg{width:100%;display:block}
+#hero svg{width:100%;display:block}#hero .selo{display:none}#bvis{margin:6px 0 0 -8px}.so-sob{display:none}
 #eu{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 #eu input{max-width:200px}
 .tops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -61,9 +63,10 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,
 </style>
 <main id="casa" class="w">
 <section id="hero">
-<div><h1 tabindex="-1">Tira-teima</h1><p>Sete perguntas, dez segundos cada. Quem responde certo e mais rápido faz a pilha crescer.</p>
-<div id="eu"><label for="nick">Seu apelido</label><input class="campo" id="nick" maxlength="16" autocomplete="off" placeholder="Você"><span id="placar" class="pq"></span></div></div>
-<svg viewBox="0 0 520 330" role="img" aria-label="Duas moedas com rosto se encaram sobre pilhas de moedas">
+<div><h1 tabindex="-1">Tira-teima</h1><p>Sete perguntas, dez segundos cada. <span class="so-cor">Quem responde certo e mais rápido faz a pilha crescer.</span><span class="so-sob">Quem responde certo e mais rápido soma mais pontos.</span></p>
+<div id="eu"><label for="nick">Seu apelido</label><input class="campo" id="nick" maxlength="16" autocomplete="off" placeholder="Você"><span id="placar" class="pq"></span></div><button class="bt l" data-a="visual" id="bvis"></button></div>
+<svg class="selo" viewBox="0 0 520 330" aria-hidden="true"><path d="M252 20a125 125 0 0 0 0 250z" fill="#f3f5f4"/><path d="M268 60a125 125 0 0 1 0 250z" fill="#d2553a"/></svg>
+<svg class="fig" viewBox="0 0 520 330" role="img" aria-label="Duas moedas com rosto se encaram sobre pilhas de moedas">
 <ellipse cx="260" cy="312" rx="250" ry="16" fill="#0b2a2b" opacity=".16"/>
 <g id="h1"></g><g id="h2"></g><g id="h3"></g><g id="h4"></g>
 </svg>
@@ -95,7 +98,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <style>
 #jogo{height:100%;min-height:560px;color:var(--dk);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 .placar{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:8px;padding:12px max(12px,3vw);max-width:1000px;width:100%;margin:auto}
-.lado{display:flex;gap:10px;align-items:center}.lado svg{width:52px;flex:none}.lado div{line-height:1.2;overflow:hidden}.lado span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lado b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.lado.d{flex-direction:row-reverse;text-align:right}
+.lado{display:flex;gap:10px;align-items:center}.lado svg{width:52px;flex:none}.lado div{line-height:1.2;overflow:hidden}.lado span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lado b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.lado.d{flex-direction:row-reverse;text-align:right}.mk{display:none}
 #rod{text-align:center;line-height:1.1;font-size:14px}#rod b{display:block;font-size:34px;font-weight:800}
 #tempo{position:relative;height:56px;margin-bottom:12px;--r:1;transition:opacity .2s}
 #tempo.fora{visibility:hidden}#tempo.foi{opacity:.3}
@@ -145,7 +148,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 .cod a.bt{display:inline-grid;place-items:center;min-height:44px;text-decoration:none}.cod h3{font-size:18px;margin:22px 0 6px}
 </style>
 <section id="convite" hidden></section>
-<section id="editor" hidden style="background:#f4c6a8"></section>
+<section id="editor" hidden style="background:#f4c6a8;--tc:#4d565b"></section>
 
 <script src="publicos.js"></script>
 <script src="dados.js"></script>
@@ -191,9 +194,10 @@ const ARTE={
  z:`<rect x="8" y="22" width="144" height="100" rx="12" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M8 34a12 12 0 0 1 12-12h120a12 12 0 0 1 12 12v10H8z" fill="${D}"/><path d="M52 62 32 82l20 20M108 62l20 20-20 20M90 58 70 106" stroke="${D}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
  q:`<path d="M12 132V94h44v38M104 132v-26h44v26M56 132V66h48v66M4 132h152" fill="#fff" stroke="${D}" stroke-width="4"/><circle cx="80" cy="34" r="24" fill="#ffd34d" stroke="${D}" stroke-width="4"/><g font-family="Lexend,sans-serif" font-weight="800" font-size="26" fill="${D}" text-anchor="middle"><text x="80" y="43">1</text><text x="80" y="108">1</text><text x="34" y="124">2</text><text x="126" y="129">3</text></g>`,
  s:`<path d="M94 6 34 78h34l-14 56 66-78H84z" fill="#fff" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M130 82c10 12 16 20 16 30a16 16 0 0 1-32 0c0-10 6-18 16-30z" fill="#79c6ff" stroke="${D}" stroke-width="4"/><path d="M26 84c2 10 16 14 16 30a16 16 0 0 1-32 0c0-8 4-12 8-16 0 4 2 6 4 6 2-6 0-12 4-20z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`,
+ s2:`<path d="M46 14c6 24 32 34 32 66a32 32 0 0 1-64 0c0-18 8-28 16-36 0 8 4 14 10 14 6-12-2-24 6-44z" fill="#f07a3c" stroke="${D}" stroke-width="5"/><path d="M118 34c16 22 28 36 28 52a28 28 0 0 1-56 0c0-16 12-30 28-52z" fill="#79c6ff" stroke="${D}" stroke-width="5"/>`,
  N:`<path d="M52 6h22l12 38H66zM108 6H86L74 44h20z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="88" r="42" fill="#ffd34d" stroke="${D}" stroke-width="4"/><circle cx="80" cy="88" r="32" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="3 6"/><path d="m80 66 7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="${D}"/>`,
  novo:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
-const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${ARTE[k]||ARTE.novo}</svg>`;
+const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${sob()&&k==='s'?ARTE.s2:ARTE[k]||ARTE.novo}</svg>`;
 // Personagens: moedas com rosto. tipo = facil | medio | mestre | letra do jogador
 const METAL={facil:['#e8875a','#c25f35'],medio:['#e6eef0','#b3c4c8'],mestre:['#ffd34d','#dca11c'],eu:['#3fb8ae','#0b6e6a'],outro:['#f39a7e','#d9512c']};
 function rosto(tipo,letra){
@@ -204,7 +208,9 @@ function rosto(tipo,letra){
  ||`<text x="51" y="66" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="44" fill="#fff">${esc((letra||'V')[0].toUpperCase())}</text>`;
  return `<circle cx="54" cy="56" r="44" fill="${D}"/><circle cx="50" cy="51" r="44" fill="${b}" stroke="${D}" stroke-width="4"/><circle cx="50" cy="51" r="38" fill="none" stroke="${D}" stroke-width="5" stroke-dasharray="2 5.96" opacity=".45"/><circle cx="51" cy="52" r="32" fill="${a}"/><path d="M27 38a30 30 0 0 1 22-17" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/><g fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"><g>${f.replaceAll('class="s"','')}</g></g>`.replace('<text ','<text stroke="none" ');
 }
-const av=(t,l)=>`<svg viewBox="0 0 104 104" aria-hidden="true">${rosto(t,l)}</svg>`;
+const MONO={facil:['Cu','#97502f'],medio:['Ag','#5f6d72'],mestre:['Au','#836412'],eu:[,'#1c5557'],outro:[,'#7d3f31']};
+const mono=(t,l)=>{const [m,c]=MONO[t]||MONO.outro;return `<svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="48" fill="${c}"/><circle cx="52" cy="52" r="43" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><text x="52" y="${m?66:68}" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="600" font-size="${m?40:46}" fill="#fff">${esc(m||(l||'V')[0].toUpperCase())}</text></svg>`};
+const av=(t,l)=>sob()?mono(t,l):`<svg viewBox="0 0 104 104" aria-hidden="true">${rosto(t,l)}</svg>`;
 const pil=(x,n,c)=>Array.from({length:n},(_,i)=>moeda(x+(i%3-1)*4,296-i*20,62,c)).join('');
 $('h1').innerHTML=pil(120,3,'#e8875a');$('h2').innerHTML=pil(400,6,'#ffd34d');
 $('h3').innerHTML=`<g transform="translate(42 92) scale(1.5)">${rosto('medio')}</g>`;$('h4').innerHTML=`<g transform="translate(318 28) scale(1.6)">${rosto('mestre')}</g>`;
@@ -258,7 +264,12 @@ let E=vazio(),MEUS=[],JOG={},TOPS={},uid=null,db=null,pronto=false,leuTop=false,
 try{E={...E,...JSON.parse(localStorage.tirateima||'{}')};MEUS=JSON.parse(localStorage.tirateimaTopicos||'[]')}catch{}
 const achaTop=k=>[...MEUS,...Object.values(TOPS).flat()].find(t=>t.id===k);
 const nomes=l=>l.length<4?l.join(', ').replace(/, ([^,]*)$/,' e $1'):`${l[0]}, ${l[1]} e mais ${l.length-2}`;
-const inf=k=>T[k]||(mistoK(k)?{nome:nomes(idsDe(k).map(i=>inf(i).nome)),cor:'#ffe08a'}:{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'});
+const sob=()=>document.documentElement.classList.contains('sob');
+// No visual sóbrio a cor é do grupo, não do tópico.
+const TONS=['#1c5557','#4a5a2c','#3a4a75','#7d3f31','#673c5b'],TOM=Object.fromEntries(GRUPOS.flatMap(([,ks],i)=>[...ks].map(k=>[k,TONS[i]])));
+const inf=k=>{const i=infCor(k);return sob()?{nome:i.nome,cor:TOM[k]||(mistoK(k)?'#2c3b44':'#4d565b')}:i};
+const pinta=(id,k)=>{const c=inf(k).cor;$(id).style.background=c;$(id).style.setProperty('--tc',c)};
+const infCor=k=>T[k]||(mistoK(k)?{nome:nomes(idsDe(k).map(i=>inf(i).nome)),cor:'#ffe08a'}:{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'});
 const existe=k=>idsDe(k).every(i=>T[i]||achaTop(i)),temLink=k=>idsDe(k).every(i=>T[i]);
 const nick=()=>E.nick.trim()||'Você';
 const nivel=x=>Math.floor((1+Math.sqrt(1+8*(x||0)/150))/2),baseN=n=>150*n*(n-1)/2;
@@ -269,7 +280,7 @@ function aviso(t){$('nuvem').textContent=t}
 function salva(tops){
  try{localStorage.tirateima=JSON.stringify(E);localStorage.tirateimaTopicos=JSON.stringify(MEUS)}catch{}
  if(!db||!uid)return;
- const {som,...pub}=JSON.parse(JSON.stringify(E)),lista=JSON.parse(JSON.stringify(MEUS));
+ const {som,vis,...pub}=JSON.parse(JSON.stringify(E)),lista=JSON.parse(JSON.stringify(MEUS));
  const falha=()=>aviso('Não deu para gravar na página. Seu progresso fica guardado só neste navegador, e os desafios por código continuam funcionando.');
  if(pronto)fila=fila.then(()=>db.doc('jogadores/'+uid).set(pub)).catch(falha);
  if(tops&&leuTop)fila=fila.then(()=>db.doc('topicos/'+uid).set({lista})).catch(falha);
@@ -299,15 +310,15 @@ const refaz=()=>{if(V.v==='casa')casa(0);else if(V.v==='topico')topico(V.k,0)};
 // ---------- telas ----------
 function mostra(v){for(const i of['casa','topico','jogo','fim','convite','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
 let SEL=null; // null: escolha normal; Set: marcando tópicos para a partida mista
-const cartao=(k,sub)=>`<button class="top${SEL?.has(k)?' sim':''}"${SEL?` aria-pressed="${SEL.has(k)}"`:''} data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
+const cartao=(k,sub)=>`<button class="top${SEL?.has(k)?' sim':''}"${SEL?` aria-pressed="${SEL.has(k)}"`:''} data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor};--tc:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
 function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
  const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
- $('casa').classList.toggle('marca',!!SEL);
+ $('casa').classList.toggle('marca',!!SEL);$('bvis').textContent=sob()?'Usar visual colorido':'Usar visual sóbrio';
  $('ir').innerHTML=`<button class="mis" data-a="${SEL?'cancela':'junta'}">${SEL?'Cancelar mistura':'Misturar tópicos'}</button>`+GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
  $('tops').innerHTML=GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}${SEL?` <button class="bt l" data-a="grupo" data-i="${i}">Marcar grupo</button>`:''}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
- `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('novo')}<small>Com as suas perguntas</small></button></div>`;
+ `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff;--tc:#4d565b"><b>Criar um tópico</b>${arte('novo')}<small>Com as suas perguntas</small></button></div>`;
  barra();if(m)mostra('casa');
 }
 function barra(){
@@ -333,7 +344,7 @@ function topico(k,m=1){
  ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${temLink(k)?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
  ${rk.length>1?`<h2>Ranking do tópico</h2><ol class="rk">${rk.map((r,j)=>`<li><span>${j+1}</span><b>${esc(String(r.n).slice(0,16))}${r.eu?' (você)':''}</b><span>nível ${nivel(r.x)}</span></li>`).join('')}</ol>`:''}</div></div>
  ${meu?`<div class="row" style="margin-top:24px"><button class="bt" data-a="editor" data-k="${esc(k)}">Editar perguntas</button><button class="bt l" data-a="apaga" data-k="${esc(k)}">Apagar tópico</button></div>`:''}</div>`;
- $('topico').style.background=i.cor;$('topico').innerHTML=h;if(m)mostra('topico');
+ pinta('topico',k);$('topico').innerHTML=h;if(m)mostra('topico');
 }
 
 // ---------- partida: todo adversário é uma gravação {respostas, tempos} reproduzida ao lado ----------
@@ -343,9 +354,10 @@ function comeca(k,op,s,cru){
  const qs=partida(k,s);if(qs.length<7)return;
  if(op.n)op.run=robo(op.n,qs);
  M={k,s,op,qs,i:-1,a:'',m:[],p:0,o:0,fase:''};
- $('jogo').style.background=inf(k).cor;$('pe').innerHTML=$('po').innerHTML='';$('ops').innerHTML='';lados();som();mostra('jogo');proxima(M);
+ pinta('jogo',k);$('pe').innerHTML=$('po').innerHTML='';$('ops').innerHTML='';lados();som();mostra('jogo');proxima(M);
 }
-const lados=()=>{$('le').innerHTML=`${av('eu',nick())}<div><span>${esc(nick())}</span><b>${M.p}</b></div>`;$('ld').innerHTML=`${av(M.op.tipo,M.op.nome)}<div><span>${esc(M.op.nome)}</span><b>${M.o}</b></div>`};
+const marcas=(a,n)=>`<i class="mk" aria-hidden="true">${M.qs.map((q,i)=>`<u class="${i<n?(+a[i]===q.ci?'s':'n'):''}"></u>`).join('')}</i>`;
+const lados=()=>{$('le').innerHTML=`${av('eu',nick())}<div><span>${esc(nick())}</span><b>${M.p}</b>${marcas(M.a,M.a.length)}</div>`;$('ld').innerHTML=`${av(M.op.tipo,M.op.nome)}<div><span>${esc(M.op.nome)}</span><b>${M.o}</b>${marcas(M.op.run.a,Math.max(0,M.i)+(M.ele?1:0))}</div>`};
 const som=()=>$('bsom').textContent=E.som?'Som ligado':'Som desligado';
 const empilha=(id,n)=>$(id).insertAdjacentHTML('beforeend',Array.from({length:Math.round(n/5)},(_,j)=>`<i style="animation-delay:${j*60}ms"></i>`).join(''));
 const bimg=iso=>BAND?.[iso]?`data:image/svg+xml,${encodeURIComponent(BAND[iso])}`:'';
@@ -355,8 +367,8 @@ const rel=d=>{const t=$('tempo'),n=Math.ceil((100-d)/10);t.style.setProperty('--
  t.classList.toggle('pressa',n<4)};
 function depois(x,ms,f){setTimeout(()=>{if(M===x)f()},ms)}
 function proxima(x){
- x.i++;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
- const tq=x.qs[x.i].t;if(tq)$('jogo').style.background=inf(tq).cor;
+ x.i++;x.ele=false;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
+ const tq=x.qs[x.i].t;if(tq)pinta('jogo',tq);
  $('perg').innerHTML=(tq?`<div class="tq">${arte(tq)}</div>`:'')+(x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2>')+(tq?`<p class="tn">${esc(inf(tq).nome)}</p>`:'')+(x.i<6?'':'<p>Vale o dobro</p>');bip(330);
  depois(x,tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+`<h2>${esc(q.q)}</h2>`;
   depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}"${/\S{10}/.test(o)?' style="font-size:clamp(13px,3.5vw,16px);padding-inline:4px"':''}>${esc(o)}</button>`).join('');
@@ -399,13 +411,15 @@ function compartilha(x,g){
 let CONV=null;
 function convite(c){
  const ja=E.vistos.includes(c.s),n=esc(c.op.nome),t=esc(inf(c.k).nome);CONV=ja?null:c;V.k=null;
- $('convite').style.background=inf(c.k).cor;
+ pinta('convite',c.k);
  $('convite').innerHTML=`<div class="w"><div class="cara" style="margin:auto">${av('outro',c.op.nome)}</div>${ja?`<h1 tabindex="-1">Você já jogou esta partida</h1><p>As perguntas seriam as mesmas. Jogue outra de ${t} e mande um link novo.</p><div class="row"><button class="bt" data-a="topico" data-k="${c.k}">Jogar ${t}</button><button class="bt l" data-a="casa">Ver tópicos</button></div>`
  :`<h1 tabindex="-1">${n} desafiou você em ${t}</h1><p>Sete perguntas, dez segundos cada. A partida de ${n} já está gravada: vence quem fizer mais pontos.</p><label for="nick2">Seu apelido</label><input class="campo" id="nick2" maxlength="16" autocomplete="off" placeholder="Você" value="${esc(E.nick)}"><div class="row"><button class="bt" data-a="aceita">Aceitar desafio</button><button class="bt l" data-a="casa">Ver tópicos</button></div>`}</div>`;
  mostra('convite');
 }
-// Endereço com #tt-… abre o convite; depois o endereço volta ao normal.
+// Endereço com #tt-… abre o convite; depois o endereço volta ao normal. #sobrio e #colorido escolhem o visual.
 function doEndereco(){
+ const vis=/^#(sobrio|colorido)$/.exec(location.hash)?.[1];
+ if(vis){document.documentElement.classList.toggle('sob',vis==='sobrio');E.vis=vis;salva();if(V.v==='casa')casa(0);return false}
  if(!/^#tt-/.test(location.hash)||M)return false;
  const c=lerCod(location.hash);try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
  if(!c||c==='velho'){casa();$('ecod').textContent=c?'O link é de uma versão antiga das perguntas. Peça um novo.':'O link de desafio veio incompleto. Peça para mandarem de novo.';$('fcod').scrollIntoView({block:'center'});return true}
@@ -419,7 +433,7 @@ function acaba(x){
  if(!rev){const nk=[r,...E.runs.filter(y=>y.t===x.k)],best=[...nk].sort((a,b)=>b.p-a.p)[0];E.runs=[...new Set([best,...nk])].slice(0,4).concat(E.runs.filter(y=>y.t!==x.k)).slice(0,30)}
  E.vistos=[x.s,...E.vistos.filter(y=>y!==x.s)].slice(0,120);salva();M=null;
  const n0=nivel(ant),n1=nivel(ant+ganho),xp=ant+ganho;bip(g>0?784:262,.2);bip(g>0?1046:196,.35,'triangle',.18);
- V.ult=x;$('fim').style.background=inf(x.k).cor;
+ V.ult=x;pinta('fim',x.k);
  $('fim').innerHTML=`<div class="w" style="max-width:820px"><h1 tabindex="-1" style="text-align:center">${g>0?'Você venceu':g<0?`${esc(x.op.nome)} venceu`:'Empate'}</h1>
  <div class="final"><div>${av('eu',nick())}<b>${x.p}</b>${esc(nick())}</div><span>a</span><div>${av(x.op.tipo,x.op.nome)}<b>${x.o}</b>${esc(x.op.nome)}</div></div>
  <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
@@ -455,6 +469,7 @@ function grava(){
 
 // ---------- eventos ----------
 const A={casa:()=>casa(),
+ visual:()=>{const v=document.documentElement.classList.toggle('sob');E.vis=v?'sobrio':'colorido';salva();casa(0)},
  junta:d=>{const l=(d.k?idsDe(d.k):E.mix||[]).filter(existe);SEL=new Set(l);casa(d.k?1:0);if(!d.k)$('ir').querySelector('.mis').focus()},
  cancela:()=>{SEL=null;casa(0);$('ir').querySelector('.mis').focus()},limpa:()=>{SEL.clear();barra()},
  grupo:d=>{const ks=[...GRUPOS[d.i][1]],t=ks.every(k=>SEL.has(k));ks.forEach(k=>t?SEL.delete(k):SEL.add(k));barra()},

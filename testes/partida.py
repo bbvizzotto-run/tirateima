@@ -114,6 +114,21 @@ with sync_playwright() as p:
     assert perguntas[0] == perguntas[1] and len(perguntas[0]) == 7
     d.locator("#fim [data-a=casa]").click()
     assert not d.is_visible("#barra")
+
+    # 5. Visual sóbrio: liga pelo botão ou pelo endereço, fica guardado e não muda a partida.
+    d.click("#bvis")
+    d.reload()
+    d.wait_for_timeout(400)
+    assert d.evaluate("document.documentElement.classList.contains('sob')")
+    f = abre(url + "#sobrio", viewport={"width": 360, "height": 640})
+    assert f.evaluate("document.documentElement.scrollWidth") <= 360
+    f.click("[data-k=h]")
+    f.click("[data-n=medio]")
+    eu, rival = joga(f, "#ops button:nth-child(4)")
+    assert 0 <= eu <= 160 and 0 <= rival <= 160
+    f.locator("#fim [data-a=casa]").click()
+    f.click("#bvis")
+    assert not f.evaluate("document.documentElement.classList.contains('sob')")
     assert not erros, erros
     nav.close()
 print("Tudo certo.")
