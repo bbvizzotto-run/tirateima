@@ -756,3 +756,225 @@ const BANCO = {
   ]), ...[ESTADIOS.br, ESTADIOS.mundo].flatMap(t => obras(t, o => `De que clube é o estádio ${o}?`)), ...fixas(FUTEBOL_EXTRA)],
   a: fixas(ASTRONOMIA),
 };
+
+// ---------- tópicos feitos com bases públicas (publicos.js) ----------
+const CRIADORES = linhas(`
+Java|James Gosling
+C++|Bjarne Stroustrup
+JavaScript|Brendan Eich
+Ruby|Yukihiro Matsumoto
+PHP|Rasmus Lerdorf
+Perl|Larry Wall
+Rust|Graydon Hoare
+Swift|Chris Lattner
+Pascal|Niklaus Wirth
+Lisp|John McCarthy
+C#|Anders Hejlsberg
+Scala|Martin Odersky
+Elixir|José Valim
+Clojure|Rich Hickey
+TeX|Donald Knuth`);
+
+const LINGUAGENS_EXTRA = linhas(`
+Em que universidade nasceu a linguagem Lua?|PUC-Rio|USP|Unicamp|UFRGS
+Que empresa criou a linguagem Kotlin?|JetBrains|Google|Apple|Mozilla
+Que empresa criou a linguagem Go?|Google|Microsoft|Facebook|Oracle
+Que empresa criou o TypeScript?|Microsoft|Google|Mozilla|Netscape`);
+
+// Jogos Olímpicos: ano | cidade
+const VERAO = linhas(`
+1896|Atenas
+1900|Paris
+1904|Saint Louis
+1908|Londres
+1912|Estocolmo
+1920|Antuérpia
+1924|Paris
+1928|Amsterdã
+1932|Los Angeles
+1936|Berlim
+1948|Londres
+1952|Helsinque
+1956|Melbourne
+1960|Roma
+1964|Tóquio
+1968|Cidade do México
+1972|Munique
+1976|Montreal
+1980|Moscou
+1984|Los Angeles
+1988|Seul
+1992|Barcelona
+1996|Atlanta
+2000|Sydney
+2004|Atenas
+2008|Pequim
+2012|Londres
+2016|Rio de Janeiro
+2020|Tóquio
+2024|Paris`);
+const INVERNO = linhas(`
+1924|Chamonix
+1928|Saint Moritz
+1932|Lake Placid
+1936|Garmisch-Partenkirchen
+1948|Saint Moritz
+1952|Oslo
+1956|Cortina d'Ampezzo
+1960|Squaw Valley
+1964|Innsbruck
+1968|Grenoble
+1972|Sapporo
+1976|Innsbruck
+1980|Lake Placid
+1984|Sarajevo
+1988|Calgary
+1992|Albertville
+1994|Lillehammer
+1998|Nagano
+2002|Salt Lake City
+2006|Turim
+2010|Vancouver
+2014|Sochi
+2018|Pyeongchang
+2022|Pequim`);
+const ATLETAS = linhas(`
+Rebeca Andrade|Ginástica artística
+Arthur Zanetti|Ginástica artística
+Cesar Cielo|Natação
+Michael Phelps|Natação
+Katie Ledecky|Natação
+Robert Scheidt|Vela
+Torben Grael|Vela
+Martine Grael|Vela
+Isaquias Queiroz|Canoagem
+Ítalo Ferreira|Surfe
+Rayssa Leal|Skate
+Ana Marcela Cunha|Maratona aquática
+Hebert Conceição|Boxe
+Sarah Menezes|Judô
+Rafaela Silva|Judô
+Beatriz Souza|Judô
+Aurélio Miguel|Judô
+Usain Bolt|Atletismo
+Joaquim Cruz|Atletismo
+Maurren Maggi|Atletismo
+Thiago Braz|Atletismo
+Adhemar Ferreira da Silva|Atletismo
+Vanderlei Cordeiro de Lima|Atletismo
+Giba|Vôlei
+Sheilla Castro|Vôlei
+Alison Cerutti|Vôlei de praia
+Simone Biles|Ginástica artística
+Rodrigo Pessoa|Hipismo
+Guilherme Paraense|Tiro esportivo`);
+const OLIMPIADAS_EXTRA = linhas(`
+Quem é o atleta com mais ouros olímpicos?|Michael Phelps|Usain Bolt|Carl Lewis|Mark Spitz
+Quem acendeu a pira olímpica no Rio, em 2016?|Vanderlei Cordeiro de Lima|Pelé|Gustavo Kuerten|Hortência
+Que ginasta tirou a primeira nota 10 da história dos Jogos?|Nadia Comaneci|Olga Korbut|Larisa Latynina|Simone Biles
+Quem ganhou quatro ouros nos Jogos de Berlim, em 1936?|Jesse Owens|Paavo Nurmi|Carl Lewis|Bob Hayes
+Em que prova Adhemar Ferreira da Silva foi bicampeão olímpico?|Salto triplo|Salto em distância|Salto em altura|800 metros
+Em que prova Joaquim Cruz ganhou o ouro em 1984?|800 metros|400 metros|1500 metros|Maratona
+Em que prova Cesar Cielo ganhou o ouro em 2008?|50 metros livre|100 metros livre|50 metros borboleta|200 metros medley
+Em que prova Maurren Maggi ganhou o ouro em 2008?|Salto em distância|Salto triplo|Salto com vara|100 metros
+Em que prova Thiago Braz ganhou o ouro em 2016?|Salto com vara|Salto em altura|Decatlo|Lançamento de dardo
+Em que aparelho Arthur Zanetti ganhou o ouro em 2012?|Argolas|Barra fixa|Solo|Cavalo com alças
+Em que ano o Brasil ganhou o primeiro ouro olímpico?|1920|1932|1948|1952`);
+
+const NOBEL_EXTRA = linhas(`
+Quem ganhou o Nobel em duas ciências diferentes?|Marie Curie|Albert Einstein|John Bardeen|Frederick Sanger
+O Nobel de Einstein foi pela explicação de quê?|Efeito fotoelétrico|Relatividade geral|Movimento browniano|Buracos negros
+Em que cidade é entregue o Nobel da Paz?|Oslo|Estocolmo|Copenhague|Genebra
+Em que cidade são entregues os Nobel de ciências?|Estocolmo|Oslo|Copenhague|Uppsala
+O que Alfred Nobel inventou?|Dinamite|Pólvora|Metralhadora|Nitroglicerina
+Quem é a pessoa mais jovem a ganhar um Nobel?|Malala Yousafzai|Nadia Murad|Lawrence Bragg|Martin Luther King Jr.
+Que escritor recusou o Nobel de Literatura?|Jean-Paul Sartre|Albert Camus|Samuel Beckett|Pablo Neruda
+Que autor de língua portuguesa ganhou o Nobel de Literatura?|José Saramago|Fernando Pessoa|Jorge Amado|Eça de Queirós
+Que área entrou no Nobel só em 1969?|Economia|Medicina|Paz|Literatura
+Em que ano o Nobel foi entregue pela primeira vez?|1901|1895|1889|1912
+Qual destas áreas não tem prêmio Nobel?|Matemática|Química|Literatura|Economia`);
+const SEM_NOBEL = 'Jorge Luis Borges|Liev Tolstói|Marcel Proust|James Joyce|Franz Kafka|Virginia Woolf|Jorge Amado|Vladimir Nabokov|Carlos Drummond de Andrade|Clarice Lispector|Julio Cortázar|Philip Roth|Haruki Murakami|Umberto Eco|Italo Calvino|Henrik Ibsen|Anton Tchékhov|Émile Zola|Mark Twain|Graham Greene|Guimarães Rosa|Marguerite Yourcenar'.split('|');
+
+Object.assign(BANCO, (() => {
+  const P = Object.fromEntries(PAISES.map(p => [p.iso, p]));
+  const F = Object.fromEntries(PAISES.map(p => { const [viz, area, pop, semMar, ddi, tld] = PUB.paises[p.iso]; return [p.iso, { ...p, viz: viz.split(' ').filter(Boolean), area, pop, semMar, ddi, tld }]; }));
+  const L = Object.values(F), partes = l => l.map(x => x.split('|'));
+  const em = de => de.replace(/^de /, 'em ').replace(/^d(os|as|o|a) /, 'n$1 '), artigo = de => de.replace(/^de /, '').replace(/^d(os|as|o|a) /, '$1 ');
+  const chave = s => s.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase().slice(0, 3);
+  const maiuscula = s => s[0].toUpperCase() + s.slice(1);
+  const regiao = (p, campo, menos = () => false) => ({ pool: L.filter(q => q.reg === p.reg && q !== p && q[campo] && !menos(q)).map(q => q[campo]), resto: L.filter(q => q.reg !== p.reg && q[campo] && !menos(q)).map(q => q[campo]) });
+
+  // Fronteiras discutíveis (territórios distantes, pontes, enclaves) não entram de nenhum lado.
+  const duvida = new Set(['fr br', 'fr sr', 'fr nl', 'es ma', 'dk ca', 'dk se', 'gb es', 'sg my'].flatMap(x => [x, x.split(' ').reverse().join(' ')]));
+  const toca = (a, b) => a.viz.includes(b.iso) || duvida.has(`${a.iso} ${b.iso}`);
+  const compara = (campo, q, sinal) => L.map(p => ({ q, c: p.nome, u: campo + sinal, pool: L.filter(o => { const x = o[campo] / p[campo]; return sinal > 0 ? x < .7 && x > .06 : x > 1.45 && x < 16; }).map(o => o.nome) })).filter(x => x.pool.length > 5);
+  const o = [
+    ...L.flatMap(p => p.viz.filter(v => !duvida.has(`${p.iso} ${v}`)).slice(0, 3).map(v => ({ q: `Que país faz fronteira com ${artigo(p.de)}?`, c: P[v].nome, u: p.iso, ...regiao(p, 'nome', q => toca(p, q)) }))),
+    ...L.filter(p => p.semMar && !/kz|az/.test(p.iso)).map(p => ({ q: 'Qual destes países não tem saída para o mar?', c: p.nome, u: 'mar', ...regiao(p, 'nome', q => q.semMar) })),
+    ...compara('area', 'Qual destes países é o maior em área?', 1), ...compara('area', 'Qual destes países é o menor em área?', -1),
+    ...compara('pop', 'Qual destes países tem mais habitantes?', 1),
+  ];
+
+  const linguas = Object.entries(PUB.linguas).map(([l, [sim, talvez]]) => ({ l, sim: sim.split(' '), ruim: new Set((sim + ' ' + talvez).split(' ')) }));
+  const i = linguas.flatMap(({ l, sim, ruim }) => sim.filter(iso => chave(l) !== chave(P[iso].nome)).flatMap(iso => [
+    { q: `Qual destas línguas é oficial ${em(P[iso].de)}?`, c: maiuscula(l), u: iso, pool: linguas.filter(x => !x.ruim.has(iso)).map(x => maiuscula(x.l)) },
+    { q: `Em qual destes países o ${l} é língua oficial?`, c: P[iso].nome, u: l, ...regiao(P[iso], 'nome', q => ruim.has(q.iso) || chave(l) === chave(q.nome)) },
+  ]));
+
+  const AR = partes(PUB.aeroportos).map(([cod, cid, iso, varios]) => ({ cod, cid, iso, reg: iso === 'br' ? 'br' : P[iso].reg, varios: +varios }));
+  const deCidade = c => (/^(Porto|Cairo|Recife|Rio de Janeiro)$/.test(c) ? 'do ' : /^Cidade /.test(c) ? 'da ' : 'de ') + c;
+  const v = AR.flatMap(a => {
+    const perto = f => ({ pool: AR.filter(b => b.reg === a.reg && b.cid !== a.cid).map(f), resto: AR.filter(b => b.reg !== a.reg).map(f) });
+    return [{ q: `${a.cod} é o código ${a.varios ? 'de um' : 'do'} aeroporto de que cidade?`, c: a.cid, u: a.cid, ...perto(b => b.cid) },
+      ...(a.varios ? [] : [{ q: `Qual é o código do aeroporto ${deCidade(a.cid)}?`, c: a.cod, u: a.cid, ...perto(b => b.cod) }])];
+  });
+
+  const w = partes(PUB.patrimonios).map(([n, iso]) => ({ q: `Em que país ${/^[oa]s /.test(n) ? 'ficam' : 'fica'} ${n}?`, c: P[iso].nome, u: n, ...regiao(P[iso], 'nome') }));
+
+  const CI = partes(PUB.cidades).map(([n, uf, ddd, reg, cap]) => ({ n, uf, ddd, reg, cap: +cap })), porDdd = {};
+  const d = CI.flatMap(c => {
+    const perto = (f, menos) => ({ pool: CI.filter(x => x.reg === c.reg && !menos(x)).map(f), resto: CI.filter(x => x.reg !== c.reg && !menos(x)).map(f) });
+    const outro = x => x.ddd === c.ddd;
+    porDdd[c.ddd] = (porDdd[c.ddd] || 0) + 1;
+    return [...(c.cap ? [] : [{ q: `Em que estado fica ${c.n}?`, c: c.uf, u: c.n, ...perto(x => x.uf, x => x.uf === c.uf) }]),
+      { q: `Qual é o DDD ${deCidade(c.n)}?`, c: c.ddd, u: c.n, ...perto(x => x.ddd, outro) },
+      ...(porDdd[c.ddd] < 3 ? [{ q: `Que cidade usa o DDD ${c.ddd}?`, c: c.n, u: 'ddd' + c.ddd, ...perto(x => x.n, outro) }] : [])];
+  });
+
+  const x = L.flatMap(p => [
+    ...(p.ddi ? [{ q: `Que país usa o código telefônico ${p.ddi}?`, c: p.nome, u: p.iso, ...regiao(p, 'nome') }, { q: `Qual é o código telefônico internacional ${p.de}?`, c: p.ddi, u: p.iso, ...regiao(p, 'ddi') }] : []),
+    { q: `${p.tld} é o domínio de internet de que país?`, c: p.nome, u: p.iso, ...regiao(p, 'nome') },
+    { q: `Qual é o domínio de internet ${p.de}?`, c: p.tld, u: p.iso, pool: L.filter(q => q !== p && q.tld[1] === p.tld[1]).map(q => q.tld), resto: L.filter(q => q !== p).map(q => q.tld) },
+  ]);
+
+  const MA = partes(PUB.mamiferos).map(([n, sci, ord]) => ({ n, curto: maiuscula(n.slice(2)), sci, ord })), ordens = unicos(MA.map(m => m.ord));
+  const y = MA.flatMap(m => {
+    const perto = f => ({ pool: MA.filter(b => b.ord === m.ord && b !== m).map(f), resto: MA.filter(b => b.ord !== m.ord).map(f) });
+    return [{ q: `${m.sci} é o nome científico de que animal?`, c: m.curto, u: m.n, ...perto(b => b.curto) },
+      { q: `Qual é o nome científico d${m.n}?`, c: m.sci, u: m.n, ...perto(b => b.sci) },
+      { q: `A que ordem pertence ${m.n}?`, c: m.ord, u: m.n, pool: ordens }];
+  });
+
+  const CO = partes(PUB.codigo).map(([n, ext, conf]) => ({ n, ext, conf }));
+  const z = [...CO.flatMap(l => [
+    { q: `Que linguagem usa arquivos ${l.ext}?`, c: l.n, u: l.n, pool: CO.filter(b => b !== l && !l.conf.includes(b.n)).map(b => b.n) },
+    { q: `Qual é a extensão de um arquivo em ${l.n}?`, c: l.ext, u: l.n, pool: CO.filter(b => b !== l && !b.conf.includes(l.n)).map(b => b.ext) },
+  ]), ...obras(CRIADORES, l => `Quem criou a linguagem ${l}?`), ...fixas(LINGUAGENS_EXTRA)];
+
+  const jogos = (tab, nome) => { const anos = tab.map(t => t[0]), cid = unicos(tab.map(t => t[1])); return tab.flatMap(([a, c], k) => [
+    { q: `Que cidade recebeu os Jogos Olímpicos de ${nome} de ${a}?`, c, u: nome + a, pool: cid.filter(x => a !== '1956' || x !== 'Estocolmo') }, // o hipismo de 1956 foi em Estocolmo
+    ...(tab.filter(t => t[1] === c).length > 1 ? [] : [{ q: `Em que ano os Jogos Olímpicos de ${nome} foram ${/^(Rio de Janeiro)$/.test(c) ? 'no' : /^Cidade/.test(c) ? 'na' : 'em'} ${c}?`, c: a, u: nome + a, pool: anos.filter((_, j) => j !== k && Math.abs(j - k) < 5) }])]); };
+  const q = [...jogos(VERAO, 'Verão'), ...jogos(INVERNO, 'Inverno'), ...obras(ATLETAS, a => `Em que esporte ${a} ganhou medalha olímpica?`).map((t, k) => ({ ...t, u: ATLETAS[k][0] })), ...fixas(OLIMPIADAS_EXTRA)];
+
+  const PK = partes(PUB.pokemon), tipos = unicos(PK.map(p => p[1]));
+  const s = PK.flatMap(([n, t, ev], k) => [
+    { q: `Qual é o tipo de ${n}?`, c: t, u: n, pool: tipos },
+    ...(ev ? [{ q: `Em que Pokémon ${n} evolui?`, c: ev, u: n, pool: PK.filter((b, j) => b[0] !== n && b[0] !== ev && Math.abs(j - k) < 16).map(b => b[0]) }] : []),
+  ]);
+
+  const NA = partes(PUB.nobelAno), nomesDe = (area, menos) => NA.filter(l => l[0] === area && l !== menos).flatMap(l => l.slice(2)), areas = ['Física', 'Química', 'Medicina', 'Literatura', 'Paz', 'Economia'];
+  const N = [...NA.flatMap(l => l.slice(2).map(n => ({ q: `Quem ganhou o Nobel ${l[0] === 'Paz' ? 'da Paz' : 'de Literatura'} de ${l[1]}?`, c: n, u: l[0] + l[1], pool: nomesDe(l[0], l) }))),
+    ...partes(PUB.nobelArea).map(([n, a]) => ({ q: `Em que área ${n} ganhou o Nobel?`, c: a, u: n, pool: areas })),
+    ...nomesDe('Literatura').map(n => ({ q: 'Qual destes escritores ganhou o Nobel de Literatura?', c: n, u: 'lit', pool: SEM_NOBEL })), ...fixas(NOBEL_EXTRA)];
+  return { o, i, v, w, d, x, y, z, q, s, N };
+})());

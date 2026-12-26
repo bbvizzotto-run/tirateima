@@ -9,14 +9,19 @@ const trecho = (de, ate) => {
   return html.slice(a, z);
 };
 // O motor fica dentro do index.html; aqui se usa só a parte que não depende da tela.
-const { partida, semente, SEM_FIG, PAISES, T, GRUPOS } = new Function(`
+const { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO } = new Function(`
+  ${ler('publicos.js')}
   ${ler('dados.js')}
   const achaTop = () => null;
   ${trecho('const VB=', 'const ARTE=')}
   ${trecho('// ---------- sorteio', '// ---------- pontuação')}
-  return { partida, semente, SEM_FIG, PAISES, T, GRUPOS };`)();
+  return { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO };`)();
 
 const falhas = new Set(), vistas = {};
+// Perguntas com várias respostas possíveis (como "Que cidade usa o DDD 11?"): nenhuma delas pode aparecer como errada.
+const certas = {};
+for (const k in BANCO) for (const x of BANCO[k]) (certas[x.q] ??= new Set()).add(x.c);
+const relativa = /^Qual destes países (é o|tem mais)/; // depende das outras alternativas
 if (GRUPOS.map(g => g[1]).join('').split('').sort().join() !== Object.keys(T).sort().join()) falhas.add('GRUPOS e T não têm os mesmos tópicos');
 for (const topico in T) {
   vistas[topico] = new Set();
@@ -26,6 +31,7 @@ for (const topico in T) {
     if (p.length !== 7 || new Set(p.map(q => q.q + (q.img ?? ''))).size !== 7) falhas.add(`${topico}: partida sem 7 perguntas distintas`);
     for (const q of p) {
       vistas[topico].add(q.q + (q.img ?? ''));
+      if (!relativa.test(q.q) && q.ops.some(o => o !== q.c && certas[q.q]?.has(o))) falhas.add(`Duas alternativas certas: ${q.q} ${q.ops}`);
       if (q.ops.length !== 4 || new Set(q.ops).size !== 4 || q.ops[q.ci] !== q.c || q.ops.includes('-')) falhas.add(`Alternativas inválidas: ${q.q}`);
     }
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
-<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em dezesseis tópicos, como moedas, bandeiras, elementos químicos, cinema e futebol. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tira-teima">
 <meta property="og:title" content="Tira-teima: duelo de perguntas">
@@ -45,8 +45,10 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .top svg{position:absolute;right:-6px;bottom:-6px;width:58%;max-width:150px}
 .top.novo{grid-column:1/-1;min-height:104px}.top.novo svg{width:auto;height:96px}#fcod .bt{background:light-dark(#0b2a2b,#ffd34d);color:light-dark(#fff,#0b2a2b)}
 .top small{font-size:14px;align-self:end;grid-row:3;position:relative;max-width:48%;line-height:1.25}
-h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4{grid-template-columns:repeat(4,1fr)}.n4 .top b{font-size:18px}
-@media(max-width:620px){#hero{grid-template-columns:1fr;gap:8px}#hero svg{max-height:210px;order:-1}.tops,.tops.n4{grid-template-columns:1fr 1fr}.n3 .top:first-child{grid-column:1/-1;min-height:120px}.n3 .top:first-child svg{width:auto;height:104px}.top{min-height:156px;padding:14px}.top b{font-size:17px}}
+h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,.tops.n8{grid-template-columns:repeat(4,1fr)}.n4 .top b,.n8 .top b{font-size:18px}
+#ir{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#ir button{background:var(--soft);border-radius:22px;padding:6px 16px;font-weight:600}
+.fonte{margin-top:28px;max-width:70ch}
+@media(max-width:620px){#hero{grid-template-columns:1fr;gap:8px}#hero svg{max-height:210px;order:-1}.tops,.tops.n4,.tops.n8{grid-template-columns:1fr 1fr}.n3 .top:first-child{grid-column:1/-1;min-height:120px}.n3 .top:first-child svg{width:auto;height:104px}.top{min-height:156px;padding:14px}.top b{font-size:17px}}
 </style>
 <main id="casa" class="w">
 <section id="hero">
@@ -57,10 +59,12 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4{
 <g id="h1"></g><g id="h2"></g><g id="h3"></g><g id="h4"></g>
 </svg>
 </section>
+<nav id="ir" aria-label="Grupos de tópicos"></nav>
 <div id="tops"></div>
 <h2>Desafio por código</h2>
 <form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Recebeu um código ou link de desafio? Cole aqui para enfrentar a partida gravada, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
 <p id="nuvem" class="pq" role="status" style="margin-top:20px"></p>
+<p class="pq fonte">Parte das perguntas vem de bases públicas, como OurAirports, Mammal Diversity Database, Banco Mundial e PokéAPI. <a href="https://github.com/bbvizzotto-run/tirateima/blob/main/FONTES.md" style="color:inherit">Fontes e licenças</a>. Pokémon é marca da Nintendo; este jogo não tem ligação com ela.</p>
 </main>
 
 <style>
@@ -130,17 +134,21 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <section id="convite" hidden></section>
 <section id="editor" hidden style="background:#f4c6a8"></section>
 
+<script src="publicos.js"></script>
 <script src="dados.js"></script>
 <script>
 {
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const VB=1;
-const GRUPOS=[['Mundo','mbck'],['Brasil','rug'],['Ciência e tecnologia','eat'],['Cultura','hlfnpj']];
+const GRUPOS=[['Mundo','mbckoivw'],['Brasil','rud'],['Ciência e tecnologia','eatyxz'],['Esporte e jogos','gqjs'],['Cultura','hlfnpN']];
 const T={
  m:{nome:'Moedas do mundo',cor:'#f8c63d'},b:{nome:'Bandeiras',cor:'#ff8d70'},c:{nome:'Capitais',cor:'#79c6ff'},
  k:{nome:'Códigos de moeda',cor:'#c6b6ff'},r:{nome:'Dinheiro do Brasil',cor:'#b9de62'},t:{nome:'Tecnologia',cor:'#ffa3c7'},
  u:{nome:'Estados do Brasil',cor:'#ffe066'},g:{nome:'Futebol',cor:'#74d490'},e:{nome:'Elementos químicos',cor:'#ffa45c'},a:{nome:'Astronomia',cor:'#aaa8ff'},
- h:{nome:'História',cor:'#e6bd8c'},l:{nome:'Literatura',cor:'#f79a9a'},f:{nome:'Cinema',cor:'#f8c63d'},n:{nome:'Música',cor:'#d5a3ff'},p:{nome:'Pintura',cor:'#74d3e6'},j:{nome:'Videogames',cor:'#b2e35f'}};
+ h:{nome:'História',cor:'#e6bd8c'},l:{nome:'Literatura',cor:'#f79a9a'},f:{nome:'Cinema',cor:'#f8c63d'},n:{nome:'Música',cor:'#d5a3ff'},p:{nome:'Pintura',cor:'#74d3e6'},j:{nome:'Videogames',cor:'#b2e35f'},
+ o:{nome:'Países e fronteiras',cor:'#a5e08c'},i:{nome:'Línguas do mundo',cor:'#ff9fc0'},v:{nome:'Aeroportos',cor:'#f8e08a'},w:{nome:'Patrimônios da humanidade',cor:'#e2b98c'},
+ d:{nome:'Cidades e DDDs',cor:'#ffa98a'},y:{nome:'Mamíferos',cor:'#dcb88c'},x:{nome:'DDI e domínios',cor:'#7fcdf0'},z:{nome:'Linguagens de programação',cor:'#b9e36a'},
+ q:{nome:'Olimpíadas',cor:'#8ab8ff'},s:{nome:'Pokémon',cor:'#ffd84d'},N:{nome:'Prêmio Nobel',cor:'#ffb46b'}};
 const D='#0b2a2b';
 const moeda=(x,y,w=70,c='#f1a53a')=>`<ellipse cx="${x}" cy="${y+9}" rx="${w}" ry="17" fill="${D}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="17" fill="${c}" stroke="${D}" stroke-width="4"/>`;
 const ARTE={
@@ -160,8 +168,19 @@ const ARTE={
  n:`<circle cx="76" cy="78" r="54" fill="${D}"/><circle cx="76" cy="78" r="40" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/><circle cx="76" cy="78" r="30" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/><circle cx="76" cy="78" r="19" fill="#ffd34d"/><circle cx="76" cy="78" r="5" fill="${D}"/><path d="M140 14v52l-34 32" stroke="${D}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
  p:`<path d="M78 20c-40 0-64 26-64 56s26 52 58 52c14 0 14-10 10-18-5-12 4-20 16-20h20c14 0 22-8 22-22 0-28-26-48-62-48z" fill="#fff" stroke="${D}" stroke-width="4"/><g stroke="${D}" stroke-width="3"><circle cx="46" cy="58" r="10" fill="#d9512c"/><circle cx="76" cy="42" r="10" fill="#ffd34d"/><circle cx="108" cy="54" r="10" fill="#0b6e6a"/><circle cx="38" cy="88" r="10" fill="#aaa8ff"/></g>`,
  j:`<path d="M44 40h72c22 0 34 26 36 60 1 20-20 24-32 6l-8-12H48l-8 12C28 124 7 120 8 100c2-34 14-60 36-60z" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M48 56v28M34 70h28" stroke="${D}" stroke-width="9" stroke-linecap="round"/><circle cx="106" cy="78" r="8" fill="#d9512c"/><circle cx="122" cy="62" r="8" fill="#0b6e6a"/>`,
- x:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
-const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${ARTE[k]||ARTE.x}</svg>`;
+ o:`<circle cx="80" cy="74" r="54" fill="#79c6ff" stroke="${D}" stroke-width="4"/><path d="M44 42c14-8 30-4 32 8s-14 12-12 24-16 14-22 4-16-24 2-36zM96 58c12-10 30-2 34 12s-12 34-24 32-6-16-12-22-6-14 2-22z" fill="#0b6e6a" stroke="${D}" stroke-width="3"/>`,
+ i:`<path d="M14 18h84a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H50L30 96V78H14A10 10 0 0 1 4 68V28a10 10 0 0 1 10-10z" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M72 88h66a10 10 0 0 0 10-10V62a10 10 0 0 0-10-10h-18v16a22 22 0 0 1-22 22H72v14a10 10 0 0 0 10 10h34l18 16v-16h4a10 10 0 0 0 10-10V80" fill="#ffd34d" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M24 38h62M24 56h40" stroke="${D}" stroke-width="6" stroke-linecap="round"/>`,
+ v:`<path d="M146 26c6 6 4 14-4 22l-22 20 14 48-12 8-26-38-24 22 2 20-10 8-12-24-24-12 8-10 20 2 22-24-38-26 8-12 48 14 20-22c8-8 24-2 30 4z" fill="#fff" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`,
+ w:`<path d="M80 14 146 48H14z" fill="#ffd34d" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M16 116h128v14H16zM20 48h120v10H20z" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M28 58h14v58H28zM58 58h14v58H58zM88 58h14v58H88zM118 58h14v58h-14z" fill="#fff" stroke="${D}" stroke-width="4"/>`,
+ d:`<path d="M36 134V54h40v80M76 134V20h46v114M12 134h136" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M48 68v10M62 68v10M48 90v10M62 90v10M90 36v12M108 36v12M90 60v12M108 60v12M90 84v12M108 84v12" stroke="${D}" stroke-width="7"/><path d="M92 134v-20h14v20" fill="#0b6e6a" stroke="${D}" stroke-width="4"/>`,
+ y:`<path d="M80 72c22 0 42 24 42 42 0 14-14 18-24 14-12-5-24-5-36 0-10 4-24 0-24-14 0-18 20-42 42-42z" fill="${D}"/><ellipse cx="34" cy="62" rx="14" ry="19" transform="rotate(-24 34 62)" fill="${D}"/><ellipse cx="62" cy="34" rx="14" ry="20" transform="rotate(-8 62 34)" fill="${D}"/><ellipse cx="98" cy="34" rx="14" ry="20" transform="rotate(8 98 34)" fill="${D}"/><ellipse cx="126" cy="62" rx="14" ry="19" transform="rotate(24 126 62)" fill="${D}"/>`,
+ x:`<rect x="44" y="8" width="72" height="124" rx="14" fill="${D}"/><rect x="52" y="22" width="56" height="90" rx="4" fill="#fff"/><circle cx="80" cy="122" r="5" fill="#fff"/><text x="80" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="25" fill="${D}">+55</text><text x="80" y="94" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="25" fill="#c2451f">.br</text>`,
+ z:`<rect x="8" y="22" width="144" height="100" rx="12" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M8 34a12 12 0 0 1 12-12h120a12 12 0 0 1 12 12v10H8z" fill="${D}"/><path d="M52 62 32 82l20 20M108 62l20 20-20 20M90 58 70 106" stroke="${D}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ q:`<path d="M12 132V94h44v38M104 132v-26h44v26M56 132V66h48v66M4 132h152" fill="#fff" stroke="${D}" stroke-width="4"/><circle cx="80" cy="34" r="24" fill="#ffd34d" stroke="${D}" stroke-width="4"/><g font-family="Lexend,sans-serif" font-weight="800" font-size="26" fill="${D}" text-anchor="middle"><text x="80" y="43">1</text><text x="80" y="108">1</text><text x="34" y="124">2</text><text x="126" y="129">3</text></g>`,
+ s:`<path d="M94 6 34 78h34l-14 56 66-78H84z" fill="#fff" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M130 82c10 12 16 20 16 30a16 16 0 0 1-32 0c0-10 6-18 16-30z" fill="#79c6ff" stroke="${D}" stroke-width="4"/><path d="M26 84c2 10 16 14 16 30a16 16 0 0 1-32 0c0-8 4-12 8-16 0 4 2 6 4 6 2-6 0-12 4-20z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`,
+ N:`<path d="M52 6h22l12 38H66zM108 6H86L74 44h20z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="88" r="42" fill="#ffd34d" stroke="${D}" stroke-width="4"/><circle cx="80" cy="88" r="32" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="3 6"/><path d="m80 66 7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="${D}"/>`,
+ novo:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
+const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${ARTE[k]||ARTE.novo}</svg>`;
 // Personagens: moedas com rosto. tipo = facil | medio | mestre | letra do jogador
 const METAL={facil:['#e8875a','#c25f35'],medio:['#e6eef0','#b3c4c8'],mestre:['#ffd34d','#dca11c'],eu:['#3fb8ae','#0b6e6a'],outro:['#f39a7e','#d9512c']};
 function rosto(tipo,letra){
@@ -189,6 +208,7 @@ function erradas(r,base,p,campo,ok){ // três alternativas, preferindo a mesma r
  for(const q of [...mistura(base.filter(q=>q.reg===p.reg),r),...mistura(base,r)]){
   const v=q[campo];if(v==='-'||vis.has(v)||!ok(q,v,pr))continue;vis.add(v);out.push(v);if(out.length===3)break}
  return out}
+const tres=(l,c)=>[...new Set(l)].filter(x=>x!==c).slice(0,3);
 function anos(a,r){ // três anos plausíveis: quanto mais antigo o fato, maior a distância
  const [mi,ma]=a>=1900?[2,13]:a>=1700?[4,32]:a>=1400?[6,45]:[25,130],out=[];
  while(out.length<3){const v=a+(r()<.5?-1:1)*(mi+Math.floor(r()*(ma-mi+1)));if(v<2026&&!out.some(x=>Math.abs(x-v)<mi))out.push(v)}
@@ -200,7 +220,7 @@ function partida(k,s){
  if(k==='b'){const B=P.filter(p=>!SEM_FIG.has(p.iso));return mistura(B,r).slice(0,7).map(p=>fecha({q:'De que país é esta bandeira?',img:p.iso,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
  if(k==='c')return mistura(P.filter(p=>p.cap!=='-'),r).slice(0,7).map(p=>fecha({q:`Qual é a capital ${p.de}?`,c:p.cap},erradas(r,P,p,'cap',()=>1)));
  if(k==='k'){const B=P.filter(p=>p.cod!=='-');return mistura(B,r).slice(0,7).map(p=>fecha({q:`${p.cod} é o código da moeda de que país?`,c:p.nome},erradas(r,B,p,'nome',()=>1)))}
- if(BANCO[k]&&T[k]){const v=new Set();return mistura(BANCO[k],r).filter(o=>!v.has(o.u)&&v.add(o.u)).slice(0,7).map(o=>fecha(o,o.w||(o.ano?anos(o.ano,r):mistura(o.pool.filter(x=>x!==o.c),r).slice(0,3))))}
+ if(BANCO[k]&&T[k]){const v=new Set();return mistura(BANCO[k],r).filter(o=>!v.has(o.u)&&v.add(o.u)).slice(0,7).map(o=>fecha(o,o.w||(o.ano?anos(o.ano,r):o.resto?tres([...mistura(o.pool,r),...mistura(o.resto,r)],o.c):tres(mistura(o.pool.filter(x=>x!==o.c),r),o.c))))}
  const B=k==='r'?BRASIL:k==='t'?TECNO:(achaTop(k)?.q||[]).map(l=>l.split('|'));
  return mistura(B,r).slice(0,7).map(l=>fecha({q:l[0],c:l[1]},l.slice(2,5)));
 }
@@ -261,8 +281,9 @@ function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
  const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
- $('tops').innerHTML=GRUPOS.map(([g,ks])=>`<h2>${g}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
- `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('x')}<small>Com as suas perguntas</small></button></div>`;
+ $('ir').innerHTML=GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
+ $('tops').innerHTML=GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
+ `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('novo')}<small>Com as suas perguntas</small></button></div>`;
  if(m)mostra('casa');
 }
 function fantasmas(k){
@@ -305,7 +326,7 @@ function proxima(x){
  x.i++;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
  $('perg').innerHTML=x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2><p>Vale o dobro</p>';bip(330);
  depois(x,1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+`<h2>${esc(q.q)}</h2>`;
-  depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}">${esc(o)}</button>`).join('');
+  depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}"${/\S{10}/.test(o)?' style="font-size:clamp(13px,3.5vw,16px);padding-inline:4px"':''}>${esc(o)}</button>`).join('');
    x.fase='vale';$('tempo').className='';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
    const passo=ag=>{if(M!==x||x.fase!=='vale')return;
     // depois da sua resposta o relógio acelera, para não esperar a gravação à toa
@@ -331,7 +352,7 @@ const SITE='https://bbvizzotto-run.github.io/tirateima/';
 const elo=x=>(window.claude?SITE:location.href.split('#')[0])+'#'+cod(x);
 const zap=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
 function lerCod(t){
- const c=/tt-(\d)([a-z])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c||!T[c[2]])return null;if(+c[1]!==VB)return'velho';
+ const c=/tt-(\d)([a-zN])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c||!T[c[2]])return null;if(+c[1]!==VB)return'velho';
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
  return{k:c[2],s:c[3],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }
@@ -397,7 +418,7 @@ function grava(){
 }
 
 // ---------- eventos ----------
-const A={casa:()=>casa(),
+const A={casa:()=>casa(),ir:d=>{const e=$('g'+d.i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})},
  aceita:async(d,b)=>{const c=CONV;if(!c)return;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s)},topico:d=>topico(d.k),editor:d=>editor(d.k),grava,
  robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},semente()),
  fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s)},
