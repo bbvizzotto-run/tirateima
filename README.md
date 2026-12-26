@@ -33,10 +33,13 @@ São 27 tópicos em cinco grupos, com cerca de 3.900 perguntas, e também dá pa
 - **Esporte e jogos:** Futebol, Olimpíadas, Videogames e Pokémon
 - **Cultura:** História, Literatura, Cinema, Música, Pintura e Prêmio Nobel
 
+**Partida mista:** com "Misturar tópicos", dá para marcar dois ou mais. As 7 perguntas se dividem por igual, e a mistura também vai no link de desafio.
+
 ## Regras
 
 - **Pontos:** 10 pelo acerto e até 10 pela rapidez. A última pergunta vale o dobro, então o máximo é 160.
 - **Experiência:** os pontos da partida, mais 40 por terminar e 100 pela vitória.
+- **Partida mista:** os pontos de cada pergunta vão para o tópico dela, e o bônus é dividido entre os tópicos sorteados.
 - **Níveis:** passar do nível *n* para o seguinte custa 150 × *n* de experiência.
 
 ## Como funciona por dentro

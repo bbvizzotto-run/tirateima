@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
-<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, que também podem ser misturados na mesma partida, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Visual colorido com moedas de rosto e pilhas de moedas como placar. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tira-teima">
 <meta property="og:title" content="Tira-teima: duelo de perguntas">
@@ -47,6 +47,15 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .top small{font-size:14px;align-self:end;grid-row:3;position:relative;max-width:48%;line-height:1.25}
 h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,.tops.n8{grid-template-columns:repeat(4,1fr)}.n4 .top b,.n8 .top b{font-size:18px}
 #ir{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#ir button{background:var(--soft);border-radius:22px;padding:6px 16px;font-weight:600}
+#ir .mis{background:light-dark(#0b2a2b,#ffd34d);color:light-dark(#fff,#0b2a2b)}
+.marca .top[data-k]::after{content:"";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;border:3px solid var(--dk);background:#ffffffb0}
+.marca .top[data-k]{padding-right:42px}.marca .sim{box-shadow:inset 0 0 0 5px var(--dk)}.marca .top.sim::after{background:var(--dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.marca h2 .bt{font-size:15px;min-height:36px}.marca .novo{display:none}
+#casa.marca{padding-bottom:130px}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0b2a2b;color:#fff;display:flex;gap:8px 14px;align-items:center;justify-content:center;padding:12px max(16px,4vw)}
+#barra p{flex:0 1 560px;line-height:1.3}#barra .bt{flex:none}#barra .bt:not(.l){background:#ffd34d;color:#0b2a2b}
+@media(max-width:620px){#barra{flex-wrap:wrap;justify-content:space-between}#barra p{flex:1 0 100%}#casa.marca{padding-bottom:170px}}
+#barra .bt:disabled{opacity:.45;cursor:default}
 .fonte{margin-top:28px;max-width:70ch}
 @media(max-width:620px){#hero{grid-template-columns:1fr;gap:8px}#hero svg{max-height:210px;order:-1}.tops,.tops.n4,.tops.n8{grid-template-columns:1fr 1fr}.n3 .top:first-child{grid-column:1/-1;min-height:120px}.n3 .top:first-child svg{width:auto;height:104px}.top{min-height:156px;padding:14px}.top b{font-size:17px}}
 </style>
@@ -63,6 +72,7 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,
 <div id="tops"></div>
 <h2>Desafio por código</h2>
 <form id="fcod" class="row"><label for="codigo" style="flex-basis:100%">Recebeu um código ou link de desafio? Cole aqui para enfrentar a partida gravada, com as mesmas perguntas.</label><input class="campo" id="codigo" style="flex:1 1 220px" autocomplete="off" placeholder="tt-…"><button class="bt">Aceitar desafio</button><p id="ecod" class="pq" role="status" style="flex-basis:100%"></p></form>
+<div id="barra" hidden><p id="bq" role="status"></p><button class="bt l" id="bl" data-a="limpa">Limpar</button><button class="bt" id="bv" data-a="vai">Escolher rival</button></div>
 <p id="nuvem" class="pq" role="status" style="margin-top:20px"></p>
 <p class="pq fonte">Parte das perguntas vem de bases públicas, como OurAirports, Mammal Diversity Database, Banco Mundial e PokéAPI. <a href="https://github.com/bbvizzotto-run/tirateima/blob/main/FONTES.md" style="color:inherit">Fontes e licenças</a>. Pokémon é marca da Nintendo; este jogo não tem ligação com ela.</p>
 </main>
@@ -73,6 +83,7 @@ h2{font-size:24px;margin:32px 0 12px}#tops h2:first-child{margin-top:0}.tops.n4,
 #topico .bt.l,#editor .bt.l{margin-left:-8px}
 .cab{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-block:8px 22px}.cab svg{width:min(34%,190px);flex:none}
 .niv{height:14px;border-radius:9px;background:#0b2a2b2b;overflow:hidden;margin:10px 0 6px;max-width:360px}.niv i{display:block;height:100%;background:var(--dk);border-radius:9px;transition:width .8s}
+.mt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.mt span{border:2px solid var(--dk);border-radius:20px;padding:4px 12px;font-weight:600;font-size:14px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .adv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--dk);border-radius:16px;padding:10px 14px;margin-bottom:10px;transition:transform .12s}
 button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv span{flex:1;line-height:1.3}.adv b{display:block}
@@ -102,6 +113,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 .meio{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;align-content:stretch}
 #perg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 #perg h2{margin:0;font-size:clamp(21px,3.6vw,34px);line-height:1.18}#perg img{max-width:82%;width:auto;height:min(225px,25vh);border-radius:8px;box-shadow:0 0 0 3px var(--dk),0 10px 0 #0b2a2b2e}
+#jogo{transition:background .3s}#perg .tq svg{width:min(150px,34vw);display:block}#perg .tn{font-size:22px;font-weight:600}
 #perg .rod{font-size:clamp(34px,7vw,56px)}
 #ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:156px}
 #ops button{background:#fff;color:var(--dk);border-radius:16px;padding:12px 12px 22px;font-weight:600;min-height:78px;line-height:1.2;overflow-wrap:anywhere;position:relative;border:3px solid transparent}
@@ -121,6 +133,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 .final{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;max-width:620px;margin:20px auto;text-align:center}.final svg{width:min(130px,100%)}.final b{display:block;font-size:clamp(36px,9vw,60px);font-weight:800;line-height:1}
 .cod{background:var(--dk);color:#fff;border-radius:20px;padding:20px;margin-block:24px}.cod h2{margin:0 0 6px}.cod code{display:block;background:#ffffff1f;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere;font-size:16px;user-select:all}
 .rev{list-style:none;padding:0;margin:0}.rev li{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center}.rev img{width:54px;border-radius:4px;box-shadow:0 0 0 1px #0b2a2b55;vertical-align:middle}.rev .r{text-align:right;font-size:14px;line-height:1.35}
+.xt{list-style:none;padding:0;margin:0 0 10px}.xt li{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid #0b2a2b26}.cx{width:20px;height:20px;border-radius:6px;border:2px solid var(--dk)}
 .mal{color:#a62e14}
 .ap{border:2px solid #b3341a}
 </style>
@@ -213,7 +226,14 @@ function anos(a,r){ // três anos plausíveis: quanto mais antigo o fato, maior 
  const [mi,ma]=a>=1900?[2,13]:a>=1700?[4,32]:a>=1400?[6,45]:[25,130],out=[];
  while(out.length<3){const v=a+(r()<.5?-1:1)*(mi+Math.floor(r()*(ma-mi+1)));if(v<2026&&!out.some(x=>Math.abs(x-v)<mi))out.push(v)}
  return out.map(String)}
+// Partida mista: a chave é "*" e os tópicos em ordem, separados por ponto. As 7 perguntas se dividem por igual.
+const mistoK=k=>k?.[0]==='*',idsDe=k=>mistoK(k)?k.slice(1).split('.'):[k],juntaK=l=>l.length>1?'*'+[...new Set(l)].sort().join('.'):l[0];
+function mista(k,s){
+ const o=mistura(idsDe(k),rng(VB+k+s)),n={};
+ return Array.from({length:7},(_,i)=>{const t=o[i%o.length];n[t]=(n[t]??-1)+1;const q=partida(t,s)[n[t]];return q&&{...q,t}}).filter(Boolean);
+}
 function partida(k,s){
+ if(mistoK(k))return mista(k,s);
  const r=rng(VB+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
  const P=PAISES;
  if(k==='m')return mistura(P,r).filter((p,i,a)=>p.moeda!=='Euro'||a.slice(0,i).filter(q=>q.moeda==='Euro').length<1).filter((p,i,a)=>a.findIndex(q=>q.moeda===p.moeda)===i).slice(0,7).map(p=>fecha({q:`Qual é a moeda ${p.de}?`,c:p.moeda},erradas(r,P,p,'moeda',(q,v,pr)=>pr(v)!==pr(p.moeda)&&v!==p.junto)));
@@ -237,7 +257,9 @@ const vazio=()=>({nick:'',xp:{},v:0,j:0,runs:[],vistos:[],som:true});
 let E=vazio(),MEUS=[],JOG={},TOPS={},uid=null,db=null,pronto=false,leuTop=false,V={v:'casa'},M=null;
 try{E={...E,...JSON.parse(localStorage.tirateima||'{}')};MEUS=JSON.parse(localStorage.tirateimaTopicos||'[]')}catch{}
 const achaTop=k=>[...MEUS,...Object.values(TOPS).flat()].find(t=>t.id===k);
-const inf=k=>T[k]||{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'};
+const nomes=l=>l.length<4?l.join(', ').replace(/, ([^,]*)$/,' e $1'):`${l[0]}, ${l[1]} e mais ${l.length-2}`;
+const inf=k=>T[k]||(mistoK(k)?{nome:nomes(idsDe(k).map(i=>inf(i).nome)),cor:'#ffe08a'}:{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'});
+const existe=k=>idsDe(k).every(i=>T[i]||achaTop(i)),temLink=k=>idsDe(k).every(i=>T[i]);
 const nick=()=>E.nick.trim()||'Você';
 const nivel=x=>Math.floor((1+Math.sqrt(1+8*(x||0)/150))/2),baseN=n=>150*n*(n-1)/2;
 const TIT=['Novato','Curioso','Colecionador','Entendido','Perito','Referência','Lenda'];
@@ -276,29 +298,39 @@ const refaz=()=>{if(V.v==='casa')casa(0);else if(V.v==='topico')topico(V.k,0)};
 
 // ---------- telas ----------
 function mostra(v){for(const i of['casa','topico','jogo','fim','convite','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
-const cartao=(k,sub)=>`<button class="top" data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
+let SEL=null; // null: escolha normal; Set: marcando tópicos para a partida mista
+const cartao=(k,sub)=>`<button class="top${SEL?.has(k)?' sim':''}"${SEL?` aria-pressed="${SEL.has(k)}"`:''} data-a="topico" data-k="${esc(k)}" style="background:${inf(k).cor}"><b>${esc(inf(k).nome)}</b>${arte(k)}<small>${sub}</small></button>`;
 function casa(m=1){
  V.k=null;$('placar').textContent=E.j?`${E.v} ${E.v===1?'vitória':'vitórias'} em ${E.j} ${E.j===1?'partida':'partidas'}`:'';
  const um=k=>cartao(k,E.xp[k]?`Nível ${nivel(E.xp[k])}<br>${titulo(nivel(E.xp[k]))}`:'Nível 1');
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
- $('ir').innerHTML=GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
- $('tops').innerHTML=GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
+ $('casa').classList.toggle('marca',!!SEL);
+ $('ir').innerHTML=`<button class="mis" data-a="${SEL?'cancela':'junta'}">${SEL?'Cancelar mistura':'Misturar tópicos'}</button>`+GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
+ $('tops').innerHTML=GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}${SEL?` <button class="bt l" data-a="grupo" data-i="${i}">Marcar grupo</button>`:''}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
  `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff"><b>Criar um tópico</b>${arte('novo')}<small>Com as suas perguntas</small></button></div>`;
- if(m)mostra('casa');
+ barra();if(m)mostra('casa');
+}
+function barra(){
+ const l=SEL?[...SEL]:[];$('barra').hidden=!SEL;if(!SEL)return;
+ $('bq').textContent=l.length?`${l.length} ${l.length===1?'tópico':'tópicos'}: ${nomes(l.map(k=>inf(k).nome))}`:'Marque dois ou mais tópicos';
+ $('bl').hidden=!l.length;$('bv').disabled=!l.length;
+ document.querySelectorAll('#tops [data-a=topico]').forEach(b=>{const v=SEL.has(b.dataset.k);b.classList.toggle('sim',v);b.setAttribute('aria-pressed',v)});
+ GRUPOS.forEach(([,ks],i)=>{const b=document.querySelector(`[data-a=grupo][data-i="${i}"]`);if(b)b.textContent=[...ks].every(k=>SEL.has(k))?'Desmarcar grupo':'Marcar grupo'});
 }
 function fantasmas(k){
  const l=[];for(const id in JOG)for(const r of JOG[id].runs||[])if(limpaRun(r)&&r.t===k&&!E.vistos.includes(r.s))l.push({nome:String(JOG[id].nick||'Sem apelido').slice(0,16),tipo:'outro',run:{a:r.a,m:tempoNum(r.m)},s:r.s});
  return l.slice(0,6)}
 let FANT=[];
 function topico(k,m=1){
- const x=E.xp[k]||0,n=nivel(x),i=inf(k),meu=MEUS.find(t=>t.id===k);V.k=k;FANT=fantasmas(k);
+ const x=E.xp[k]||0,n=nivel(x),i=inf(k),meu=MEUS.find(t=>t.id===k),mx=mistoK(k);V.k=k;FANT=fantasmas(k);
  const rk=[{n:nick(),x,eu:1},...Object.values(JOG).map(j=>({n:j.nick||'Sem apelido',x:+(j.xp||{})[k]||0}))].filter(r=>r.x).sort((a,b)=>b.x-a.x).slice(0,10);
  const minha=E.runs.filter(r=>r.t===k).sort((a,b)=>b.p-a.p)[0];
- const h=`<div class="w"><button class="bt l" data-a="casa">Voltar</button><div class="cab"><div><h1 tabindex="-1">${esc(i.nome)}</h1><div class="niv"><i style="width:${100*(x-baseN(n))/(150*n)}%"></i></div><p>Nível ${n}, ${titulo(n)}. Faltam ${baseN(n+1)-x} pontos para o ${n+1}.</p></div>${arte(k)}</div>
+ const h=`<div class="w"><button class="bt l" data-a="casa">Voltar</button><div class="cab"><div>${mx?`<h1 tabindex="-1">Partida mista</h1><p style="margin-top:10px">${idsDe(k).length<8?'As 7 perguntas se dividem entre os tópicos.':'Cada partida sorteia 7 destes tópicos, uma pergunta de cada.'}</p><div class="mt">${idsDe(k).map(q=>`<span style="background:${inf(q).cor}">${esc(inf(q).nome)}</span>`).join('')}</div><button class="bt l" data-a="junta" data-k="${esc(k)}">Mudar tópicos</button></div>`
+ :`<h1 tabindex="-1">${esc(i.nome)}</h1><div class="niv"><i style="width:${100*(x-baseN(n))/(150*n)}%"></i></div><p>Nível ${n}, ${titulo(n)}. Faltam ${baseN(n+1)-x} pontos para o ${n+1}.</p><button class="bt l" data-a="junta" data-k="${esc(k)}">Juntar outros tópicos</button></div>${arte(k)}`}</div>
  <div class="duas"><div><h2 style="margin-top:0">Contra a máquina</h2>${Object.entries(NIV).map(([q,v])=>`<button class="adv" data-a="robo" data-n="${q}">${av(q)}<span><b>${v[0]}</b>${v[1]}</span></button>`).join('')}</div>
  <div><h2 style="margin-top:0">Contra quem não está aqui</h2>${FANT.map((f,j)=>`<button class="adv" data-a="fant" data-j="${j}">${av('outro',f.nome)}<span><b>${esc(f.nome)}</b>Partida gravada, espera resposta</span></button>`).join('')}
  ${minha?`<button class="adv" data-a="eu">${av('eu',nick())}<span><b>Você mesmo</b>Sua melhor partida: ${minha.p|0} pontos</span></button>`:''}
- ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${T[k]?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
+ ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${temLink(k)?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
  ${rk.length>1?`<h2>Ranking do tópico</h2><ol class="rk">${rk.map((r,j)=>`<li><span>${j+1}</span><b>${esc(String(r.n).slice(0,16))}${r.eu?' (você)':''}</b><span>nível ${nivel(r.x)}</span></li>`).join('')}</ol>`:''}</div></div>
  ${meu?`<div class="row" style="margin-top:24px"><button class="bt" data-a="editor" data-k="${esc(k)}">Editar perguntas</button><button class="bt l" data-a="apaga" data-k="${esc(k)}">Apagar tópico</button></div>`:''}</div>`;
  $('topico').style.background=i.cor;$('topico').innerHTML=h;if(m)mostra('topico');
@@ -307,7 +339,7 @@ function topico(k,m=1){
 // ---------- partida: todo adversário é uma gravação {respostas, tempos} reproduzida ao lado ----------
 let ac;function bip(f,d=.09,t='triangle',q=0){if(!E.som)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+q;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}}
 function comeca(k,op,s,cru){
- if(k==='b'&&!BAND){casa();aviso('As bandeiras ainda estão carregando. Tente de novo em instantes.');return}
+ if(idsDe(k).includes('b')&&!BAND){casa();aviso('As bandeiras ainda estão carregando. Tente de novo em instantes.');return}
  const qs=partida(k,s);if(qs.length<7)return;
  if(op.n)op.run=robo(op.n,qs);
  M={k,s,op,qs,i:-1,a:'',m:[],p:0,o:0,fase:''};
@@ -324,8 +356,9 @@ const rel=d=>{const t=$('tempo'),n=Math.ceil((100-d)/10);t.style.setProperty('--
 function depois(x,ms,f){setTimeout(()=>{if(M===x)f()},ms)}
 function proxima(x){
  x.i++;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
- $('perg').innerHTML=x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2><p>Vale o dobro</p>';bip(330);
- depois(x,1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+`<h2>${esc(q.q)}</h2>`;
+ const tq=x.qs[x.i].t;if(tq)$('jogo').style.background=inf(tq).cor;
+ $('perg').innerHTML=(tq?`<div class="tq">${arte(tq)}</div>`:'')+(x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2>')+(tq?`<p class="tn">${esc(inf(tq).nome)}</p>`:'')+(x.i<6?'':'<p>Vale o dobro</p>');bip(330);
+ depois(x,tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" alt="Bandeira a identificar">`:'')+`<h2>${esc(q.q)}</h2>`;
   depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}"${/\S{10}/.test(o)?' style="font-size:clamp(13px,3.5vw,16px);padding-inline:4px"':''}>${esc(o)}</button>`).join('');
    x.fase='vale';$('tempo').className='';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
    const passo=ag=>{if(M!==x||x.fase!=='vale')return;
@@ -346,15 +379,16 @@ function revela(x,q,oa){
  x.fase='revela';[...$('ops').children].forEach((b,j)=>{if(j===q.ci)b.classList.add('ok');else if(j!==x.eu.j&&j!==oa)b.classList.add('so');if(j===oa){if(j!==q.ci)b.classList.add('no');b.insertAdjacentHTML('beforeend','<em class="c">rival</em>')}if(j===x.eu.j)b.insertAdjacentHTML('beforeend','<em class="a">você</em>')});
  depois(x,1700,()=>proxima(x));
 }
-const cod=x=>`tt-${VB}${x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
+const cod=x=>`tt-${VB}${mistoK(x.k)?`-${idsDe(x.k).join('')}-`:x.k}${x.s}${x.a}${tempoTxt(x.m)}-${nick().normalize('NFD').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/[ -]+/g,'_')}`;
 // Dentro do Claude a página é privada, então o convite aponta para o site público.
 const SITE='https://bbvizzotto-run.github.io/tirateima/';
 const elo=x=>(window.claude?SITE:location.href.split('#')[0])+'#'+cod(x);
 const zap=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
 function lerCod(t){
- const c=/tt-(\d)([a-zN])([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c||!T[c[2]])return null;if(+c[1]!==VB)return'velho';
+ const c=/tt-(\d)([a-zN]|-[a-zN]{2,40}-)([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c)return null;
+ const k=juntaK([...c[2].replace(/-/g,'')]);if(!temLink(k))return null;if(+c[1]!==VB)return'velho';
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
- return{k:c[2],s:c[3],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
+ return{k,s:c[3],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }
 function compartilha(x,g){
  const l=elo(x),t=inf(x.k).nome,conv=`Fiz ${x.p} pontos em ${t} no Tira-teima. Consegue mais? ${l}`;
@@ -378,9 +412,10 @@ function doEndereco(){
  convite(c);return true;
 }
 function acaba(x){
- const g=Math.sign(x.p-x.o),ant=E.xp[x.k]||0,rev=!!x.op.eu,ganho=rev?0:x.p+40+(g>0?100:0);
+ const g=Math.sign(x.p-x.o),rev=!!x.op.eu,bonus=40+(g>0?100:0),mx=mistoK(x.k),part=mx?[...new Set(x.qs.map(q=>q.t))]:[x.k];
+ const ganhos=part.map(k=>[k,E.xp[k]||0,rev?0:mx?x.qs.reduce((n,q,i)=>n+(q.t===k?pts(i,+x.a[i]===q.ci,x.m[i]):0),0)+Math.round(bonus/part.length):x.p+bonus]),[,ant,ganho]=ganhos[0];
  const r={t:x.k,s:x.s,a:x.a,m:tempoTxt(x.m),p:x.p};
- E.j++;if(g>0)E.v++;E.xp={...E.xp,[x.k]:ant+ganho};
+ E.j++;if(g>0)E.v++;E.xp={...E.xp,...Object.fromEntries(ganhos.map(([k,a,n])=>[k,a+n]))};
  if(!rev){const nk=[r,...E.runs.filter(y=>y.t===x.k)],best=[...nk].sort((a,b)=>b.p-a.p)[0];E.runs=[...new Set([best,...nk])].slice(0,4).concat(E.runs.filter(y=>y.t!==x.k)).slice(0,30)}
  E.vistos=[x.s,...E.vistos.filter(y=>y!==x.s)].slice(0,120);salva();M=null;
  const n0=nivel(ant),n1=nivel(ant+ganho),xp=ant+ganho;bip(g>0?784:262,.2);bip(g>0?1046:196,.35,'triangle',.18);
@@ -388,8 +423,9 @@ function acaba(x){
  $('fim').innerHTML=`<div class="w" style="max-width:820px"><h1 tabindex="-1" style="text-align:center">${g>0?'Você venceu':g<0?`${esc(x.op.nome)} venceu`:'Empate'}</h1>
  <div class="final"><div>${av('eu',nick())}<b>${x.p}</b>${esc(nick())}</div><span>a</span><div>${av(x.op.tipo,x.op.nome)}<b>${x.o}</b>${esc(x.op.nome)}</div></div>
  <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
- <h2>${rev?'Treino contra você mesmo':n1>n0?`Subiu para o nível ${n1}, ${titulo(n1)}`:`Nível ${n1}, ${titulo(n1)}`}</h2><div class="niv" style="max-width:none"><i style="width:${100*(xp-baseN(n1))/(150*n1)}%"></i></div><p>${rev?'As perguntas são repetidas, então esta não soma experiência.':`+${ganho} de experiência: ${x.p} da partida, 40 por terminar${g>0?' e 100 pela vitória':''}.`}</p>
- ${T[x.k]&&!rev?compartilha(x,g):''}
+ ${mx?`<h2>${rev?'Treino contra você mesmo':'Experiência por tópico'}</h2>${rev?'<p>As perguntas são repetidas, então esta não soma experiência.</p>':`<ul class="xt">${ganhos.map(([k,a,n])=>`<li><span class="cx" style="background:${inf(k).cor}"></span><b>${esc(inf(k).nome)}</b><span>+${n}</span><span>${nivel(a+n)>nivel(a)?'subiu para o ':''}nível ${nivel(a+n)}</span></li>`).join('')}</ul><p>Os pontos vão para o tópico de cada pergunta. O bônus de ${bonus} é dividido entre eles.</p>`}`
+ :`<h2>${rev?'Treino contra você mesmo':n1>n0?`Subiu para o nível ${n1}, ${titulo(n1)}`:`Nível ${n1}, ${titulo(n1)}`}</h2><div class="niv" style="max-width:none"><i style="width:${100*(xp-baseN(n1))/(150*n1)}%"></i></div><p>${rev?'As perguntas são repetidas, então esta não soma experiência.':`+${ganho} de experiência: ${x.p} da partida, 40 por terminar${g>0?' e 100 pela vitória':''}.`}</p>`}
+ ${temLink(x.k)&&!rev?compartilha(x,g):''}
  <h2>Pergunta a pergunta</h2><ul class="rev">${x.qs.map((q,i)=>{const a=+x.a[i],o=+x.op.run.a[i],ok=a===q.ci;return`<li><span>${q.img?`<img src="${bimg(q.img)}" alt=""> `:esc(q.q)+' '}<b>${esc(q.c)}</b>${ok?'':`<br><span class="mal">${a===4?'O tempo acabou':'Você marcou '+esc(q.ops[a])}</span>`}</span><span class="r">você ${pts(i,ok,x.m[i])}<br>rival ${pts(i,o===q.ci,x.op.run.m[i])}</span></li>`}).join('')}</ul></div>`;
  mostra('fim');
 }
@@ -414,18 +450,22 @@ function grava(){
  const q=confere(),n=$('tn').value.trim();if(!n){$('te').textContent='Dê um nome ao tópico.';$('tn').focus();return}if(!q)return;
  // editar gera novo id: gravações antigas não valem para perguntas mudadas
  const id='c'+semente()+semente().slice(0,2),v=V.k;if(v&&E.xp[v]){E.xp={...E.xp,[id]:E.xp[v]};delete E.xp[v]}
- E.runs=E.runs.filter(r=>r.t!==v);MEUS=[...MEUS.filter(t=>t.id!==v),{id,nome:n,q}];salva(1);topico(id);
+ E.runs=E.runs.filter(r=>!idsDe(r.t).includes(v));MEUS=[...MEUS.filter(t=>t.id!==v),{id,nome:n,q}];salva(1);topico(id);
 }
 
 // ---------- eventos ----------
-const A={casa:()=>casa(),ir:d=>{const e=$('g'+d.i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})},
- aceita:async(d,b)=>{const c=CONV;if(!c)return;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s)},topico:d=>topico(d.k),editor:d=>editor(d.k),grava,
+const A={casa:()=>casa(),
+ junta:d=>{const l=(d.k?idsDe(d.k):E.mix||[]).filter(existe);SEL=new Set(l);casa(d.k?1:0);if(!d.k)$('ir').querySelector('.mis').focus()},
+ cancela:()=>{SEL=null;casa(0);$('ir').querySelector('.mis').focus()},limpa:()=>{SEL.clear();barra()},
+ grupo:d=>{const ks=[...GRUPOS[d.i][1]],t=ks.every(k=>SEL.has(k));ks.forEach(k=>t?SEL.delete(k):SEL.add(k));barra()},
+ vai:()=>{const l=[...SEL];if(!l.length)return;SEL=null;if(l.length>1){E.mix=l;salva()}topico(juntaK(l))},ir:d=>{const e=$('g'+d.i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})},
+ aceita:async(d,b)=>{const c=CONV;if(!c)return;SEL=null;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s)},topico:d=>{if(SEL&&V.v==='casa'){SEL.has(d.k)?SEL.delete(d.k):SEL.add(d.k);return barra()}SEL=null;topico(d.k)},editor:d=>editor(d.k),grava,
  robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},semente()),
  fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s)},
  eu:()=>{const r=E.runs.filter(y=>y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(V.k,{nome:'Você antes',tipo:'outro',eu:1,run:{a:r.a,m:tempoNum(r.m)}},r.s)},
  resp:d=>responde(+d.j),desistir:()=>{const k=M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
  denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},semente()):topico(x.k)},
- apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>r.t!==d.k);salva(1);casa()},
+ apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>!idsDe(r.t).includes(d.k));salva(1);casa()},
  copia:async(d,b)=>{try{await navigator.clipboard.writeText(d.t);b.textContent='Copiado'}catch{const e=d.t===$('cc').textContent?$('cc'):b.closest('.cod').querySelector('p');getSelection().selectAllChildren(e);b.textContent='Selecionado: copie com o teclado'}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.({...b.dataset},b)});
 document.addEventListener('keydown',e=>{if(V.v==='jogo'&&'1234'.includes(e.key)&&M?.fase==='vale')responde(e.key-1)});
@@ -437,14 +477,14 @@ $('fcod').addEventListener('submit',e=>{e.preventDefault();const c=lerCod($('cod
  $('ecod').textContent='';$('codigo').value='';comeca(c.k,c.op,c.s)});
 
 function inicia(d){
- $('nick').value=E.nick;casa(0);
- if(doEndereco());else if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&(T[d.k]||achaTop(d.k)))topico(d.k);if(d?.c)$('codigo').value=d.c;
+ if(d?.sel)SEL=new Set(d.sel.filter(existe));$('nick').value=E.nick;casa(0);
+ if(doEndereco());else if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&d.k&&existe(d.k))topico(d.k);if(d?.c)$('codigo').value=d.c;
  liga().catch(()=>{});
 }
 addEventListener('hashchange',doEndereco);
 const BP=fetch('bandeiras.json').then(r=>r.json()).then(l=>{BAND=Object.fromEntries(l.map(x=>[x.iso,x.svg]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({v:V.v,k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
+hot?.snapshot?.(()=>({v:V.v,sel:SEL&&[...SEL],k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data);
 }
 </script>

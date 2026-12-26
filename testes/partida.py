@@ -87,6 +87,33 @@ with sync_playwright() as p:
     a.reload()
     a.wait_for_timeout(500)
     assert "2 partidas" in a.inner_text("#placar")
+
+    # 4. Partida mista: marcar tópicos, jogar, mandar o link e enfrentar a mesma mistura.
+    d = abre(viewport={"width": 360, "height": 720})
+    d.fill("#nick", "Bia")
+    d.click("[data-a=junta]")
+    d.click("[data-k=b]")
+    d.click("[data-k=c]")
+    d.click("[data-k=b]")
+    d.click("[data-k=b]")
+    d.click("[data-a=grupo][data-i='1']")
+    assert d.inner_text("#bq") == "5 tópicos: Capitais, Bandeiras e mais 3", d.inner_text("#bq")
+    d.click("[data-a=vai]")
+    assert d.inner_text("#topico h1") == "Partida mista"
+    assert d.locator("#topico .mt span").count() == 5
+    d.click("[data-n=facil]")
+    eu, _ = joga(d, "#ops button:nth-child(3)")
+    assert d.locator("#fim .xt li").count() == 5
+    link = d.inner_text("#cc")
+    e = abre(link)
+    assert e.inner_text("#convite h1") == "Bia desafiou você em Bandeiras, Capitais e mais 3", e.inner_text("#convite h1")
+    e.click("[data-a=aceita]")
+    _, rival = joga(e, "#ops button:nth-child(1)")
+    assert rival == eu, (rival, eu)
+    perguntas = [x.locator("#fim .rev li b").all_inner_texts() for x in (d, e)]
+    assert perguntas[0] == perguntas[1] and len(perguntas[0]) == 7
+    d.locator("#fim [data-a=casa]").click()
+    assert not d.is_visible("#barra")
     assert not erros, erros
     nav.close()
 print("Tudo certo.")
