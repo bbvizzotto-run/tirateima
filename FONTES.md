@@ -42,7 +42,7 @@ Bandeiras: [flag-icons](https://github.com/lipis/flag-icons), MIT, em [bandeiras
 
 ## Bandeiras que não são de países
 
-`bandeiras3.json` é gerado por `ferramentas/gerar-bandeiras3.mjs`. Desenhos detalhados foram convertidos em WebP pequeno.
+`bandeiras3.json` e `bandeiras4.json` são gerados por `ferramentas/gerar-bandeiras3.mjs`. Desenhos detalhados foram convertidos em WebP pequeno.
 
 | O quê | Origem | Licença |
 | --- | --- | --- |

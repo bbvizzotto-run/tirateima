@@ -25,15 +25,15 @@ Depois abra <http://localhost:8000>. O site público é atualizado pelo GitHub P
 | Link de desafio | A partida inteira cabe no fim do endereço; quem abre o link vê um convite e joga quando quiser |
 | Você mesmo | Repete a sua melhor partida no tópico, sem somar experiência |
 
-São 27 tópicos em cinco grupos, com cerca de 7.700 perguntas, e também dá para criar tópicos dentro do jogo:
+São 28 tópicos em cinco grupos, com cerca de 7.800 perguntas, e também dá para criar tópicos dentro do jogo:
 
 - **Mundo:** Moedas do mundo, Bandeiras, Capitais, Códigos de moeda, Países e fronteiras, Línguas do mundo, Aeroportos e Patrimônios da humanidade
-- **Brasil:** Dinheiro do Brasil, Estados do Brasil e Cidades e DDDs
+- **Brasil:** Dinheiro do Brasil, Estados do Brasil, Cidades e DDDs e Bandeiras de cidades
 - **Ciência e tecnologia:** Elementos químicos, Astronomia, Tecnologia, Mamíferos, DDI e domínios e Linguagens de programação
 - **Esporte e jogos:** Futebol, Olimpíadas, Videogames e Pokémon
 - **Cultura:** História, Literatura, Cinema, Música, Pintura e Prêmio Nobel
 
-**Bandeiras** vai além dos países: tem estados e cidades do Brasil, estados americanos, províncias e regiões de outros oito países, territórios, países extintos, sinais marítimos e perguntas sobre símbolos e história.
+**Bandeiras** vai além dos países: tem estados do Brasil, estados americanos, províncias e regiões de outros oito países, territórios, países extintos, sinais marítimos e perguntas sobre símbolos e história. As cidades brasileiras ficam num tópico próprio.
 
 **Partida mista:** com "Misturar tópicos", dá para marcar dois ou mais. As 7 perguntas se dividem por igual, e a mistura também vai no link de desafio.
 
@@ -59,15 +59,16 @@ Todo adversário é uma gravação: sete respostas e sete tempos, reproduzidos a
 | `dados.js` | Países, moedas, capitais e perguntas escritas |
 | `publicos.js` | Dados extraídos de bases públicas, gerados pelo script |
 | `dados2.js` | Segunda leva: mais perguntas escritas e a montagem do banco da edição 2 |
+| `dados3.js` | Monta o banco da edição 3 |
 | `publicos2.js` | Segunda leva de bases públicas, gerada pelo script |
-| `bandeiras3.js` | Nomes das bandeiras que não são de países, gerados pelo script |
+| `bandeiras3.js`, `cidades.js` | Nomes das bandeiras que não são de países, gerados pelo script |
 | `FONTES.md` | Origem e licença de cada base |
-| `bandeiras.json`, `bandeiras2.json`, `bandeiras3.json` | Desenhos das bandeiras, gerados pelos scripts |
+| `bandeiras.json` a `bandeiras4.json` | Desenhos das bandeiras, gerados pelos scripts |
 | `capa.jpg` | Imagem que aparece quando o link é enviado por mensagem |
 | `ferramentas/gerar-bandeiras.mjs` | Refaz `bandeiras.json` |
 | `ferramentas/gerar-publicos.mjs` | Baixa as bases, confere as listas e refaz `publicos.js` |
 | `ferramentas/gerar-publicos2.mjs` | Refaz `publicos2.js` e `bandeiras2.json` |
-| `ferramentas/gerar-bandeiras3.mjs` | Refaz `bandeiras3.js` e `bandeiras3.json` |
+| `ferramentas/gerar-bandeiras3.mjs` | Refaz `bandeiras3.js`, `cidades.js`, `bandeiras3.json` e `bandeiras4.json` |
 | `testes/regras.mjs` | Confere as perguntas e o sorteio |
 | `testes/partida.py` | Joga partidas completas no navegador |
 
@@ -75,7 +76,7 @@ O progresso fica no `localStorage`. Quando a página roda como artifact do Claud
 
 ## Acrescentar perguntas
 
-Perguntas novas entram em `dados2.js`. Lá, as listas de perguntas prontas (`HISTORIA`, `TECNO2`, `BRASIL2`, `ASTRO2` e `MOEDAS_EXTRA`) seguem este formato:
+Perguntas novas entram numa edição nova, como `dados3.js`. Em `dados2.js`, as listas de perguntas prontas (`HISTORIA`, `TECNO2`, `BRASIL2`, `ASTRO2` e `MOEDAS_EXTRA`) seguem este formato:
 
 ```text
 pergunta|resposta certa|errada|errada|errada
@@ -87,12 +88,13 @@ Os tópicos feitos com bases públicas saem de `ferramentas/gerar-publicos.mjs` 
 
 ### Edições
 
-Mudar as perguntas de um tópico altera o sorteio dele, e um link antigo abriria perguntas trocadas. Por isso o banco tem edições, e o primeiro número do código do desafio (`tt-1…`, `tt-2…`) diz qual usar:
+Mudar as perguntas de um tópico altera o sorteio dele, e um link antigo abriria perguntas trocadas. Por isso o banco tem edições, e o primeiro número do código do desafio (`tt-1…`, `tt-2…`, `tt-3…`) diz qual usar:
 
 - **Edição 1:** só `dados.js` e `publicos.js`. Está congelada, e o teste acusa qualquer mudança nela.
-- **Edição 2:** a primeira mais `dados2.js`, `publicos2.js` e `bandeiras3.js`. É a das partidas novas.
+- **Edição 2:** a primeira mais `dados2.js`, `publicos2.js` e `bandeiras3.js`. Também está congelada.
+- **Edição 3:** a segunda mais `dados3.js` e `cidades.js`. As cidades saem de Bandeiras e ganham um tópico. É a das partidas novas.
 
-Depois que a edição 2 estiver no ar, mudar as perguntas dela troca as perguntas dos links já enviados. Para uma leva grande, crie a edição 3 do mesmo modo e aumente `VB` no `index.html`.
+Depois que uma edição entra no ar, mudar as perguntas dela troca as perguntas dos links já enviados. Para mexer no banco, crie a edição seguinte do mesmo modo e aumente `VB` no `index.html`.
 
 ## Testes
 

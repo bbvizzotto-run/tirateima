@@ -98,16 +98,16 @@ with sync_playwright() as p:
     d.click("#tops [data-k=b]")
     d.click("#tops [data-k=b]")
     d.click("[data-a=grupo][data-i='1']")
-    assert d.inner_text("#bq") == "5 tópicos: Capitais, Bandeiras e mais 3", d.inner_text("#bq")
+    assert d.inner_text("#bq") == "6 tópicos: Capitais, Bandeiras e mais 4", d.inner_text("#bq")
     d.click("[data-a=vai]")
     assert d.inner_text("#topico h1") == "Partida mista"
-    assert d.locator("#topico .mt span").count() == 5
+    assert d.locator("#topico .mt span").count() == 6
     d.click("[data-n=facil]")
     eu, _ = joga(d, "#ops button:nth-child(3)")
-    assert d.locator("#fim .xt li").count() == 5
+    assert d.locator("#fim .xt li").count() == 6
     link = d.inner_text("#cc")
     e = abre(link)
-    assert e.inner_text("#convite h1") == "Bia desafiou você em Bandeiras, Capitais e mais 3", e.inner_text("#convite h1")
+    assert e.inner_text("#convite h1") == "Bia desafiou você em Bandeiras de cidades, Bandeiras e mais 4", e.inner_text("#convite h1")
     e.click("[data-a=aceita]")
     _, rival = joga(e, "#ops button:nth-child(1)")
     assert rival == eu, (rival, eu)

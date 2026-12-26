@@ -10,16 +10,18 @@ const trecho = (de, ate) => {
   return html.slice(a, z);
 };
 // O motor fica dentro do index.html; aqui se usa só a parte que não depende da tela.
-const { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO, BANCO2, juntaK, marca } = new Function(`
+const { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO, BANCO2, BANCO3, juntaK, marca } = new Function(`
   ${ler('publicos.js')}
   ${ler('dados.js')}
   ${ler('publicos2.js')}
   ${ler('bandeiras3.js')}
   ${ler('dados2.js')}
+  ${ler('cidades.js')}
+  ${ler('dados3.js')}
   const achaTop = () => null;
   ${trecho('const VB=', 'const ARTE=')}
   ${trecho('// ---------- sorteio', '// ---------- pontuação')}
-  return { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO, BANCO2, juntaK, marca };`)();
+  return { partida, semente, SEM_FIG, PAISES, T, GRUPOS, BANCO, BANCO2, BANCO3, juntaK, marca };`)();
 
 const falhas = new Set(), vistas = {};
 const relativa = /^Qual destes países (é o|tem mais)/; // depende das outras alternativas
@@ -27,21 +29,24 @@ const idDe = q => q.q + (q.img ?? '');
 if (GRUPOS.map(g => g[1]).join('').split('').sort().join() !== Object.keys(T).sort().join()) falhas.add('GRUPOS e T não têm os mesmos tópicos');
 const todos = Object.keys(T);
 
-// A edição 1 é congelada: links de desafio e partidas gravadas dependem dela. Se este resumo mudar, links antigos quebram.
-const antigas = createHash('sha256');
-for (const k of [...todos, '*b.c.m', '*g.n.p.u', '*' + [...todos].sort().join('.')]) for (let i = 0; i < 300; i++) {
-  antigas.update(JSON.stringify(partida(k, (1e9 + i * 7919).toString(36).slice(-6), 1).map(q => [q.q, q.img, q.ops, q.ci])));
-}
-const RESUMO = '7c40dec1d2a543a1';
-const resumo = antigas.digest('hex').slice(0, 16);
-if (resumo !== RESUMO) falhas.add(`edição 1: as partidas antigas mudaram (${resumo})`);
-
+// As edições 1 e 2 são congeladas: links de desafio e partidas gravadas dependem delas. Se um resumo mudar, links antigos quebram.
+const antes = todos.filter(t => t !== 'B'); // Bandeiras de cidades só existe a partir da edição 3
+const RESUMOS = { 1: '7c40dec1d2a543a1', 2: 'd6626e663e16dbff' };
 for (const e of [1, 2]) {
-  const B = e > 1 ? BANCO2 : BANCO, total = {};
+  const h = createHash('sha256');
+  for (const k of [...antes, '*b.c.m', '*g.n.p.u', '*' + [...antes].sort().join('.')]) for (let i = 0; i < 300; i++) {
+    h.update(JSON.stringify(partida(k, (1e9 + i * 7919).toString(36).slice(-6), e).map(q => [q.q, q.img, q.ops, q.ci])));
+  }
+  const resumo = h.digest('hex').slice(0, 16);
+  if (resumo !== RESUMOS[e]) falhas.add(`edição ${e}: as partidas antigas mudaram (${resumo})`);
+}
+
+for (const e of [1, 2, 3]) {
+  const B = [, BANCO, BANCO2, BANCO3][e], total = {}, seus = e > 2 ? todos : antes;
   // Perguntas com várias respostas possíveis (como "Que cidade usa o DDD 11?"): nenhuma delas pode aparecer como errada.
   const certas = {};
   for (const k in B) for (const x of B[k]) (certas[idDe(x)] ??= new Set()).add(x.c);
-  for (const topico in T) {
+  for (const topico of seus) {
     total[topico] = new Set();
     for (let i = 0; i < 4000; i++) {
       const s = semente(), p = partida(topico, s, e);
@@ -56,7 +61,7 @@ for (const e of [1, 2]) {
   }
   // Partidas mistas: determinísticas, sem repetir pergunta e divididas por igual entre os tópicos.
   for (let i = 0; i < 4000; i++) {
-    const n = 2 + i % (todos.length - 1), ks = [...todos].sort(() => Math.random() - .5).slice(0, n), k = juntaK(ks), s = semente(), p = partida(k, s, e);
+    const n = 2 + i % (seus.length - 1), ks = [...seus].sort(() => Math.random() - .5).slice(0, n), k = juntaK(ks), s = semente(), p = partida(k, s, e);
     const porTopico = Object.values(p.reduce((m, q) => ({ ...m, [q.t]: (m[q.t] || 0) + 1 }), {}));
     if (k !== juntaK([...ks].reverse()) || JSON.stringify(p) !== JSON.stringify(partida(k, s, e))) falhas.add('mista: a mesma escolha deu partidas diferentes');
     if (p.length !== 7 || new Set(p.map(q => idDe(q) + q.c)).size !== 7) falhas.add(`mista ${k}: partida sem 7 perguntas distintas`);
@@ -64,18 +69,19 @@ for (const e of [1, 2]) {
   }
   vistas[e] = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, v.size]));
 }
-// Nada da edição 1 se perde na 2, e a 2 não repete pergunta com a mesma resposta.
-for (const k in BANCO2) {
-  const ids = BANCO2[k].map(x => idDe(x) + x.c), t = new Set(ids);
-  if (t.size !== ids.length) falhas.add(`${k}: pergunta repetida na edição 2`);
-  for (const x of BANCO[k] ?? []) if (!t.has(idDe(x) + x.c)) falhas.add(`${k}: "${x.q}" sumiu da edição 2`);
+// Nada da edição 1 se perde nas seguintes, nenhuma repete pergunta com a mesma resposta, e as cidades ficam só no tópico delas.
+for (const B of [BANCO2, BANCO3]) for (const k in B) {
+  const ids = B[k].map(x => idDe(x) + x.c), t = new Set(ids);
+  if (t.size !== ids.length) falhas.add(`${k}: pergunta repetida`);
+  for (const x of BANCO[k] ?? []) if (!t.has(idDe(x) + x.c)) falhas.add(`${k}: "${x.q}" sumiu`);
 }
-const desenhos = new Set(JSON.parse(ler('bandeiras.json')).map(b => b.iso)), todas = new Set([...desenhos, ...['bandeiras2.json', 'bandeiras3.json'].flatMap(f => JSON.parse(ler(f)).map(b => b.iso))]);
-for (const x of BANCO2.b) if (x.img && !todas.has(x.img)) falhas.add(`${x.c}: falta o desenho da bandeira`);
+if (BANCO3.b.some(x => /cidade brasileira/.test(x.q))) falhas.add('Bandeiras ainda tem cidades');
+const desenhos = new Set(JSON.parse(ler('bandeiras.json')).map(b => b.iso)), todas = new Set([...desenhos, ...['bandeiras2.json', 'bandeiras3.json', 'bandeiras4.json'].flatMap(f => JSON.parse(ler(f)).map(b => b.iso))]);
+for (const x of [...BANCO2.b, ...BANCO3.b, ...BANCO3.B]) if (x.img && !todas.has(x.img)) falhas.add(`${x.c}: falta o desenho da bandeira`);
 for (const p of PAISES) if (desenhos.has(p.iso) === SEM_FIG.has(p.iso)) falhas.add(`${p.nome}: bandeiras.json e SEM_FIG não combinam`);
 
 const soma = o => Object.values(o).reduce((a, b) => a + b, 0);
-console.log('Perguntas sorteadas por tópico:', vistas[2]);
-console.log(`Total: ${soma(vistas[1])} na edição 1, ${soma(vistas[2])} na edição 2`);
+console.log('Perguntas sorteadas por tópico:', vistas[3]);
+console.log(`Total: ${soma(vistas[1])} na edição 1, ${soma(vistas[2])} na 2, ${soma(vistas[3])} na 3`);
 if (falhas.size) { console.error([...falhas].join('\n')); process.exit(1); }
 console.log('Tudo certo.');

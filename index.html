@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tira-teima</title>
-<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 27 tópicos, que também podem ser misturados na mesma partida, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Dois visuais: um colorido, com moedas de rosto e pilhas de moedas como placar, e um sóbrio, com painel do jogador, progresso por tópico e um raio como símbolo. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
+<meta name="claude:search" content="Jogo de duelos de conhecimentos gerais em português: 7 perguntas por partida, 10 segundos cada, em 28 tópicos, que também podem ser misturados na mesma partida, como moedas, bandeiras, aeroportos, línguas, cinema, futebol e Pokémon. Joga-se contra a máquina em três níveis, contra partidas gravadas de outras pessoas ou por código de desafio, e dá para criar tópicos próprios. Dois visuais: um colorido, com moedas de rosto e pilhas de moedas como placar, e um sóbrio, com painel do jogador, progresso por tópico e um raio como símbolo. Também: quiz, trivia, duelo assíncrono, estilo QuizUp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tira-teima">
 <meta property="og:title" content="Tira-teima: duelo de perguntas">
@@ -157,19 +157,21 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <script src="publicos2.js"></script>
 <script src="bandeiras3.js"></script>
 <script src="dados2.js"></script>
+<script src="cidades.js"></script>
+<script src="dados3.js"></script>
 <script>
 {
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Edição do banco. A 1 sorteia só de dados.js e nunca muda, para os links e as partidas antigas; a 2 soma dados2.js.
-const VB=2;
-const GRUPOS=[['Mundo','mbckoivw'],['Brasil','rud'],['Ciência e tecnologia','eatyxz'],['Esporte e jogos','gqjs'],['Cultura','hlfnpN']];
+// Edição do banco. A 1 sorteia só de dados.js e nunca muda, para os links e as partidas antigas; a 2 soma dados2.js; a 3 tira as cidades de Bandeiras e cria o tópico delas.
+const VB=3,BANCOS=[,BANCO,BANCO2,BANCO3];
+const GRUPOS=[['Mundo','mbckoivw'],['Brasil','rudB'],['Ciência e tecnologia','eatyxz'],['Esporte e jogos','gqjs'],['Cultura','hlfnpN']];
 const T={
  m:{nome:'Moedas do mundo',cor:'#f8c63d'},b:{nome:'Bandeiras',cor:'#ff8d70'},c:{nome:'Capitais',cor:'#79c6ff'},
  k:{nome:'Códigos de moeda',cor:'#c6b6ff'},r:{nome:'Dinheiro do Brasil',cor:'#b9de62'},t:{nome:'Tecnologia',cor:'#ffa3c7'},
  u:{nome:'Estados do Brasil',cor:'#ffe066'},g:{nome:'Futebol',cor:'#74d490'},e:{nome:'Elementos químicos',cor:'#ffa45c'},a:{nome:'Astronomia',cor:'#aaa8ff'},
  h:{nome:'História',cor:'#e6bd8c'},l:{nome:'Literatura',cor:'#f79a9a'},f:{nome:'Cinema',cor:'#f8c63d'},n:{nome:'Música',cor:'#d5a3ff'},p:{nome:'Pintura',cor:'#74d3e6'},j:{nome:'Videogames',cor:'#b2e35f'},
  o:{nome:'Países e fronteiras',cor:'#a5e08c'},i:{nome:'Línguas do mundo',cor:'#ff9fc0'},v:{nome:'Aeroportos',cor:'#f8e08a'},w:{nome:'Patrimônios da humanidade',cor:'#e2b98c'},
- d:{nome:'Cidades e DDDs',cor:'#ffa98a'},y:{nome:'Mamíferos',cor:'#dcb88c'},x:{nome:'DDI e domínios',cor:'#7fcdf0'},z:{nome:'Linguagens de programação',cor:'#b9e36a'},
+ d:{nome:'Cidades e DDDs',cor:'#ffa98a'},B:{nome:'Bandeiras de cidades',cor:'#a9bcff'},y:{nome:'Mamíferos',cor:'#dcb88c'},x:{nome:'DDI e domínios',cor:'#7fcdf0'},z:{nome:'Linguagens de programação',cor:'#b9e36a'},
  q:{nome:'Olimpíadas',cor:'#8ab8ff'},s:{nome:'Pokémon',cor:'#ffd84d'},N:{nome:'Prêmio Nobel',cor:'#ffb46b'}};
 const D='#0b2a2b';
 const moeda=(x,y,w=70,c='#f1a53a')=>`<ellipse cx="${x}" cy="${y+9}" rx="${w}" ry="17" fill="${D}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="17" fill="${c}" stroke="${D}" stroke-width="4"/>`;
@@ -202,6 +204,7 @@ const ARTE={
  s:`<path d="M94 6 34 78h34l-14 56 66-78H84z" fill="#fff" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M130 82c10 12 16 20 16 30a16 16 0 0 1-32 0c0-10 6-18 16-30z" fill="#79c6ff" stroke="${D}" stroke-width="4"/><path d="M26 84c2 10 16 14 16 30a16 16 0 0 1-32 0c0-8 4-12 8-16 0 4 2 6 4 6 2-6 0-12 4-20z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`,
  s2:`<path d="M46 14c6 24 32 34 32 66a32 32 0 0 1-64 0c0-18 8-28 16-36 0 8 4 14 10 14 6-12-2-24 6-44z" fill="#f07a3c" stroke="${D}" stroke-width="5"/><path d="M118 34c16 22 28 36 28 52a28 28 0 0 1-56 0c0-16 12-30 28-52z" fill="#79c6ff" stroke="${D}" stroke-width="5"/>`,
  N:`<path d="M52 6h22l12 38H66zM108 6H86L74 44h20z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="88" r="42" fill="#ffd34d" stroke="${D}" stroke-width="4"/><circle cx="80" cy="88" r="32" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="3 6"/><path d="m80 66 7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="${D}"/>`,
+ B:`<path d="M10 132V88h34v44M44 132V60h40v72M84 132V96h30v36M4 132h118" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M20 100v8M34 100v8M20 116v8M34 116v8M56 74v10M72 74v10M56 96v10M72 96v10M94 108v8M106 108v8" stroke="${D}" stroke-width="6"/><path d="M64 60V6" stroke="${D}" stroke-width="6" stroke-linecap="round"/><path d="M67 8c24-8 40 12 78 2v36c-38 10-54-10-78-2z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="106" cy="27" r="9" fill="#ffd34d" stroke="${D}" stroke-width="3"/>`,
  novo:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
 const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${sob()&&k==='s'?ARTE.s2:ARTE[k]||ARTE.novo}</svg>`;
 // Personagens: moedas com rosto. tipo = facil | medio | mestre | letra do jogador
@@ -246,7 +249,7 @@ function mista(k,s,e){
 }
 function partida(k,s,e=VB){
  if(mistoK(k))return mista(k,s,e);
- const BX=e>1?BANCO2:BANCO,r=rng(e+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
+ const BX=BANCOS[e],r=rng(e+k+s),fecha=(o,err)=>{const ops=mistura([o.c,...err],r);return{...o,ops,ci:ops.indexOf(o.c)}};
  const P=PAISES;
  if(e<2){
  if(k==='m')return mistura(P,r).filter((p,i,a)=>p.moeda!=='Euro'||a.slice(0,i).filter(q=>q.moeda==='Euro').length<1).filter((p,i,a)=>a.findIndex(q=>q.moeda===p.moeda)===i).slice(0,7).map(p=>fecha({q:`Qual é a moeda ${p.de}?`,c:p.moeda},erradas(r,P,p,'moeda',(q,v,pr)=>pr(v)!==pr(p.moeda)&&v!==p.junto)));
@@ -324,7 +327,7 @@ const refaz=()=>{if(V.v==='casa')casa(0);else if(V.v==='topico')topico(V.k,0)};
 // ---------- telas ----------
 function mostra(v){for(const i of['casa','topico','jogo','fim','convite','editor'])$(i).hidden=i!==v;V.v=v;scrollTo(0,0);$(v).querySelector('h1')?.focus({preventScroll:true})}
 // Só no visual sóbrio: painel do jogador, atalhos e progresso por tópico.
-const quantas=k=>BANCO2[k]&&T[k]?new Set(BANCO2[k].map(q=>q.q+(q.img||''))).size:achaTop(k)?.q.length||0;
+const quantas=k=>BANCO3[k]&&T[k]?new Set(BANCO3[k].map(q=>q.q+(q.img||''))).size:achaTop(k)?.q.length||0;
 const pct=k=>{const x=E.xp[k]||0,n=nivel(x);return 100*(x-baseN(n))/(150*n)};
 const linhaN=k=>{const n=nivel(E.xp[k]);return `<small>Nível ${n}, ${titulo(n)}<span class="pg"><i style="width:${pct(k)}%"></i></span></small>`};
 const recorde=k=>Math.max(0,...E.runs.filter(r=>!k||r.t===k).map(r=>r.p|0));
@@ -376,7 +379,7 @@ function topico(k,m=1){
 // ---------- partida: todo adversário é uma gravação {respostas, tempos} reproduzida ao lado ----------
 let ac;function bip(f,d=.09,t='triangle',q=0){if(!E.som)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+q;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}}
 function comeca(k,op,s,e=VB){
- if(idsDe(k).includes('b')&&!BAND){casa();aviso('As bandeiras ainda estão carregando. Tente de novo em instantes.');return}
+ if(idsDe(k).some(i=>i==='b'||i==='B')&&!BAND){casa();aviso('As bandeiras ainda estão carregando. Tente de novo em instantes.');return}
  const qs=partida(k,s,e);if(qs.length<7)return;
  if(op.n)op.run=robo(op.n,qs);
  M={k,s,e,op,qs,i:-1,a:'',m:[],p:0,o:0,fase:''};
@@ -423,8 +426,8 @@ const SITE='https://bbvizzotto-run.github.io/tirateima/';
 const elo=x=>(window.claude?SITE:location.href.split('#')[0])+'#'+cod(x);
 const zap=t=>`https://wa.me/?text=${encodeURIComponent(t)}`;
 function lerCod(t){
- const c=/tt-(\d)([a-zN]|-[a-zN]{2,40}-)([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c)return null;
- const k=juntaK([...c[2].replace(/-/g,'')]);if(!temLink(k))return null;if(+c[1]<1||+c[1]>VB)return'velho';
+ const c=/tt-(\d)([a-zNB]|-[a-zNB]{2,40}-)([0-9a-z]{6})([0-4]{7})([0-9a-z]{14})-([^\s"<>]*)/.exec(t.trim());if(!c)return null;
+ const k=juntaK([...c[2].replace(/-/g,'')]);if(!temLink(k))return null;if(+c[1]<1||+c[1]>VB)return'velho';if(+c[1]<3&&idsDe(k).includes('B'))return null;
  const n=c[6].replace(/_/g,' ').trim().slice(0,16)||'Desafiante';
  return{k,s:c[3],e:+c[1],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }
@@ -523,7 +526,7 @@ function inicia(d){
  liga().catch(()=>{});
 }
 addEventListener('hashchange',doEndereco);
-const BP=Promise.all(['bandeiras.json','bandeiras2.json','bandeiras3.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>{BAND=Object.fromEntries(l.flat().map(x=>[x.iso,x]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
+const BP=Promise.all(['bandeiras.json','bandeiras2.json','bandeiras3.json','bandeiras4.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>{BAND=Object.fromEntries(l.flat().map(x=>[x.iso,x]))}).catch(()=>{aviso('As bandeiras não carregaram. Recarregue a página para jogar esse tópico.')});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:V.v,sel:SEL&&[...SEL],k:V.k,c:$('codigo').value,n:$('tn')?.value,q:$('tq')?.value}));
 hot?.ready?hot.ready(inicia):inicia(hot?.data);

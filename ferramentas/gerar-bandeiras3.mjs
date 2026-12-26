@@ -1,4 +1,4 @@
-// Gera bandeiras3.json e bandeiras3.js: estados, cidades, regiões, territórios, países extintos e sinais marítimos.
+// Gera bandeiras3.json, bandeiras3.js, bandeiras4.json e cidades.js: estados, cidades, regiões, territórios, países extintos e sinais marítimos.
 // Ficam de fora as que trazem o próprio nome bem legível e os pares quase idênticos.
 // Uso: npm install && npm run bandeiras3. Os nomes e a escolha são daqui; os desenhos e as licenças vêm dos pacotes (FONTES.md).
 import fs from 'node:fs';
@@ -290,6 +290,94 @@ h:byaa|Belarus soviética
 h:ua--ursr-1949|Ucrânia soviética`,
 };
 
+// Mais cidades, para o tópico Bandeiras de cidades. Saem em arquivos à parte (cidades.js e bandeiras4.json).
+const CIDADES = `m:1100122.svg|Ji-Paraná
+m:1200203.svg|Cruzeiro do Sul
+m:1500800.png|Ananindeua
+m:1506807.png|Santarém
+m:1702109.svg|Araguaína
+m:2105302.png|Imperatriz
+m:2207702.png|Parnaíba
+m:2307304.png|Juazeiro do Norte
+m:2403251.png|Parnamirim
+m:2408003.png|Mossoró
+m:2504009.svg|Campina Grande
+m:2604106.png|Caruaru
+m:2606002.svg|Garanhuns
+m:2611101.svg|Petrolina
+m:2700300.svg|Arapiraca
+m:2913606.svg|Ilhéus
+m:2914802.svg|Itabuna
+m:2933307.svg|Vitória da Conquista
+m:3106705.svg|Betim
+m:3118601.png|Contagem
+m:3121605.png|Diamantina
+m:3127701.svg|Governador Valadares
+m:3143302.svg|Montes Claros
+m:3151800.png|Poços de Caldas
+m:3170107.png|Uberaba
+m:3205002.png|Serra
+m:3300100.png|Angra dos Reis
+m:3300233.png|Armação dos Búzios
+m:3301009.png|Campos dos Goytacazes
+m:3303401.png|Nova Friburgo
+m:3304904.svg|São Gonçalo
+m:3305802.svg|Teresópolis
+m:3306305.svg|Volta Redonda
+m:3502507.png|Aparecida
+m:3503208.svg|Araraquara
+m:3505500.svg|Barretos
+m:3506003.svg|Bauru
+m:3518701.png|Guarujá
+m:3518800.png|Guarulhos
+m:3525904.svg|Jundiaí
+m:3526902.svg|Limeira
+m:3529005.svg|Marília
+m:3534401.png|Osasco
+m:3538709.png|Piracicaba
+m:3541406.svg|Presidente Prudente
+m:3547809.svg|Santo André
+m:3548708.png|São Bernardo do Campo
+m:3548906.svg|São Carlos
+m:3549805.png|São José do Rio Preto
+m:3549904.svg|São José dos Campos
+m:3552205.svg|Sorocaba
+m:3554102.png|Taubaté
+m:3555406.svg|Ubatuba
+m:4104808.png|Cascavel
+m:4109401.png|Guarapuava
+m:4115200.svg|Maringá
+m:4118204.png|Paranaguá
+m:4119905.png|Ponta Grossa
+m:4202008.svg|Balneário Camboriú
+m:4204608.svg|Criciúma
+m:4208203.svg|Itajaí
+m:4209300.svg|Lages
+m:4301602.png|Bagé
+m:4302105.svg|Bento Gonçalves
+m:4304408.png|Canela
+m:4304606.png|Canoas
+m:4307005.png|Erechim
+m:4309100.png|Gramado
+m:4313409.svg|Novo Hamburgo
+m:4314100.png|Passo Fundo
+m:4315602.png|Rio Grande
+m:4316808.png|Santa Cruz do Sul
+m:4317103.png|Sant'Ana do Livramento
+m:4318002.png|São Borja
+m:4318705.png|São Leopoldo
+m:5003207.png|Corumbá
+m:5003702.png|Dourados
+m:5008305.png|Três Lagoas
+m:5107602.png|Rondonópolis
+m:5107909.png|Sinop
+m:5108402.png|Várzea Grande
+m:5201108.svg|Anápolis
+m:5201405.png|Aparecida de Goiânia
+m:5204508.png|Caldas Novas
+m:5217302.png|Pirenópolis
+m:5218805.png|Rio Verde`;
+
 // Código internacional de sinais: desenhos próprios, em 40 x 30 (A e B têm a cauda recortada).
 const A = '#0b4ea2', V = '#d0202e', M = '#ffd21f', P = '#111', B = '#fff';
 const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`, t = c => r(0, 0, 40, 30, c), p = (d, c) => `<path d="${d}" fill="${c}"/>`, l = (d, c, w) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
@@ -332,17 +420,23 @@ async function desenho(ref) {
   const w = await sharp(cru, { density: 200, limitInputPixels: false }).resize({ width: 380, height: 285, fit: 'inside' }).webp({ quality: 70, effort: 6 }).toBuffer();
   return 'data:image/webp;base64,' + w.toString('base64');
 }
-const saida = [], listas = {};
-for (const [g, txt] of Object.entries(GRUPOS)) {
-  listas[g] = [];
+async function grupo(txt, saida) {
+  const lista = [];
   for (const linha of txt.split('\n')) {
     const [ref, nome, reg] = linha.split('|'), iso = ref.replace(/^[ih]:/, '').replace('m:', 'mun-').replace('u:', 'br-').replace(/\.\w+$/, '');
     const svg = await desenho(ref), m = await sharp(svg.startsWith('data:') ? Buffer.from(svg.split(',')[1], 'base64') : Buffer.from(svg), { limitInputPixels: false }).metadata();
-    saida.push({ iso, svg, r: +(m.width / m.height).toFixed(3) }); listas[g].push([iso, nome, reg].filter(Boolean).join('|'));
+    saida.push({ iso, svg, r: +(m.width / m.height).toFixed(3) }); lista.push([iso, nome, reg].filter(Boolean).join('|'));
   }
+  return lista;
 }
+const saida = [], novas = [], listas = {};
+for (const [g, txt] of Object.entries(GRUPOS)) listas[g] = await grupo(txt, saida);
+const cidades = await grupo(CIDADES, novas);
 for (const k in SINAIS) saida.push({ iso: 'sinal-' + k, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 30">${SINAIS[k]}</svg>` });
-if (new Set(saida.map(x => x.iso)).size !== saida.length) throw new Error('código repetido');
+if (new Set([...saida, ...novas].map(x => x.iso)).size !== saida.length + novas.length) throw new Error('código repetido');
 fs.writeFileSync(new URL('bandeiras3.json', raiz), '[\n' + saida.map(b => JSON.stringify(b)).join(',\n') + '\n]');
 fs.writeFileSync(new URL('bandeiras3.js', raiz), '// Gerado por ferramentas/gerar-bandeiras3.mjs. Não edite à mão. Fontes e licenças em FONTES.md.\nconst BAND3 = {\n' + Object.entries(listas).map(([g, l]) => `  ${g}: \`${l.join('\n')}\``).join(',\n') + '\n};\n');
+fs.writeFileSync(new URL('bandeiras4.json', raiz), '[\n' + novas.map(b => JSON.stringify(b)).join(',\n') + '\n]');
+fs.writeFileSync(new URL('cidades.js', raiz), '// Gerado por ferramentas/gerar-bandeiras3.mjs. Não edite à mão. Fontes e licenças em FONTES.md.\nconst CIDADES = `' + cidades.join('\n') + '`;\n');
+console.log(novas.length, 'cidades novas,', Math.round(fs.statSync(new URL('bandeiras4.json', raiz)).size / 1024), 'KB');
 console.log(saida.length, 'desenhos,', Math.round(fs.statSync(new URL('bandeiras3.json', raiz)).size / 1024), 'KB,', saida.filter(x => x.svg.startsWith('data:')).length, 'em WebP');
