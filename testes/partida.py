@@ -127,9 +127,22 @@ with sync_playwright() as p:
     f.click("[data-n=medio]")
     eu, rival = joga(f, "#ops button:nth-child(4)")
     assert 0 <= eu <= 160 and 0 <= rival <= 160
+
+    # 6. Imagem do placar: aparece no fim, no tamanho certo, e vai para o compartilhamento do celular com o texto.
+    f.wait_for_selector("#plim img", timeout=15000)
+    assert f.evaluate("(i => [i.naturalWidth, i.naturalHeight])(document.querySelector('#plim img'))") == [1080, 1350]
+    f.locator("#fim [data-a=casa]").click()
+    f.evaluate("() => { navigator.canShare = () => true; navigator.share = async d => { window.enviado = [d.files[0].type, d.files[0].size > 20000, d.text] } }")
+    f.click("#tops [data-k=B]")
+    f.click("[data-n=medio]")
+    eu, rival = joga(f, "#ops button:nth-child(1)")
+    f.click("[data-a=mandaPlacar]")
+    f.wait_for_function("window.enviado")
+    tipo, cheio, frase = f.evaluate("window.enviado")
+    assert tipo == "image/png" and cheio and f"Eu {eu}, Máquina Prata {rival}" in frase and "#tt-" in frase, frase
     f.locator("#fim [data-a=casa]").click()
     assert re.match(r"Nível \d+, \w+", f.locator("#tops [data-k=h] small").inner_text())
-    assert f.locator("#painel b").nth(1).inner_text() == "1"
+    assert f.locator("#painel b").nth(1).inner_text() == "2"
     f.click("#rapido [data-a=ja] >> nth=0")
     f.wait_for_selector("#ops button", timeout=9000)
     f.click("[data-a=desistir]")

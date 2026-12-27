@@ -147,6 +147,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 #convite{min-height:100%;color:var(--dk);display:grid;place-items:center;text-align:center}
 #convite h1{font-size:clamp(32px,7vw,56px);margin-top:14px}#convite .cara{width:min(210px,52vw)}#convite p{margin:14px auto 22px;max-width:40ch}
 #convite .campo{max-width:260px;margin:6px auto 18px;display:block;text-align:center}#convite .row{justify-content:center}
+.plc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px 24px;align-items:center;margin-block:26px}.plc h2{margin:0 0 6px}.plc .im{aspect-ratio:4/5;background:#0b2a2b1f;border-radius:12px;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:14px}.plc .im:has(img){box-shadow:0 0 0 3px var(--dk)}.sob .plc .im{box-shadow:none!important}.plc img{display:block;width:100%;height:100%}.plc .row{margin-top:14px}.sob .plc .im{border-radius:6px;background:var(--soft)}@media (max-width:560px){.plc{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.plc .im{width:min(300px,84vw)}.plc .row{justify-content:center}}
 .cod a.bt{display:inline-grid;place-items:center;min-height:44px;text-decoration:none}.cod h3{font-size:18px;margin:22px 0 6px}
 </style>
 <section id="convite" hidden></section>
@@ -159,6 +160,7 @@ button.adv:hover{transform:translateX(4px)}.adv svg{width:52px;flex:none}.adv sp
 <script src="dados2.js"></script>
 <script src="cidades.js"></script>
 <script src="dados3.js"></script>
+<script src="placar.js"></script>
 <script>
 {
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -437,6 +439,26 @@ function compartilha(x,g){
  const bts=(tx,oq)=>`<div class="row"><a class="bt b" href="${esc(zap(tx))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="bt l" data-a="copia" data-t="${esc(oq==='link'?l:tx)}">Copiar ${oq}</button></div>`;
  return `<div class="cod">${x.op.desafio?`<h2>Conte para ${esc(x.op.nome)}</h2><p style="margin-bottom:12px">${esc(res)}</p>${bts(res,'resultado')}<h3>Desafiar outra pessoa</h3>`:'<h2>Desafie alguém</h2>'}<p>Quem abrir o link enfrenta esta partida quando quiser, com as mesmas perguntas.</p><code id="cc">${esc(l)}</code>${bts(conv,'link')}</div>`;
 }
+// Imagem do placar: fica pronta assim que a partida acaba, porque o navegador só abre o compartilhamento logo depois do toque.
+let PLACAR=null;
+const BAIXA=window.claude?claude.use('downloads').catch(()=>null):null;
+const quem=()=>E.nick.trim()||'Eu',frase=(x,g)=>g>0?(E.nick.trim()?`${quem()} venceu`:'Eu venci'):g<0?`${x.op.nome} venceu`:'Empate';
+const blocoPlacar=d=>`<div class="plc"><div class="im" id="plim">Preparando a imagem…</div><div><h2>Mostre o placar</h2><p>${d?`Mande a imagem para ${esc(d)} ou poste onde quiser.`:'Mande a imagem para os amigos ou poste onde quiser.'}</p><div class="row" id="plbt"></div><p id="plav" class="pq" role="status"></p></div></div>`;
+async function imagemPlacar(x,g){
+ PLACAR=null;const i=inf(x.k),s=sob(),m=MONO,lado=(nome,tipo,pontos,a,l)=>({nome,pontos,cara:av(tipo,l),letra:s&&m[tipo]?.[0]||l[0].toUpperCase(),metal:(METAL[tipo]||METAL.outro)[0],acertos:x.qs.map((q,j)=>+a[j]===q.ci)});
+ const alvo=$('plim'),aviso=$('plav');
+ try{
+  const b=await desenhaPlacar({sob:s,cor:i.cor,titulo:frase(x,g),topico:i.nome,arte:s?'':ARTE[mistoK(x.k)?'m':x.k]||ARTE.novo,site:SITE.replace(/^https:\/\/|\/$/g,''),lados:[lado(quem(),'eu',x.p,x.a,quem()),lado(x.op.nome,x.op.tipo,x.o,x.op.run.a,x.op.nome)]});
+  const f=new File([b],'tira-teima-placar.png',{type:'image/png'}),url=await new Promise((ok,no)=>{const l=new FileReader;l.onload=()=>ok(l.result);l.onerror=no;l.readAsDataURL(b)}),dl=BAIXA&&await Promise.race([BAIXA,new Promise(r=>setTimeout(r,4000,null))]);
+  if(V.ult!==x||!alvo.isConnected)return;
+  PLACAR={f,url,dl,texto:`Tira-teima, ${i.nome}: ${quem()} ${x.p}, ${x.op.nome} ${x.o}. Consegue mais? ${temLink(x.k)?elo(x):SITE}`};
+  const im=new Image;im.src=url;im.alt=`Placar: ${quem()} ${x.p}, ${x.op.nome} ${x.o}, em ${i.nome}`;alvo.replaceChildren(im);
+  let manda=false;try{manda=!!navigator.canShare?.({files:[f]})}catch{}
+  const copia=!manda&&window.ClipboardItem&&navigator.clipboard?.write,salva=!BAIXA||dl;
+  $('plbt').innerHTML=(manda?'<button class="bt" data-a="mandaPlacar">Compartilhar imagem</button>':copia?'<button class="bt" data-a="copiaPlacar">Copiar imagem</button>':'')+(salva?`<button class="bt ${manda||copia?'b':''}" data-a="salvaPlacar">Salvar imagem</button>`:'');
+  if(!salva)aviso.textContent='No celular, segure a imagem para salvar. No computador, clique com o botão direito.';
+ }catch{if(alvo.isConnected){alvo.closest('.plc').remove()}}
+}
 let CONV=null;
 function convite(c){
  const ja=E.vistos.includes(c.s),n=esc(c.op.nome),t=esc(inf(c.k).nome);CONV=ja?null:c;V.k=null;
@@ -466,11 +488,12 @@ function acaba(x){
  $('fim').innerHTML=`<div class="w" style="max-width:820px"><h1 tabindex="-1" style="text-align:center">${g>0?'Você venceu':g<0?`${esc(x.op.nome)} venceu`:'Empate'}</h1>
  <div class="final"><div>${av('eu',nick())}<b>${x.p}</b>${esc(nick())}</div><span>a</span><div>${av(x.op.tipo,x.op.nome)}<b>${x.o}</b>${esc(x.op.nome)}</div></div>
  <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
+ ${rev?'':blocoPlacar(x.op.desafio&&x.op.nome)}${temLink(x.k)&&!rev&&x.op.desafio?compartilha(x,g):''}
  ${mx?`<h2>${rev?'Treino contra você mesmo':'Experiência por tópico'}</h2>${rev?'<p>As perguntas são repetidas, então esta não soma experiência.</p>':`<ul class="xt">${ganhos.map(([k,a,n])=>`<li><span class="cx" style="background:${inf(k).cor}"></span><b>${esc(inf(k).nome)}</b><span>+${n}</span><span>${nivel(a+n)>nivel(a)?'subiu para o ':''}nível ${nivel(a+n)}</span></li>`).join('')}</ul><p>Os pontos vão para o tópico de cada pergunta. O bônus de ${bonus} é dividido entre eles.</p>`}`
  :`<h2>${rev?'Treino contra você mesmo':n1>n0?`Subiu para o nível ${n1}, ${titulo(n1)}`:`Nível ${n1}, ${titulo(n1)}`}</h2><div class="niv" style="max-width:none"><i style="width:${100*(xp-baseN(n1))/(150*n1)}%"></i></div><p>${rev?'As perguntas são repetidas, então esta não soma experiência.':`+${ganho} de experiência: ${x.p} da partida, 40 por terminar${g>0?' e 100 pela vitória':''}.`}</p>`}
- ${temLink(x.k)&&!rev?compartilha(x,g):''}
+ ${temLink(x.k)&&!rev&&!x.op.desafio?compartilha(x,g):''}
  <h2>Pergunta a pergunta</h2><ul class="rev">${x.qs.map((q,i)=>{const a=+x.a[i],o=+x.op.run.a[i],ok=a===q.ci;return`<li><span>${q.img?`<img src="${bimg(q.img)}" alt=""> `:esc(q.q)+' '}<b>${esc(q.c)}</b>${ok?'':`<br><span class="mal">${a===4?'O tempo acabou':'Você marcou '+esc(q.ops[a])}</span>`}</span><span class="r">você ${pts(i,ok,x.m[i])}<br>rival ${pts(i,o===q.ci,x.op.run.m[i])}</span></li>`}).join('')}</ul></div>`;
- mostra('fim');
+ mostra('fim');if(!rev)imagemPlacar(x,g);
 }
 
 // ---------- criar tópico ----------
@@ -510,6 +533,9 @@ const A={casa:()=>casa(),ja:d=>{SEL=null;V.k=d.k;comeca(d.k,{n:'medio',tipo:'med
  resp:d=>responde(+d.j),desistir:()=>{const k=M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
  denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},novaSemente(x.k)):topico(x.k)},
  apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>!idsDe(r.t).includes(d.k));salva(1);casa()},
+ mandaPlacar:async()=>{const p=PLACAR;if(!p)return;try{await navigator.share({files:[p.f],text:p.texto})}catch(e){if(e.name!=='AbortError')$('plav').textContent='Não deu para abrir o compartilhamento. Salve a imagem e mande pelo aplicativo que quiser.'}},
+ copiaPlacar:async(d,b)=>{const p=PLACAR;if(!p)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':p.f})]);b.textContent='Imagem copiada'}catch{$('plav').textContent='O navegador não deixou copiar. Salve a imagem.'}},
+ salvaPlacar:async()=>{const p=PLACAR;if(!p)return;if(p.dl){try{await p.dl.save({filename:p.f.name,data:p.f})}catch{$('plav').textContent='A imagem não foi salva.'}return}const a=document.createElement('a');a.href=p.url;a.download=p.f.name;a.click()},
  copia:async(d,b)=>{try{await navigator.clipboard.writeText(d.t);b.textContent='Copiado'}catch{const e=d.t===$('cc').textContent?$('cc'):b.closest('.cod').querySelector('p');getSelection().selectAllChildren(e);b.textContent='Selecionado: copie com o teclado'}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.({...b.dataset},b)});
 document.addEventListener('keydown',e=>{if(V.v==='jogo'&&'1234'.includes(e.key)&&M?.fase==='vale')responde(e.key-1)});

@@ -35,6 +35,8 @@ São 28 tópicos em cinco grupos, com cerca de 7.800 perguntas, e também dá pa
 
 **Bandeiras** vai além dos países: tem estados do Brasil, estados americanos, províncias e regiões de outros oito países, territórios, países extintos, sinais marítimos e perguntas sobre símbolos e história. As cidades brasileiras ficam num tópico próprio.
 
+**Imagem do placar:** no fim da partida, o jogo monta uma imagem com o resultado, no tema do visual em uso, para compartilhar, copiar ou salvar.
+
 **Partida mista:** com "Misturar tópicos", dá para marcar dois ou mais. As 7 perguntas se dividem por igual, e a mistura também vai no link de desafio.
 
 **Menos repetição:** contra a máquina, o jogo guarda as últimas 900 perguntas que você viu e escolhe partidas com o mínimo delas. Nos links de desafio as perguntas são as mesmas para os dois.
@@ -59,6 +61,7 @@ Todo adversário é uma gravação: sete respostas e sete tempos, reproduzidos a
 | `dados.js` | Países, moedas, capitais e perguntas escritas |
 | `publicos.js` | Dados extraídos de bases públicas, gerados pelo script |
 | `dados2.js` | Segunda leva: mais perguntas escritas e a montagem do banco da edição 2 |
+| `placar.js` | Desenha a imagem do placar final |
 | `dados3.js` | Monta o banco da edição 3 |
 | `publicos2.js` | Segunda leva de bases públicas, gerada pelo script |
 | `bandeiras3.js`, `cidades.js` | Nomes das bandeiras que não são de países, gerados pelo script |
