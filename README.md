@@ -37,6 +37,8 @@ São 28 tópicos em cinco grupos, com cerca de 7.800 perguntas, e também dá pa
 
 **Imagem do placar:** no fim da partida, o jogo monta uma imagem com o resultado, no tema do visual em uso, para compartilhar, copiar ou salvar.
 
+**Tópicos aleatórios:** cada partida sorteia sete tópicos, um por rodada, e você só descobre qual é na hora. A partida seguinte sorteia outros.
+
 **Partida mista:** com "Misturar tópicos", dá para marcar dois ou mais. As 7 perguntas se dividem por igual, e a mistura também vai no link de desafio.
 
 **Menos repetição:** contra a máquina, o jogo guarda as últimas 900 perguntas que você viu e escolhe partidas com o mínimo delas. Nos links de desafio as perguntas são as mesmas para os dois.

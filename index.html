@@ -207,6 +207,7 @@ const ARTE={
  s2:`<path d="M46 14c6 24 32 34 32 66a32 32 0 0 1-64 0c0-18 8-28 16-36 0 8 4 14 10 14 6-12-2-24 6-44z" fill="#f07a3c" stroke="${D}" stroke-width="5"/><path d="M118 34c16 22 28 36 28 52a28 28 0 0 1-56 0c0-16 12-30 28-52z" fill="#79c6ff" stroke="${D}" stroke-width="5"/>`,
  N:`<path d="M52 6h22l12 38H66zM108 6H86L74 44h20z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="88" r="42" fill="#ffd34d" stroke="${D}" stroke-width="4"/><circle cx="80" cy="88" r="32" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="3 6"/><path d="m80 66 7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="${D}"/>`,
  B:`<path d="M10 132V88h34v44M44 132V60h40v72M84 132V96h30v36M4 132h118" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M20 100v8M34 100v8M20 116v8M34 116v8M56 74v10M72 74v10M56 96v10M72 96v10M94 108v8M106 108v8" stroke="${D}" stroke-width="6"/><path d="M64 60V6" stroke="${D}" stroke-width="6" stroke-linecap="round"/><path d="M67 8c24-8 40 12 78 2v36c-38 10-54-10-78-2z" fill="#0b6e6a" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><circle cx="106" cy="27" r="9" fill="#ffd34d" stroke="${D}" stroke-width="3"/>`,
+ '?':`<g transform="rotate(-10 50 86)"><rect x="12" y="48" width="76" height="76" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><circle cx="32" cy="68" r="7" fill="${D}"/><circle cx="50" cy="86" r="7" fill="${D}"/><circle cx="68" cy="104" r="7" fill="${D}"/></g><g transform="rotate(14 112 50)"><rect x="78" y="16" width="68" height="68" rx="13" fill="#ffd34d" stroke="${D}" stroke-width="4"/><circle cx="96" cy="34" r="6" fill="${D}"/><circle cx="128" cy="34" r="6" fill="${D}"/><circle cx="96" cy="66" r="6" fill="${D}"/><circle cx="128" cy="66" r="6" fill="${D}"/></g>`,
  novo:`<rect x="26" y="26" width="104" height="104" rx="14" fill="#fff" stroke="${D}" stroke-width="4"/><path d="M42 54h54M42 76h72M42 98h38" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="m98 112 40-44 14 13-40 43-18 5z" fill="#f07a3c" stroke="${D}" stroke-width="4"/>`};
 const arte=k=>`<svg viewBox="0 0 160 136" aria-hidden="true">${sob()&&k==='s'?ARTE.s2:ARTE[k]||ARTE.novo}</svg>`;
 // Personagens: moedas com rosto. tipo = facil | medio | mestre | letra do jogador
@@ -285,10 +286,18 @@ const achaTop=k=>[...MEUS,...Object.values(TOPS).flat()].find(t=>t.id===k);
 const nomes=l=>l.length<4?l.join(', ').replace(/, ([^,]*)$/,' e $1'):`${l[0]}, ${l[1]} e mais ${l.length-2}`;
 const sob=()=>document.documentElement.classList.contains('sob');
 // No visual sóbrio a cor é do grupo, não do tópico.
-const TONS=['#1c5557','#4a5a2c','#3a4a75','#7d3f31','#673c5b'],TOM=Object.fromEntries(GRUPOS.flatMap(([,ks],i)=>[...ks].map(k=>[k,TONS[i]])));
+const TONS=['#1c5557','#4a5a2c','#3a4a75','#7d3f31','#673c5b'],TOM={'?':'#2c3b44',...Object.fromEntries(GRUPOS.flatMap(([,ks],i)=>[...ks].map(k=>[k,TONS[i]])))};
 const inf=k=>{const i=infCor(k);return sob()?{nome:i.nome,cor:TOM[k]||(mistoK(k)?'#2c3b44':'#4d565b')}:i};
 const pinta=(id,k)=>{const c=inf(k).cor;$(id).style.background=c;$(id).style.setProperty('--tc',c)};
-const infCor=k=>T[k]||(mistoK(k)?{nome:nomes(idsDe(k).map(i=>inf(i).nome)),cor:'#ffe08a'}:{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'});
+// Tópicos aleatórios: '?' é só a tela de escolha do rival. Cada partida sorteia sete tópicos e vira uma mista comum,
+// marcada com al, para que links e gravações funcionem do mesmo jeito.
+const SORTE='?',ALEA={nome:'Tópicos aleatórios',cor:'#ffa6d6'};
+let SAIU=[];
+function sorteia(){
+ const ks=Object.keys(T).filter(k=>!SAIU.includes(k)&&(BAND||!/^b$/i.test(k)));
+ SAIU=mistura(ks,Math.random).slice(0,7);return juntaK(SAIU)}
+const nomeDe=x=>x.op.al?ALEA.nome:inf(x.k).nome;
+const infCor=k=>k===SORTE?ALEA:T[k]||(mistoK(k)?{nome:nomes(idsDe(k).map(i=>inf(i).nome)),cor:'#ffe08a'}:{nome:achaTop(k)?.nome||'Tópico',cor:'#f4c6a8'});
 const existe=k=>idsDe(k).every(i=>T[i]||achaTop(i)),temLink=k=>idsDe(k).every(i=>T[i]);
 const nick=()=>E.nick.trim()||'Você';
 const nivel=x=>Math.floor((1+Math.sqrt(1+8*(x||0)/150))/2),baseN=n=>150*n*(n-1)/2;
@@ -337,7 +346,7 @@ function painel(){
  if(!sob())return;
  const xp=Object.values(E.xp).reduce((a,b)=>a+b,0),n=(v,t)=>`<div><b>${v}</b><span>${t}</span></div>`;
  $('painel').innerHTML=n(E.v,E.v===1?'vitória':'vitórias')+n(E.j,E.j===1?'partida':'partidas')+n(recorde(),'recorde')+n(xp.toLocaleString('pt-BR'),'experiência');
- const rec=[...new Set(E.runs.map(r=>r.t))].filter(existe),ks=[...new Set([...rec,'b','m','c'])].slice(0,3);
+ const rec=[...new Set(E.runs.filter(r=>!r.al).map(r=>r.t))].filter(existe),ks=[...new Set([...rec,'b','m','c'])].slice(0,3);
  $('rapido').innerHTML=SEL?'':`<h2>${rec.length?'Continue jogando':'Comece por aqui'}</h2><div class="atl">${ks.map(k=>`<div class="at" style="--tc:${inf(k).cor}"><div class="ic">${arte(mistoK(k)?idsDe(k)[0]:k)}</div><b>${esc(inf(k).nome)}</b>${mistoK(k)?`<small>Partida mista${recorde(k)?`, recorde ${recorde(k)}`:''}</small>`:linhaN(k)}<div class="bs"><button class="bt" data-a="ja" data-k="${esc(k)}" aria-label="Jogar ${esc(inf(k).nome)}">Jogar</button><button class="bt l" data-a="topico" data-k="${esc(k)}" aria-label="Escolher rival em ${esc(inf(k).nome)}">Escolher rival</button></div></div>`).join('')}</div>`;
 }
 let SEL=null; // null: escolha normal; Set: marcando tópicos para a partida mista
@@ -348,7 +357,7 @@ function casa(m=1){
  const seus=[...MEUS,...Object.values(TOPS).flat()].map(t=>t.id);
  $('casa').classList.toggle('marca',!!SEL);$('bvis').textContent=sob()?'Usar visual colorido':'Usar visual sóbrio';
  $('ir').innerHTML=`<button class="mis" data-a="${SEL?'cancela':'junta'}">${SEL?'Cancelar mistura':'Misturar tópicos'}</button>`+GRUPOS.map(([g],i)=>`<button data-a="ir" data-i="${i}">${g}</button>`).join('');
- $('tops').innerHTML=GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}${SEL?` <button class="bt l" data-a="grupo" data-i="${i}">Marcar grupo</button>`:''}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
+ $('tops').innerHTML=`<div class="tops"><button class="top novo" data-a="sorte" style="background:${inf(SORTE).cor};--tc:${inf(SORTE).cor}"><b>${ALEA.nome}</b>${arte(SORTE)}<small>Sete rodadas, cada uma com um tópico sorteado na hora</small></button></div>`+GRUPOS.map(([g,ks],i)=>`<h2 id="g${i}" tabindex="-1">${g}${SEL?` <button class="bt l" data-a="grupo" data-i="${i}">Marcar grupo</button>`:''}</h2><div class="tops n${ks.length}">${[...ks].map(um).join('')}</div>`).join('')+
  `<h2>${Object.values(TOPS).flat().length?'Criados por jogadores':'Seus tópicos'}</h2><div class="tops">${seus.map(um).join('')}<button class="top novo" data-a="editor" style="background:#fff;--tc:#4d565b"><b>Criar um tópico</b>${arte('novo')}<small>Com as suas perguntas</small></button></div>`;
  painel();barra();if(m)mostra('casa');
 }
@@ -360,19 +369,20 @@ function barra(){
  GRUPOS.forEach(([,ks],i)=>{const b=document.querySelector(`[data-a=grupo][data-i="${i}"]`);if(b)b.textContent=[...ks].every(k=>SEL.has(k))?'Desmarcar grupo':'Marcar grupo'});
 }
 function fantasmas(k){
- const l=[];for(const id in JOG)for(const r of JOG[id].runs||[])if(limpaRun(r)&&r.t===k&&!E.vistos.includes(r.s))l.push({nome:String(JOG[id].nick||'Sem apelido').slice(0,16),tipo:'outro',run:{a:r.a,m:tempoNum(r.m)},s:r.s,e:r.e||1});
+ const l=[];for(const id in JOG)for(const r of JOG[id].runs||[])if(limpaRun(r)&&(k===SORTE?r.al&&temLink(r.t):r.t===k)&&!E.vistos.includes(r.s))l.push({nome:String(JOG[id].nick||'Sem apelido').slice(0,16),tipo:'outro',run:{a:r.a,m:tempoNum(r.m)},s:r.s,e:r.e||1,k:r.t,...(r.al?{al:1}:{})});
  return l.slice(0,6)}
 let FANT=[];
 function topico(k,m=1){
- const x=E.xp[k]||0,n=nivel(x),i=inf(k),meu=MEUS.find(t=>t.id===k),mx=mistoK(k);V.k=k;FANT=fantasmas(k);
+ const x=E.xp[k]||0,n=nivel(x),i=inf(k),meu=MEUS.find(t=>t.id===k),mx=mistoK(k),al=k===SORTE;V.k=k;FANT=fantasmas(k);
  const rk=[{n:nick(),x,eu:1},...Object.values(JOG).map(j=>({n:j.nick||'Sem apelido',x:+(j.xp||{})[k]||0}))].filter(r=>r.x).sort((a,b)=>b.x-a.x).slice(0,10);
- const minha=E.runs.filter(r=>r.t===k).sort((a,b)=>b.p-a.p)[0];
- const h=`<div class="w"><button class="bt l" data-a="casa">Voltar</button><div class="cab"><div>${mx?`<h1 tabindex="-1">Partida mista</h1><p style="margin-top:10px">${idsDe(k).length<8?'As 7 perguntas se dividem entre os tópicos.':'Cada partida sorteia 7 destes tópicos, uma pergunta de cada.'}</p><div class="mt">${idsDe(k).map(q=>`<span style="background:${inf(q).cor}">${esc(inf(q).nome)}</span>`).join('')}</div><button class="bt l" data-a="junta" data-k="${esc(k)}">Mudar tópicos</button></div>`
+ const minha=E.runs.filter(r=>al?r.al:r.t===k).sort((a,b)=>b.p-a.p)[0];
+ const h=`<div class="w"><button class="bt l" data-a="casa">Voltar</button><div class="cab"><div>${al?`<h1 tabindex="-1">${ALEA.nome}</h1><p style="margin-top:10px;max-width:44ch">Cada partida sorteia sete tópicos, um por rodada. Você só descobre qual é na hora.</p>${minha?`<p style="margin-top:10px">Seu recorde: ${minha.p|0} pontos.</p>`:''}</div>${arte(k)}`
+ :mx?`<h1 tabindex="-1">Partida mista</h1><p style="margin-top:10px">${idsDe(k).length<8?'As 7 perguntas se dividem entre os tópicos.':'Cada partida sorteia 7 destes tópicos, uma pergunta de cada.'}</p><div class="mt">${idsDe(k).map(q=>`<span style="background:${inf(q).cor}">${esc(inf(q).nome)}</span>`).join('')}</div><button class="bt l" data-a="junta" data-k="${esc(k)}">Mudar tópicos</button></div>`
  :`<h1 tabindex="-1">${esc(i.nome)}</h1>${sob()?`<div class="nums"><div><b>${n}</b><span>nível, ${titulo(n)}</span></div><div><b>${recorde(k)||'0'}</b><span>recorde</span></div><div><b>${quantas(k)}</b><span>perguntas</span></div></div>`:''}<div class="niv"><i style="width:${100*(x-baseN(n))/(150*n)}%"></i></div><p>${sob()?'':`Nível ${n}, ${titulo(n)}. `}Faltam ${baseN(n+1)-x} pontos para o ${sob()?'nível ':''}${n+1}.</p><button class="bt l" data-a="junta" data-k="${esc(k)}">Juntar outros tópicos</button></div>${arte(k)}`}</div>
  <div class="duas"><div><h2 style="margin-top:0">Contra a máquina</h2>${Object.entries(NIV).map(([q,v])=>`<button class="adv" data-a="robo" data-n="${q}">${av(q)}<span><b>${v[0]}</b>${v[1]}</span>${sob()?`<em class="nv"><b>${Math.round(v[2]*100)}%</b>de acerto<br>${Math.round(v[3]/10)} a ${Math.round(v[4]/10)} s</em>`:''}</button>`).join('')}</div>
  <div><h2 style="margin-top:0">Contra quem não está aqui</h2>${FANT.map((f,j)=>`<button class="adv" data-a="fant" data-j="${j}">${av('outro',f.nome)}<span><b>${esc(f.nome)}</b>Partida gravada, espera resposta</span></button>`).join('')}
  ${minha?`<button class="adv" data-a="eu">${av('eu',nick())}<span><b>Você mesmo</b>Sua melhor partida: ${minha.p|0} pontos</span></button>`:''}
- ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${temLink(k)?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
+ ${FANT.length?'':`<p style="max-width:44ch">${minha?'Ainda não há partidas gravadas de outras pessoas. ':'Cada partida fica gravada, com respostas e tempos. '}${al||temLink(k)?'Jogue uma e, no fim, mande o link a um amigo: ele enfrenta a sua gravação quando puder.':db?'Tópicos criados por você não geram link: as gravações aparecem para quem abrir esta página.':'Tópicos criados por você ficam só neste navegador e não geram link de desafio.'}</p>`}
  ${rk.length>1?`<h2>Ranking do tópico</h2><ol class="rk">${rk.map((r,j)=>`<li><span>${j+1}</span><b>${esc(String(r.n).slice(0,16))}${r.eu?' (você)':''}</b><span>nível ${nivel(r.x)}</span></li>`).join('')}</ol>`:''}</div></div>
  ${meu?`<div class="row" style="margin-top:24px"><button class="bt" data-a="editor" data-k="${esc(k)}">Editar perguntas</button><button class="bt l" data-a="apaga" data-k="${esc(k)}">Apagar tópico</button></div>`:''}</div>`;
  pinta('topico',k);$('topico').innerHTML=h;if(m)mostra('topico');
@@ -399,9 +409,14 @@ const rel=d=>{const t=$('tempo'),n=Math.ceil((100-d)/10);t.style.setProperty('--
 function depois(x,ms,f){setTimeout(()=>{if(M===x)f()},ms)}
 function proxima(x){
  x.i++;x.ele=false;x.gp=x.go=0;if(x.i>6)return acaba(x);x.fase='rodada';rel(0);$('tempo').className='fora';$('rod').innerHTML=`<b>${x.i+1}</b>de 7`;$('ops').innerHTML='';
- const tq=x.qs[x.i].t;if(tq)pinta('jogo',tq);
+ const tq=x.qs[x.i].t,gira=x.op.al&&!matchMedia('(prefers-reduced-motion:reduce)').matches;if(tq&&!gira)pinta('jogo',tq);
  $('perg').innerHTML=(tq?`<div class="tq">${arte(tq)}</div>`:'')+(x.i<6?`<h2 class="rod">Rodada ${x.i+1}</h2>`:'<h2 class="rod">Rodada final</h2>')+(tq?`<p class="tn">${esc(inf(tq).nome)}</p>`:'')+(x.i<6?'':'<p>Vale o dobro</p>');bip(330);
- depois(x,tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" style="--r:${BAND[q.img]?.r||4/3}" alt="Bandeira a identificar">`:'')+(sob()?`<p class="qt">${esc(inf(q.t||x.k).nome)}${x.i===6?', vale o dobro':''}</p>`:'')+`<h2>${esc(q.q)}</h2>`;
+ // No modo aleatório os tópicos passam depressa antes de parar no sorteado. A cor da tela só muda no fim, sem piscar.
+ if(gira){
+  const troca=k=>{$('perg').querySelector('.tq').innerHTML=arte(k);$('perg').querySelector('.tn').textContent=inf(k).nome},ks=mistura(Object.keys(T).filter(k=>k!==tq),Math.random).slice(0,8);
+  troca(ks[0]);ks.slice(1).forEach((k,j)=>depois(x,(j+1)*110,()=>{troca(k);bip(440,.03)}));depois(x,900,()=>{troca(tq);pinta('jogo',tq);bip(660,.12)});
+ }
+ depois(x,gira?2000:tq?1400:1000,()=>{const q=x.qs[x.i];$('perg').innerHTML=(q.img?`<img src="${bimg(q.img)}" style="--r:${BAND[q.img]?.r||4/3}" alt="Bandeira a identificar">`:'')+(sob()?`<p class="qt">${esc(inf(q.t||x.k).nome)}${x.i===6?', vale o dobro':''}</p>`:'')+`<h2>${esc(q.q)}</h2>`;
   depois(x,q.img?500:900,()=>{$('ops').innerHTML=q.ops.map((o,j)=>`<button data-a="resp" data-j="${j}"${/\S{10}/.test(o)?' style="font-size:clamp(13px,3.5vw,16px);padding-inline:4px"':''}>${esc(o)}</button>`).join('');
    x.fase='vale';$('tempo').className='';x.t=0;x.eu=null;x.ele=false;let ant=performance.now();
    const passo=ag=>{if(M!==x||x.fase!=='vale')return;
@@ -434,7 +449,7 @@ function lerCod(t){
  return{k,s:c[3],e:+c[1],op:{desafio:1,nome:n==='Voce'?'Desafiante':n,tipo:'outro',run:{a:c[4],m:tempoNum(c[5])}}};
 }
 function compartilha(x,g){
- const l=elo(x),t=inf(x.k).nome,conv=`Fiz ${x.p} pontos em ${t} no Tira-teima. Consegue mais? ${l}`;
+ const l=elo(x),t=nomeDe(x),conv=`Fiz ${x.p} pontos em ${t} no Tira-teima. Consegue mais? ${l}`;
  const res=`Tira-teima, ${t}: eu fiz ${x.p} e você, ${x.o}. ${g>0?'Quero ver a revanche!':g<0?'Quero revanche!':'Empatamos, falta o tira-teima!'}`;
  const bts=(tx,oq)=>`<div class="row"><a class="bt b" href="${esc(zap(tx))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="bt l" data-a="copia" data-t="${esc(oq==='link'?l:tx)}">Copiar ${oq}</button></div>`;
  return `<div class="cod">${x.op.desafio?`<h2>Conte para ${esc(x.op.nome)}</h2><p style="margin-bottom:12px">${esc(res)}</p>${bts(res,'resultado')}<h3>Desafiar outra pessoa</h3>`:'<h2>Desafie alguém</h2>'}<p>Quem abrir o link enfrenta esta partida quando quiser, com as mesmas perguntas.</p><code id="cc">${esc(l)}</code>${bts(conv,'link')}</div>`;
@@ -448,11 +463,11 @@ async function imagemPlacar(x,g){
  PLACAR=null;const i=inf(x.k),s=sob(),m=MONO,lado=(nome,tipo,pontos,a,l)=>({nome,pontos,cara:av(tipo,l),letra:s&&m[tipo]?.[0]||l[0].toUpperCase(),metal:(METAL[tipo]||METAL.outro)[0],acertos:x.qs.map((q,j)=>+a[j]===q.ci)});
  const alvo=$('plim'),aviso=$('plav');
  try{
-  const b=await desenhaPlacar({sob:s,cor:i.cor,titulo:frase(x,g),topico:i.nome,arte:s?'':ARTE[mistoK(x.k)?'m':x.k]||ARTE.novo,site:SITE.replace(/^https:\/\/|\/$/g,''),lados:[lado(quem(),'eu',x.p,x.a,quem()),lado(x.op.nome,x.op.tipo,x.o,x.op.run.a,x.op.nome)]});
+  const b=await desenhaPlacar({sob:s,cor:i.cor,titulo:frase(x,g),topico:nomeDe(x),arte:s?'':ARTE[x.op.al?SORTE:mistoK(x.k)?'m':x.k]||ARTE.novo,site:SITE.replace(/^https:\/\/|\/$/g,''),lados:[lado(quem(),'eu',x.p,x.a,quem()),lado(x.op.nome,x.op.tipo,x.o,x.op.run.a,x.op.nome)]});
   const f=new File([b],'tira-teima-placar.png',{type:'image/png'}),url=await new Promise((ok,no)=>{const l=new FileReader;l.onload=()=>ok(l.result);l.onerror=no;l.readAsDataURL(b)}),dl=BAIXA&&await Promise.race([BAIXA,new Promise(r=>setTimeout(r,4000,null))]);
   if(V.ult!==x||!alvo.isConnected)return;
-  PLACAR={f,url,dl,texto:`Tira-teima, ${i.nome}: ${quem()} ${x.p}, ${x.op.nome} ${x.o}. Consegue mais? ${temLink(x.k)?elo(x):SITE}`};
-  const im=new Image;im.src=url;im.alt=`Placar: ${quem()} ${x.p}, ${x.op.nome} ${x.o}, em ${i.nome}`;alvo.replaceChildren(im);
+  PLACAR={f,url,dl,texto:`Tira-teima, ${nomeDe(x)}: ${quem()} ${x.p}, ${x.op.nome} ${x.o}. Consegue mais? ${temLink(x.k)?elo(x):SITE}`};
+  const im=new Image;im.src=url;im.alt=`Placar: ${quem()} ${x.p}, ${x.op.nome} ${x.o}, em ${nomeDe(x)}`;alvo.replaceChildren(im);
   let manda=false;try{manda=!!navigator.canShare?.({files:[f]})}catch{}
   const copia=!manda&&window.ClipboardItem&&navigator.clipboard?.write,salva=!BAIXA||dl;
   $('plbt').innerHTML=(manda?'<button class="bt" data-a="mandaPlacar">Compartilhar imagem</button>':copia?'<button class="bt" data-a="copiaPlacar">Copiar imagem</button>':'')+(salva?`<button class="bt ${manda||copia?'b':''}" data-a="salvaPlacar">Salvar imagem</button>`:'');
@@ -479,15 +494,15 @@ function doEndereco(){
 function acaba(x){
  const g=Math.sign(x.p-x.o),rev=!!x.op.eu,bonus=40+(g>0?100:0),mx=mistoK(x.k),part=mx?[...new Set(x.qs.map(q=>q.t))]:[x.k];
  const ganhos=part.map(k=>[k,E.xp[k]||0,rev?0:mx?x.qs.reduce((n,q,i)=>n+(q.t===k?pts(i,+x.a[i]===q.ci,x.m[i]):0),0)+Math.round(bonus/part.length):x.p+bonus]),[,ant,ganho]=ganhos[0];
- const r={t:x.k,s:x.s,a:x.a,m:tempoTxt(x.m),p:x.p,e:x.e};
+ const r={t:x.k,s:x.s,a:x.a,m:tempoTxt(x.m),p:x.p,e:x.e,...(x.op.al?{al:1}:{})},par=y=>x.op.al?y.al:y.t===x.k&&!y.al;
  E.j++;if(g>0)E.v++;E.xp={...E.xp,...Object.fromEntries(ganhos.map(([k,a,n])=>[k,a+n]))};
- if(!rev){const nk=[r,...E.runs.filter(y=>y.t===x.k)],best=[...nk].sort((a,b)=>b.p-a.p)[0];E.runs=[...new Set([best,...nk])].slice(0,4).concat(E.runs.filter(y=>y.t!==x.k)).slice(0,30)}
+ if(!rev){const nk=[r,...E.runs.filter(par)],best=[...nk].sort((a,b)=>b.p-a.p)[0];E.runs=[...new Set([best,...nk])].slice(0,4).concat(E.runs.filter(y=>!par(y))).slice(0,30)}
  E.vistos=[x.s,...E.vistos.filter(y=>y!==x.s)].slice(0,120);E.q=[...new Set([...x.qs.map(marca),...(E.q||[])])].slice(0,900);salva();M=null;
  const n0=nivel(ant),n1=nivel(ant+ganho),xp=ant+ganho;bip(g>0?784:262,.2);bip(g>0?1046:196,.35,'triangle',.18);
  V.ult=x;pinta('fim',x.k);
  $('fim').innerHTML=`<div class="w" style="max-width:820px"><h1 tabindex="-1" style="text-align:center">${g>0?'Você venceu':g<0?`${esc(x.op.nome)} venceu`:'Empate'}</h1>
  <div class="final"><div>${av('eu',nick())}<b>${x.p}</b>${esc(nick())}</div><span>a</span><div>${av(x.op.tipo,x.op.nome)}<b>${x.o}</b>${esc(x.op.nome)}</div></div>
- <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
+ <div class="row" style="justify-content:center"><button class="bt" data-a="denovo">Jogar outra</button><button class="bt b" data-a="topico" data-k="${esc(x.op.al?SORTE:x.k)}">Trocar rival</button><button class="bt l" data-a="casa">Tópicos</button></div>
  ${rev?'':blocoPlacar(x.op.desafio&&x.op.nome)}${temLink(x.k)&&!rev&&x.op.desafio?compartilha(x,g):''}
  ${mx?`<h2>${rev?'Treino contra você mesmo':'Experiência por tópico'}</h2>${rev?'<p>As perguntas são repetidas, então esta não soma experiência.</p>':`<ul class="xt">${ganhos.map(([k,a,n])=>`<li><span class="cx" style="background:${inf(k).cor}"></span><b>${esc(inf(k).nome)}</b><span>+${n}</span><span>${nivel(a+n)>nivel(a)?'subiu para o ':''}nível ${nivel(a+n)}</span></li>`).join('')}</ul><p>Os pontos vão para o tópico de cada pergunta. O bônus de ${bonus} é dividido entre eles.</p>`}`
  :`<h2>${rev?'Treino contra você mesmo':n1>n0?`Subiu para o nível ${n1}, ${titulo(n1)}`:`Nível ${n1}, ${titulo(n1)}`}</h2><div class="niv" style="max-width:none"><i style="width:${100*(xp-baseN(n1))/(150*n1)}%"></i></div><p>${rev?'As perguntas são repetidas, então esta não soma experiência.':`+${ganho} de experiência: ${x.p} da partida, 40 por terminar${g>0?' e 100 pela vitória':''}.`}</p>`}
@@ -527,11 +542,12 @@ const A={casa:()=>casa(),ja:d=>{SEL=null;V.k=d.k;comeca(d.k,{n:'medio',tipo:'med
  grupo:d=>{const ks=[...GRUPOS[d.i][1]],t=ks.every(k=>SEL.has(k));ks.forEach(k=>t?SEL.delete(k):SEL.add(k));barra()},
  vai:()=>{const l=[...SEL];if(!l.length)return;SEL=null;if(l.length>1){E.mix=l;salva()}topico(juntaK(l))},ir:d=>{const e=$('g'+d.i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})},
  aceita:async(d,b)=>{const c=CONV;if(!c)return;SEL=null;b.disabled=true;E.nick=$('nick2').value.trim().slice(0,16);$('nick').value=E.nick;salva();await BP;CONV=null;comeca(c.k,c.op,c.s,c.e)},topico:d=>{if(SEL&&V.v==='casa'){SEL.has(d.k)?SEL.delete(d.k):SEL.add(d.k);return barra()}SEL=null;topico(d.k)},editor:d=>editor(d.k),grava,
- robo:d=>comeca(V.k,{n:d.n,tipo:d.n,nome:NIV[d.n][0]},novaSemente(V.k)),
- fant:d=>{const f=FANT[d.j];if(f)comeca(V.k,f,f.s,f.e)},
- eu:()=>{const r=E.runs.filter(y=>y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(V.k,{nome:'Você antes',tipo:'outro',eu:1,run:{a:r.a,m:tempoNum(r.m)}},r.s,r.e||1)},
- resp:d=>responde(+d.j),desistir:()=>{const k=M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
- denovo:()=>{const x=V.ult;x.op.n?comeca(x.k,{...x.op},novaSemente(x.k)):topico(x.k)},
+ sorte:()=>{SEL=null;topico(SORTE)},
+ robo:d=>{const al=V.k===SORTE,k=al?sorteia():V.k;comeca(k,{n:d.n,tipo:d.n,nome:NIV[d.n][0],...(al?{al:1}:{})},novaSemente(k))},
+ fant:d=>{const f=FANT[d.j];if(f)comeca(f.k,f,f.s,f.e)},
+ eu:()=>{const r=E.runs.filter(y=>V.k===SORTE?y.al:y.t===V.k).sort((a,b)=>b.p-a.p)[0];if(r)comeca(r.t,{nome:'Você antes',tipo:'outro',eu:1,...(r.al?{al:1}:{}),run:{a:r.a,m:tempoNum(r.m)}},r.s,r.e||1)},
+ resp:d=>responde(+d.j),desistir:()=>{const k=M?.op.al?SORTE:M?.k;M=null;k?topico(k):casa()},som:()=>{E.som=!E.som;som();salva()},
+ denovo:()=>{const x=V.ult;const k=x.op.al?(x.op.n?sorteia():SORTE):x.k;x.op.n?comeca(k,{...x.op},novaSemente(k)):topico(k)},
  apaga:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar';return}MEUS=MEUS.filter(t=>t.id!==d.k);E.runs=E.runs.filter(r=>!idsDe(r.t).includes(d.k));salva(1);casa()},
  mandaPlacar:async()=>{const p=PLACAR;if(!p)return;try{await navigator.share({files:[p.f],text:p.texto})}catch(e){if(e.name!=='AbortError')$('plav').textContent='Não deu para abrir o compartilhamento. Salve a imagem e mande pelo aplicativo que quiser.'}},
  copiaPlacar:async(d,b)=>{const p=PLACAR;if(!p)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':p.f})]);b.textContent='Imagem copiada'}catch{$('plav').textContent='O navegador não deixou copiar. Salve a imagem.'}},
@@ -548,7 +564,7 @@ $('fcod').addEventListener('submit',e=>{e.preventDefault();const c=lerCod($('cod
 
 function inicia(d){
  if(d?.sel)SEL=new Set(d.sel.filter(existe));$('nick').value=E.nick;casa(0);
- if(doEndereco());else if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&d.k&&existe(d.k))topico(d.k);if(d?.c)$('codigo').value=d.c;
+ if(doEndereco());else if(d?.v==='editor')editor(d.k,d);else if(d?.v==='topico'&&d.k&&(d.k===SORTE||existe(d.k)))topico(d.k);if(d?.c)$('codigo').value=d.c;
  liga().catch(()=>{});
 }
 addEventListener('hashchange',doEndereco);

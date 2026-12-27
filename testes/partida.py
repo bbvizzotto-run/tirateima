@@ -116,6 +116,28 @@ with sync_playwright() as p:
     d.locator("#fim [data-a=casa]").click()
     assert not d.is_visible("#barra")
 
+    # Tópicos aleatórios: sete tópicos diferentes por partida, outros sete na seguinte, e o link repete a mesma partida.
+    d.click("[data-a=sorte]")
+    d.click("[data-n=facil]")
+    eu, _ = joga(d, "#ops button:nth-child(2)")
+    antes = d.locator("#fim .xt li b").all_inner_texts()
+    assert len(set(antes)) == 7, antes
+    link = d.inner_text("#cc")
+    d.click("[data-a=denovo]")
+    joga(d, "#ops button:nth-child(2)")
+    assert not set(antes) & set(d.locator("#fim .xt li b").all_inner_texts())
+    e = abre(link)
+    e.click("[data-a=aceita]")
+    _, rival = joga(e, "#ops button:nth-child(1)")
+    assert rival == eu, (rival, eu)
+    d.locator("#fim [data-a=topico]").click()
+    assert "Seu recorde" in d.inner_text("#topico .cab")
+    d.click("#topico [data-a=eu]")
+    d.wait_for_selector("#ops button", timeout=9000)
+    d.click("[data-a=desistir]")
+    assert d.inner_text("#topico h1") == "Tópicos aleatórios"
+    d.click("#topico [data-a=casa]")
+
     # 5. Visual sóbrio: liga pelo botão ou pelo endereço, fica guardado e não muda a partida.
     d.click("#bvis")
     d.reload()
